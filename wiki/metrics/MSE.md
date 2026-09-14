@@ -24,7 +24,7 @@ Mean of squared errors. Units are the square of the target's units; the square r
 Commonly reported for point forecasts of EV charging load; penalizes large errors more heavily than [[MAE]].
 
 ## References
-- See paper summaries in [[Papers & Literature]] tagged with MSE.
+- See paper summaries in [[index#📄 Paper Summaries|Paper Summaries]] tagged with MSE.
 
 - [[2025_Sundial_Highly_Capable_Time_Series_Foundation_Models]]
 

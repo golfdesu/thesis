@@ -104,7 +104,7 @@ tags: [paper, ev-load-forecasting, ml]
 ```
 
 ## 🔗 Key References & Citation Graph
-- [[2024_Physics_Informed_Attention_Graph_Regional_EV_Demand]] — PAG baseline (ref. [27])
+- [[2024_Physics_Informed_GAT_EV_Load]] — PAG baseline (ref. [27])
 - ChatEV (Qu et al., 2024, Transp. Res. Part D, doi:10.1016/j.trd.2024.104470) — LLM-based EV demand prediction baseline (ref. [31])
 - UrbanEV open benchmark (Li et al., 2025, Scientific Data, doi:10.1038/s41597-025-04874-4) — source dataset (ref. [28])
 - ST-LLM / ST-LLM+ (Liu et al., 2024 MDM; 2025 TKDE) — spatio-temporal LLM foundation (refs. [29], [32])

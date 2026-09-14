@@ -24,7 +24,7 @@ This document indexes all official **GitHub Repositories, Code Bases, and Open-S
 
 - **ACN-Data & ACN-Portal (Caltech EV Charging Infrastructure Simulator)**:
   `https://github.com/zach401/acnportal`
-  *Paper:* [[2026_Chen_PC_M3_Mamba_EV_Clusters]]
+  *Paper:* [[2026_PC_M3_Mamba_EV_Clusters]]
 
 - **Hourly EV Charging Load Dataset**:
   `https://github.com/shivkumarjadon6/Hourly_EV`
@@ -184,13 +184,13 @@ This document indexes all official **GitHub Repositories, Code Bases, and Open-S
 
 ### Energy & Weather Portals
 - **ENTSO-E Transparency Platform**: `https://transparency.entsoe.eu` — *Paper:* [[2022_Robust_Deep_Gaussian_Process_Load]]
-- **ElaadNL Data Platform**: `https://platform.elaad.nl` ; analyses: `https://platform.elaad.io/analyses/` — *Papers:* [[2021_Hierarchical_Probabilistic_EV_Load]] ; [[2026_Chen_PC_M3_Mamba_EV_Clusters]]
+- **ElaadNL Data Platform**: `https://platform.elaad.nl` ; analyses: `https://platform.elaad.io/analyses/` — *Papers:* [[2021_Hierarchical_Probabilistic_EV_Load]] ; [[2026_PC_M3_Mamba_EV_Clusters]]
 - **ECMWF (weather)**: `https://www.ecmwf.int` — *Paper:* [[2021_Hierarchical_Probabilistic_EV_Load]]
 - **Meteostat (historical weather)**: `https://meteostat.net` — *Paper:* [[2025_Coherent_Hierarchical_EV_Load]]
 - **KNMI daily climate data**: `https://www.knmi.nl/nederland-nu/klimatologie/daggegevens` — *Paper:* [[2025_QR_LSTM_Attention_EV_Load]]
 - **NREL SAM (System Advisor Model, weather/resource data)**: `https://sam.nrel.gov` — *Paper:* [[2026_CNN_LSTM_Attention_Fast_Charging]]
 - **Open Power System Data (OPSD)**: `https://data.open-power-system-data.org` (REFIT & IDEAL DOIs in paper note) — *Paper:* [[2025_Benchmark_Foundation_Models]]
-- **dsgrid-TEMPO (OpenEI submission)**: `https://data.openei.org/submissions/5958` — *Paper:* [[2026_Chen_PC_M3_Mamba_EV_Clusters]]
+- **dsgrid-TEMPO (OpenEI submission)**: `https://data.openei.org/submissions/5958` — *Paper:* [[2026_PC_M3_Mamba_EV_Clusters]]
 
 ### EV Charging Open Data
 - **US NHTS 2009 (National Household Travel Survey)**: `http://nhts.ornl.gov` — *Paper:* [[2014_Scalable_Stochastic_EV_Demand]]
@@ -201,7 +201,7 @@ This document indexes all official **GitHub Repositories, Code Bases, and Open-S
 - **UK National Travel Survey 2005**: `https://www.gov.uk/government/statistics/national-travel-survey-2005` — *Paper:* [[2021_Probabilistic_Queuing_EV_Load]]
 - **ASU Campus Metabolism**: `https://cm.asu.edu` ; **Ausgrid Solar Home / Battery data**: `https://www.ausgrid.com.au` — *Paper:* [[2024_V2G_SVE_Evaluation_Metric]]
 - **Pecan Street Dataport**: `https://www.pecanstreet.org/dataport/` — *Paper:* [[2024_Divide_Conquer_Transformer_EV]]
-- **Electric Nation (Open Net Zero)**: `https://opennetzero.org/dataset/electric-nation` ; **ACN-Data (Caltech)**: `https://ev.caltech.edu/dataset` — *Papers:* [[2024_EV_Load_Forecasting_DAM]] ; [[2026_Chen_PC_M3_Mamba_EV_Clusters]]
+- **Electric Nation (Open Net Zero)**: `https://opennetzero.org/dataset/electric-nation` ; **ACN-Data (Caltech)**: `https://ev.caltech.edu/dataset` — *Papers:* [[2024_EV_Load_Forecasting_DAM]] ; [[2026_PC_M3_Mamba_EV_Clusters]]
 
 ### Demographics & Other
 - **US Census Bureau Data**: `https://data.census.gov` ; **Google Project Sunroof**: `https://sunroof.withgoogle.com` — *Paper:* [[2024_Conformal_Prediction_DER]]

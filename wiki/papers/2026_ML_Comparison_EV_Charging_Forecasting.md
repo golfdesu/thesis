@@ -102,7 +102,7 @@ All values are MAE/RMSE in the normalized domain (Tables 2–4 of the paper). Ke
 
 ## 🔗 Key References & Citation Graph
 - Koohfar et al. (2023), Transformer-based EV charging demand on 5 years of Boulder data, Sustainability 15(3):2105 → vault: [[2023_Transformer_EV_Demand]].
-- Zhu et al. (2019), deep learning (LSTM/GRU/ANN) EV load comparison, Appl. Sci. 9(9):1723 → vault: [[2019_EV_Load_Forecasting]] / [[2019_STLF_EVCS_Deep_Learning]].
+- Zhu et al. (2019), deep learning (LSTM/GRU/ANN) EV load comparison, Appl. Sci. 9(9):1723 → vault: [[2019_EV_Load_Forecasting]] / [[2019_ApplSci_EV_Load_Forecasting]].
 - Louie (2017), SARIMA aggregated station load, Electr. Power Compon. Syst. 45(14):1498–1511.
 - Lu et al. (2018), Random Forest EV charging load, Energies 11(11):3207.
 - Unterluggauer et al. (2021), multivariate multi-step LSTM, Finland, IET Electr. Syst. Transp. 11(4):405–419.

@@ -89,5 +89,5 @@ Point forecasting (MAE/MSE/RMSE, mean ± std over 5 random seeds; Tables III–I
 - [[2020_DeepAR_Probabilistic_Forecasting]]
 - [[1997_Long_Short_Term_Memory]]
 - [[2020_Ensemble_EV_Load]]
-- [[2021_Ensemble_Hierarchical_Probabilistic_EV_Load]]
+- [[2021_Hierarchical_Probabilistic_EV_Load]]
 - [[2021_TimeGrad_Diffusion_Forecasting]]

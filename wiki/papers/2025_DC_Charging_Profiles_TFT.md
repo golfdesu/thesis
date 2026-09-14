@@ -84,4 +84,4 @@ tags: [paper, ev-load-forecasting, ml]
 - [[2021_TFT_Temporal_Fusion_Transformers]] — TFT architecture the workflow builds on (ref. 40)
 - [[2022_RevIN_Reversible_Instance_Normalization]] — RevIN layers against distribution shift (ref. 41)
 - [[2017_Attention_Is_All_You_Need]] — multi-head attention (ref. 31)
-- [[2014_A_Method_for_Stochastic_Optimization]] — AdamW optimizer lineage (ref. 42)
+- [[2014_Kingma_Adam_Optimization]] — AdamW optimizer lineage (ref. 42)

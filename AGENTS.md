@@ -14,6 +14,10 @@
 | `extract-datasets` | `.agents/skills/extract-datasets/SKILL.md` | Aggressive hunting protocol for buried URLs, GitHub repos, and DOIs inside PDFs. |
 | `thesis-query` | `.agents/skills/thesis-query/SKILL.md` | Synthesizing answers using `paper_digest.md` with strict Wikilink formatting. |
 | `refresh-synthesis` | `.agents/skills/refresh-synthesis/SKILL.md` | Runs `gen_paper_digest.py` / `scan_datasets.py` and refreshes gap/progress docs. |
+| `manuscript-writer` | `.agents/skills/manuscript-writer/SKILL.md` | Drafting Q1 manuscripts & thesis chapters (1-5) from 118 papers and 32-model benchmark. |
+| `socratic-defense` | `.agents/skills/socratic-defense/SKILL.md` | Adversarial Reviewer #2 and thesis defense committee examination simulator. |
+| `literature-matrix` | `.agents/skills/literature-matrix/SKILL.md` | Building multi-dimensional comparison tables and taxonomy matrices across papers. |
+| `vault-doctor` | `.agents/skills/vault-doctor/SKILL.md` | Automated health check, broken-link repair, catalog parity, and YAML validation. |
 
 ---
 

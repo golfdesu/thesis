@@ -68,7 +68,7 @@ $$\beta_{t+1,q} = \beta_{t,q} - \alpha\,\frac{\partial\,\rho_q(y_t-\hat{y}_t,\;\
 Complexity: single-pass OGD+BOA much cheaper than daily re-fitting of quantile regressions or incremental offline GAM.
 
 ## 📊 Dataset & Input Features
-**1. Great Britain regional net-load** (extends [[2021_Regional_Netload]] dataset from 2014–2018 to **2014–2021**, including COVID):
+**1. Great Britain regional net-load** (extends [[GB_Regional_Netload]] dataset from 2014–2018 to **2014–2021**, including COVID):
 - Net-load = consumption − embedded generation (mostly wind & solar); 14 Grid Supply Point Groups.
 - Half-hourly resolution; one-day data availability delay (day-ahead update at midnight).
 - Data/supplementary material: https://doi.org/10.5281/zenodo.7849665 ; original dataset supplementary: https://doi.org/10.5281/zenodo.5031704
@@ -107,7 +107,7 @@ Key results:
 - GB probabilistic: adapting the GAM via Kalman + keeping offline QR already gives an important nRPS gain (even for stable 2019); adding OGD-adapted QR gives a tenuous difference; BOA combination **outperforms the best single expert (oracle)**. Reliability diagrams show offline model is not calibrated, Kalman Gaussian much better, adaptive QR best (Tables I–II numeric values **not extractable**).
 - Embedded capacities experiment (2019, no COVID): removing solar/wind capacities increases offline nRMSE by **>10%** but **reduces** Kalman-GAM nRMSE by **0.4%**; probabilistically >10% nRPS increase offline vs −0.02% with Kalman + offline QR → adaptation learns embedded generation capacities, reducing dependence on hard-to-obtain covariates.
 - US cities: best = dynamic Kalman (mean) + Kalman GAM with **adaptive** quantile regression (probabilistic); offline QR on Kalman residuals behaves poorly here — adapting the QR is crucial. Overall conclusions: adaptation of the mean yields ~**10% RMSE reduction** vs periodic retraining in all case studies; adaptive QR adds marginal benefit for GB but **reduces RPS by over 20%** for US cities (COVID impact stronger in big cities; largest gains in London among GB regions).
-- Benchmark comparison against APLF ([[2021_APLF_Adaptive_Probabilistic_Load]]) in supplementary material.
+- Benchmark comparison against APLF (APLF (2021)) in supplementary material.
 
 ## 💡 Limitations & Identified Research Gaps
 - Adaptation of **multivariate probabilistic forecasts** (joint dependency structures) unexplored — how to adapt marginals and dependency structures simultaneously has not been studied.
@@ -132,10 +132,10 @@ Key results:
 ```
 
 ## 🔗 Key References & Citation Graph
-- [[2021_Regional_Netload]] [21] — base GB regional net-load model (GAM + QR + generalized Pareto tails) extended here to the adaptive setting and to 2021 data.
+- [[GB_Regional_Netload]] [21] — base GB regional net-load model (GAM + QR + generalized Pareto tails) extended here to the adaptive setting and to 2021 data.
 - [[2021_Conformal_Time_Series_Forecasting]] — same conformal/adaptive-calibration research line; the paper's quantile-recalibration approach parallels Zaffran2022_Adaptive_Conformal [20] (adaptive conformal inference for time series), which motivated using BOA to tune the quantile update online.
 - [[2025_QR_LSTM_Attention_EV_Load]] — related use of quantile regression on residuals of a mean model for probabilistic load forecasting (here: linear QR on GAM/Kalman residuals; there: QR-LSTM for EV load).
-- [[2021_Kalman_COVID_France]] [10] and [[2022_State_Space_PostCOVID]] [11] — prior Kalman-filter adaptive point load forecasting that this work extends to probabilistic settings.
-- [[2021_APLF_Adaptive_Probabilistic_Load]] [12] — adaptive probabilistic benchmark (hidden Markov models, Gaussian predictive distributions; poor tail calibration here).
+- Obst et al. (2021) [10] and Vilmarest & Goude (2022) [11] — prior Kalman-filter adaptive point load forecasting that this work extends to probabilistic settings.
+- APLF (2021) [12] — adaptive probabilistic benchmark (hidden Markov models, Gaussian predictive distributions; poor tail calibration here).
 - Gaillard2016_GEFCOM2014_Aggregation [13], Wintenberger2017_BOA [19], Berrisch_Ziel_CRPS_Learning [18] — expert aggregation lineage for online quantile forecasting.
 - [[Day_Ahead_Forecasting]] — both applications forecast one day ahead (half-hourly GB net-load with 24 h update delay; daily US city load).

@@ -6,7 +6,7 @@ year: 2025
 journal_conference: "arXiv preprint arXiv:2510.15821v1 [cs.LG] — Technical Report of Chronos-2 (Amazon Web Services)"
 doi_url: "https://arxiv.org/abs/2510.15821"
 models_used: ["[[Chronos-2]]", "[[Chronos]]", "[[Chronos-Bolt]]", "[[TimesFM]]", "[[TiRex]]", "[[Toto]]", "[[COSMIC]]", "[[Moirai]]", "[[Sundial]]", "[[TabPFN-TS]]", "[[AutoARIMA]]", "[[AutoETS]]", "[[AutoTheta]]", "[[PatchTST]]", "[[TFT]]", "[[DeepAR]]", "[[N-BEATS]]", "[[Transformer]]"]
-datasets_used: ["[[fev-bench]]", "[[GIFT-Eval]]", "[[Chronos_Benchmark_II]]", "[[GIFT_Eval_Pretrain]]", "[[Chronos_Corpus]]", "[[Electricity]]", "[[M4]]", "[[Solar]]", "[[Traffic]]", "[[Weatherbench]]", "[[Wiki_Pageviews]]", "[[Buildings_900K]]"]
+datasets_used: ["[[fev-bench]]", "[[GIFT-Eval]]", "[[Chronos_Benchmark_II]]", "[[GIFT_Eval_Pretrain]]", "[[Chronos_Corpus]]", "[[Electricity]]", "[[M4]]", "[[Solar_Dataset]]", "[[Traffic]]", "[[Weather]]", "[[Wiki_Pageviews]]", "[[Buildings_900K]]"]
 features_used: ["[[Historical_Load]]", "[[Known_Covariates]]", "[[Past_Only_Covariates]]", "[[Categorical_Covariates]]"]
 forecasting_horizon: "[[Long_Term_Forecasting]]"
 metrics: ["[[SQL]]", "[[WQL]]", "[[MASE]]", "[[CRPS]]", "[[Win_Rate]]", "[[Skill_Score]]"]

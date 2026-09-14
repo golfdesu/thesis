@@ -97,6 +97,6 @@ Park 1 actual 58.294 kWh → CAT-Former 59.208 (closest among most models); Rec 
 ## 🔗 Key References & Citation Graph
 - [[2017_Attention_Is_All_You_Need]] — source of the multi-head self-attention encoder-decoder backbone (Eqs. 9–13).
 - [[1997_Long_Short_Term_Memory]] — LSTM/BiLSTM baselines used for comparison.
-- Koohfar, Woldemariam & Kumar (2023), *Prediction of electric vehicles' charging demand: A Transformer-based deep learning approach* (Sustainability 15(3):2105) — direct predecessor using Boulder data but daily aggregation only; see [[2023_Prediction_EV_Charging_Demand_Transformer]], ref [28].
-- Zhu et al. (2019), *Short-Term Load Forecasting for Electric Vehicle Charging Stations Based on Deep Learning Approaches* (Appl. Sci.) — see [[2019_STLF_EVCS_Deep_Learning]], ref [24].
+- Koohfar, Woldemariam & Kumar (2023), *Prediction of electric vehicles' charging demand: A Transformer-based deep learning approach* (Sustainability 15(3):2105) — direct predecessor using Boulder data but daily aggregation only; see [[2023_Transformer_EV_Demand]], ref [28].
+- Zhu et al. (2019), *Short-Term Load Forecasting for Electric Vehicle Charging Stations Based on Deep Learning Approaches* (Appl. Sci.) — see [[2019_ApplSci_EV_Load_Forecasting]], ref [24].
 - Zhang et al. (2022), *Hybrid STLF based on empirical wavelet transform and BiLSTM*, doi:10.35833/MPCE.2021.000276, ref [35]; Zhang et al. (2024), *Privacy-preserving federated learning for AMI*, IEEE TCSS, ref [36].

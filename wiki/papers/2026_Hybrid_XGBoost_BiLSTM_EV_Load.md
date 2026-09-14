@@ -78,5 +78,5 @@ tags: [paper, ev-load-forecasting, ml]
 - ACN-Data public EV charging dataset — https://ev.caltech.edu/dataset (ref. [27])
 - Chen & Guestrin, XGBoost: A Scalable Tree Boosting System, KDD 2016, doi:10.1145/2939672.2939785 (ref. [28])
 - Huang, Xu & Yu, Bidirectional LSTM-CRF Models for Sequence Tagging, arXiv:1508.01991 (ref. [29])
-- [[2021_Day_Ahead_Forecast_EV_Demand_DNN]] — Van Kriekinge et al., day-ahead DNN EV charging demand (refs. [6], [19])
-- [[2019_STLF_EVCS_Deep_Learning]] — Zhu et al., deep learning EV station baselines (ref. [17])
+- [[2021_Day_Ahead_EV_Demand]] — Van Kriekinge et al., day-ahead DNN EV charging demand (refs. [6], [19])
+- [[2019_ApplSci_EV_Load_Forecasting]] — Zhu et al., deep learning EV station baselines (ref. [17])

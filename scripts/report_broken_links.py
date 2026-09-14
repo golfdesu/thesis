@@ -27,7 +27,9 @@ def extract_target(link_body: str) -> str:
 
 def main():
     notes = sorted(WIKI_DIR.rglob("*.md"))
-    names = {n.stem for n in notes}
+    root_notes = sorted(OBSIDIAN_DIR.glob("*.md"))
+    all_target_notes = notes + root_notes
+    names = {n.stem for n in all_target_notes}
     names_lower = {k.lower(): k for k in names}
 
     broken = {}          # target -> set of file names

@@ -1,6 +1,6 @@
 # 📋 One-File Paper Digest — All Papers (for AI Gap Analysis)
 
-> **Purpose**: single-file, self-contained digest of ALL 118 ingested papers (source: `wiki/papers/*.md`, generated 2026-09-01). Built so an AI agent can read ONE file and immediately know what every paper did — enabling research-gap identification without opening individual notes.
+> **Purpose**: single-file, self-contained digest of ALL 118 ingested papers (source: `wiki/papers/*.md`, generated 2026-09-14). Built so an AI agent can read ONE file and immediately know what every paper did — enabling research-gap identification without opening individual notes.
 > **Entry format**: `### filename` → Title — venue, year → metadata line (Models / Horizon / Metrics / Data / Features) → **What they did** (objective & contribution) → **Method core** → **Key results** (numbers) → **Gaps/Limitations**.
 > **Ordering**: newest first. Wikilinks were flattened to plain text; equations omitted; full details/equations/BibTeX live in the linked per-paper note. GENERATED FILE — do not hand-edit; fix source notes and rerun `gen_paper_digest.py`.
 
@@ -790,7 +790,7 @@ Ansari et al. · arXiv preprint arXiv:2510.15821v1 [cs.LG] — Technical Report 
 **Models**: Chronos-2, Chronos, Chronos-Bolt, TimesFM, TiRex, Toto, COSMIC, Moirai, Sundial, TabPFN-TS, AutoARIMA, AutoETS, AutoTheta, PatchTST, TFT, DeepAR, N-BEATS, Transformer  
 **Horizon**: Long_Term_Forecasting  
 **Metrics**: SQL, WQL, MASE, CRPS, Win_Rate, Skill_Score  
-**Data**: fev-bench; GIFT-Eval; Chronos_Benchmark_II; GIFT_Eval_Pretrain; Chronos_Corpus; Electricity; M4; Solar; Traffic; Weatherbench; Wiki_Pageviews; Buildings_900K  
+**Data**: fev-bench; GIFT-Eval; Chronos_Benchmark_II; GIFT_Eval_Pretrain; Chronos_Corpus; Electricity; M4; Solar_Dataset; Traffic; Weather; Wiki_Pageviews; Buildings_900K  
 **Features**: Historical_Load, Known_Covariates, Past_Only_Covariates, Categorical_Covariates
 
 - **What they did:**
@@ -1909,7 +1909,7 @@ Das et al. · arXiv preprint arXiv:2310.10688v4 [cs.CL] · 2024
 - **Method core:** **Model Type**: Decoder-only Transformer with patching. Three stages: Input Residual Block → Stacked Causal Transformer → Output Residual Block. Three model scales ablated: **17M (10 layers, d=512)**, **70M (10 layers, d=1024)**, **200M (20 layers, d=1280, 16 heads, input_patch_len=32, output_patch_len=128, dropout 0.2)**.
 - **Key results:**
   - **Monash (18 datasets, scaled MAE — lower is better, Table 4 & Fig. 2a/4a)**:
-  - Geometric mean scaled MAE: **TimesFM 0.6846** (best), N-BEATS 0.7005, CatBoost 0.7044, FFNN 0.7477, WaveNet 0.7733, PR 0.7736, DeepAR 0.8104, Transformer 0.9384, LLMTime (GPT-3 ZS) 0.9715, ETS 0.9337, ARIMA 0.9449, SES 1.0855. Arithmetic mean: TimesFM 0.8005 vs N-BEATS 0.7844 (within significance of top).
+  - Geometric mean scaled MAE: **TimesFM 0.6846** (best), N-BEATS 0.7005, CatBoost 0.7044, FFNN 0.7477, WaveNet 0.7733, PR (Polynomial Regression) 0.7736, DeepAR 0.8104, Transformer 0.9384, LLMTime (GPT-3 ZS) 0.9715, ETS 0.9337, ARIMA 0.9449, SES 1.0855. Arithmetic mean: TimesFM 0.8005 vs N-BEATS 0.7844 (within …
   - TimesFM is **top model overall**, >25% better than LLMTime (GPT-3) and better than supervised DeepAR/WaveNet/Transformer/CatBoost; within significance of N-BEATS (the strongest supervised baseline on Monash).
 - **Gaps/Limitations:**
   - **Probabilistic forecasting not evaluated**: Only point MSE loss; quantile heads / distribution NLL discussed (§4 Loss, A.1) but left to future work/finetuning. No CRPS/Winkler/PICP reporting.
@@ -3052,7 +3052,7 @@ Roberts et al. · Philosophical Transactions of the Royal Society A, 371, 201105
 **Horizon**: Short_Term_Forecasting  
 **Metrics**: RMSE, NRMSE, Log_Marginal_Likelihood  
 **Data**: Bramblemet_Sensor_Network; Nile_River_Water_Levels; Dow_Jones_1972_1975; HD_189733_Photometry  
-**Features**: Covariance_Function, Squared_Exponential_Kernel, Rational_Quadratic_Kernel, Matern_Kernel, Periodic_Kernel, Changepoint_Kernel, Mean_Function, Hyperparameters
+**Features**: Covariance_Function, Squared_Exponential_Kernel, Rational_Quadratic_Kernel, Matern_Kernel, Periodic_Kernel, Changepoint_Kernel, Mean_Function, Meta_Learning_Hyperparameters
 
 - **What they did:**
   - Tutorial/review presenting **Bayesian non-parametric Gaussian_Process (GP) modelling** as a principled framework for time-series analysis, forecasting under uncertainty, interpolation AND extrapolation in continuous time.

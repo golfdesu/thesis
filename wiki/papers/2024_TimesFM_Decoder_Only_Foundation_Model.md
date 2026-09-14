@@ -106,7 +106,7 @@ tags: [paper, foundation-model, decoder-only, zero-shot, time-series-forecasting
 
 ## 📈 Performance & Results
 - **Monash (18 datasets, scaled MAE — lower is better, Table 4 & Fig. 2a/4a)**:
-  - Geometric mean scaled MAE: **[[TimesFM]] 0.6846** (best), [[N-BEATS]] 0.7005, [[CatBoost]] 0.7044, [[FFNN]] 0.7477, [[WaveNet]] 0.7733, [[PR]] 0.7736, [[DeepAR]] 0.8104, [[Transformer]] 0.9384, [[LLMTime]] (GPT-3 ZS) 0.9715, [[ETS]] 0.9337, ARIMA 0.9449, SES 1.0855. Arithmetic mean: TimesFM 0.8005 vs N-BEATS 0.7844 (within significance of top).
+  - Geometric mean scaled MAE: **[[TimesFM]] 0.6846** (best), [[N-BEATS]] 0.7005, [[CatBoost]] 0.7044, FFNN 0.7477, [[WaveNet]] 0.7733, PR (Polynomial Regression) 0.7736, [[DeepAR]] 0.8104, [[Transformer]] 0.9384, [[LLMTime]] (GPT-3 ZS) 0.9715, [[ETS]] 0.9337, ARIMA 0.9449, SES 1.0855. Arithmetic mean: TimesFM 0.8005 vs N-BEATS 0.7844 (within significance of top).
   - TimesFM is **top model overall**, >25% better than [[LLMTime]] (GPT-3) and better than supervised DeepAR/WaveNet/Transformer/CatBoost; within significance of N-BEATS (the strongest supervised baseline on Monash).
   - Per-dataset wins: best on `australian electricity demand` (448.81), `covid deaths` (209.80), `fred md` (947.12), `solar weekly` (1258.27), `traffic hourly` (0.01) among others (see Table 4).
 
@@ -158,7 +158,7 @@ tags: [paper, foundation-model, decoder-only, zero-shot, time-series-forecasting
 - Related Vault Papers: [[2025_Benchmark_Foundation_Models]] — benchmarks [[TimesFM]] / [[TimesFM_2.0]] zero-shot vs TFS Transformers on household STLF; [[2024_TiDE_Long_Term_Forecasting]] — same first author, TiDE dense encoder alternative; [[2019_Deep_Probabilistic_Scheduling_Power_Markets]] — probabilistic load forecasting context
 
 > [!IMPORTANT]
-> **For Thesis Use**: This is the *origin paper* for [[TimesFM]] — the decoder-only TSFM now benchmarked in [[2025_Benchmark_Foundation_Models]] and referenced in [[Hong_SSM_Transformer_LSTM_Grid_Benchmark]]. Its univariate, covariate-free design explains why Meyer et al. find TSFMs only competitive with <4 weeks history and why EV-specific extensions (arrival/departure, SoC, tariff, weather+traffic fusion via cross-attention) remain an open gap — see [[research_gaps]] T-2/T-3.
+> **For Thesis Use**: This is the *origin paper* for [[TimesFM]] — the decoder-only TSFM now benchmarked in [[2025_Benchmark_Foundation_Models]] and referenced in [[2026_SSM_Transformer_LSTM_Grid_Benchmark]]. Its univariate, covariate-free design explains why Meyer et al. find TSFMs only competitive with <4 weeks history and why EV-specific extensions (arrival/departure, SoC, tariff, weather+traffic fusion via cross-attention) remain an open gap — see [[research_gaps]] T-2/T-3.
 
 ## Extracted Reference Dump
 Full extracted bibliography for this paper: [[2024_TimesFM_Decoder_Only_Foundation_Model_refs]]

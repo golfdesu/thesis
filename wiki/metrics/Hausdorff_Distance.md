@@ -16,4 +16,4 @@ The metric definition, unit behaviour, and interpretation follow the same struct
 
 ## Referenced in this knowledge base
 
-[[2026_Chen_PC_M3_Mamba_EV_Clusters]], [[2026_Chen_PC_M3_Mamba_EV_Clusters]]
+[[2026_PC_M3_Mamba_EV_Clusters]], [[2026_PC_M3_Mamba_EV_Clusters]]

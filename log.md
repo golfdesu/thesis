@@ -4,6 +4,18 @@ Append-only log recording all ingestion, synthesis, and maintenance operations.
 
 ---
 
+## [2026-09-14] maintenance | Vault Link Repair & Catalog Resync (118 Papers)
+- **Broken Link Repair**: Fixed 22 broken targets across 43 notes (69 occurrences) that remained after previous stub file cleanups. Updated links to canonical notes (e.g. 2026_PC_M3_Mamba_EV_Clusters, 2026_Lyapunov_EV_Scheduling, 2026_Hybrid_XGBoost_BiLSTM_EV_Load, 2014_Kingma_Adam_Optimization, 2019_ApplSci_EV_Load_Forecasting, 2021_Day_Ahead_EV_Demand).
+- **Audit Tool Enhancement**: Updated scripts/report_broken_links.py to resolve root-level markdown notes (
+esearch_gaps.md, index.md, etc.).
+- **Catalog Synchronization**:
+  - Rebuilt 
+aw_sources/paper_index.md with complete 1-118 sequential list mapped to PDFs in 
+aw_sources/.
+  - Cleaned up duplicate stub lines at bottom of index.md and synchronized count from 130 to 118.
+- **Verification**: Ran scripts/report_broken_links.py confirming **0 broken targets** across 8,919 links in 1,191 notes. Regenerated paper_digest.md with all 118 papers.
+
+
 ## [2026-08-24] maintenance | Added gen_paper_digest.py + digest rule to AGENTS.md
 - Moved the digest generator into the vault root as `gen_paper_digest.py` (vault-relative paths, auto date).
 - Updated `AGENTS.md`: Step 4 now includes mandatory regeneration of `paper_digest.md` (item 13) + new section "One-File Paper Digest" defining purpose, generation rule, and no-hand-edit policy.
