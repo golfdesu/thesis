@@ -72,6 +72,12 @@ Encoder/decoder depth {1, 2} layers × units {24, 48, 64} → six configurations
 - No exogenous events (holidays, pricing) beyond calendar/weather features; no comparison against modern deep probabilistic baselines (e.g., DeepAR, diffusion models).
 - Thesis gap: clean, reproducible QR-LSTM-Attention benchmark for [[Day_Ahead_Forecasting]] probabilistic EV load forecasting; motivates conformal or distributional extensions.
 
+## 🔍 Full-Text Evidence & Reproducibility
+- **Case study:** The paper uses the SmoothEMS Met GridShield data from the ASR office parking lot in Utrecht and combines charging observations with KNMI weather data (Sec. 3).
+- **Forecasting design:** An LSTM encoder-decoder with attention produces point forecasts. Quantile regression adds 20th, 50th, and 80th percentile forecasts; the hyperparameter study varies encoder/decoder depth and units (24, 48, 64).
+- **Reported configuration:** Table 1 compares configurations 24-1, 24-2, 48-1, 48-2 and related variants using pinball loss, CRPS, and PICP. The 48-2 configuration reports CRPS 6.197 and PICP 72.12%, with pinball losses 1.494 (50%), 4.095 (20%), and 2.800 (80%).
+- **Scope limitation:** This is a short-paper single-site evaluation; the paper does not establish performance across cities, charger types, or longer horizons.
+
 ## 📚 BibTeX & Citation Reference
 ```bibtex
 @inproceedings{matrone2025probabilistic,

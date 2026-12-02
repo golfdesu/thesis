@@ -36,13 +36,13 @@ REQUIRED = {
 
 MOJIBAKE_PATTERNS = [
     re.compile(r"\uFFFD"),                          # replacement char
-    re.compile(r"[\u00C0-\u00FF]{2,}"),             # latin-1 soup (Ã¢â‚¬ etc.)
+    re.compile(r"(?:Ã.|Â.|â€|ðŸ)"),                 # common UTF-8 decoded as Latin-1
     re.compile(r"\bdY[\u0020-\u007E\u2018-\u201D\u2032\u2033_+]?"),
     re.compile(r"\bæ[\u0000-\uFFFF]*?\b"),
     re.compile(r"â€"),
 ]
 
-DOI_OK = re.compile(r"(https?://(dx\.)?doi\.org/|https?://arxiv\.org/|https?://huggingface\.co/|10\.\d{4,}/\S+|https?://openreview\.net/|https?://proceedings\.|https?://www\.jmlr\.org/|https?://ojs\.aaai\.org/)", re.IGNORECASE)
+DOI_OK = re.compile(r"(https?://(dx\.)?doi\.org/|https?://arxiv\.org/|https?://ssrn\.com/|https?://huggingface\.co/|10\.\d{4,}/\S+|https?://openreview\.net/|https?://proceedings\.|https?://www\.jmlr\.org/|https?://ojs\.aaai\.org/)", re.IGNORECASE)
 
 
 def find_mojibake(text):

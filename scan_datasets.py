@@ -39,5 +39,5 @@ def scan(p):
 with ThreadPoolExecutor(max_workers=8) as ex:
     out = [r for r in ex.map(scan, sorted(targets)) if r]
 
-(root/'scan_results.json').write_text(json.dumps(out, ensure_ascii=False, indent=2), encoding='utf-8')
+(root/'scratch'/'scan_results.json').write_text(json.dumps(out, ensure_ascii=False, indent=2), encoding='utf-8')
 print(f'scanned={len(targets)} matches={len(out)}')

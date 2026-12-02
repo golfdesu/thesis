@@ -57,7 +57,7 @@ $$ x_c = [x_e;\ x_m;\ x_{im};\ x_m \oplus x_{im}], \qquad y = \text{Linear}_W(x_
 - Future work (authors): extend dataset with energy-storage and data-center series; use deep SSMs for transient/dynamic disturbance prediction.
 - Gap hooks for thesis: no uncertainty quantification, no station-level/EV case study, and no comparison against probabilistic baselines → direct openings for T-7-style comparator work.
 
-## 📚 BibTeX
+## 📚 BibTeX & Citation Reference
 ```bibtex
 @misc{2024_Menati_PowerMamba,
   author        = {Menati, Ali and Doudi, Fatemeh and Kalathil, Dileep and Xie, Le},

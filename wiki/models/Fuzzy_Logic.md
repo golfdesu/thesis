@@ -17,3 +17,4 @@ Within this knowledge base the model page collects its architectural family, typ
 ## Referenced in this knowledge base
 
 [[2015_Review_AI_Load_Demand]]
+- [[2026_Yadav_Thermal_Aware_Fast_EV_Charging_CNN_BiLSTM]]: Compared as an intelligent baseline controller for DC microgrid converter control and EV charging power sharing.

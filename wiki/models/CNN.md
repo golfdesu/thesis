@@ -30,5 +30,8 @@ CNNs use parameter-sharing 1D/2D convolution kernels and pooling layers to autom
 - [[2025_REST_Network_Port_EV]] - RESTNet ensemble couples a ResNet branch (spatial skip-connection feature extraction) with SENet + Transformer for artificial-port EV charging load: MAPE 6.5%, RMSE 9.8 kW.
 - [[2025_Transformer_BiLSTM_Price_Forecasting]] - CNN benchmarked as baseline for day-ahead price forecasting on NYISO; CNN clearly worst deep model (MAE $6.83/MWh vs Transformer-BiLSTM $2.78).
 - [[2025_Multi_View_Graph_Intrusion_Detection_EV]] - CNN baseline in multi-view graph contrastive learning for EV charging-station intrusion detection (weighted F1 94.30% vs MVGCRL 97.20%).
-- [[2026_Hybrid_XGBoost_BiLSTM_EV_Load]] - CNN among 24 baselines for hourly station-level EV load forecasting; XGBoost-BiLSTM stacking ensemble best on outlier-retained data (MAE 3.54 kWh).
+- [[2025_Mansour_Hybrid_XGBoost_BiLSTM_EV_Load]] - CNN among 24 baselines for hourly station-level EV load forecasting; XGBoost-BiLSTM stacking ensemble best on outlier-retained data (MAE 3.54 kWh).
 - 2024 — [[2024_TOU_Price_Meteorology_EV_Charging_Load]] : CNN feature-extraction front-end over TOU-price/temperature/weekday inputs feeds a two-layer GRU; CNN-GRU posts lowest MAE/RMSE at every 4–168 h horizon (4 h MAE 36.33 vs GRU 49.04, ≈26% lower).
+- [[2026_Yadav_Thermal_Aware_Fast_EV_Charging_CNN_BiLSTM]]: Utilized as a 1D spatial feature extraction layer (32 filters, kernel size 3) over multivariate electro-thermal battery states.
+- [[2025_LTLM_LSTM_EV_Load]] — Data-Driven Long-Term Learning Model for EV Charging Load Prediction
+- [[2025_MSSTGAN_City_EV_Load]] — Multi-Scale Spatial-Temporal Graph Attention Network for Charging Station Load Prediction

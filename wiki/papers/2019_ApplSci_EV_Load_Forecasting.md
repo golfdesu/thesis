@@ -82,6 +82,12 @@ $$\text{NRMSE} = \frac{\sqrt{\frac{1}{N}\sum_{i=1}^{n}(\hat{y}-x)^2}}{x_{\max}-x
 - Authors' future work: incorporate more influencing factors and larger datasets as EV adoption grows; improve both prediction speed and accuracy; new models needed.
 - Thesis relevance: validates [[GRU]] > [[LSTM]] at hourly resolution and the importance of [[Electricity_Tariff|TOU price]] + holiday features for day-ahead EV forecasting.
 
+## 🔍 Full-Text Evidence & Reproducibility
+- **Source coverage:** The paper is a 12-page Applied Sciences article. The dataset section states that a company supplied one large charging-station series covering April 2017–June 2018; the study uses three feature types and evaluates a 0.7/0.3 train/test split (Sec. 3.1 and Sec. 4.2, pp. 7–8).
+- **Preprocessing:** Missing/outlier handling is described in Eqs. (17)–(18). The paper explicitly excludes MAPE because the charging load contains zero intervals, which would make the denominator undefined (Sec. 4.1, p. 8).
+- **Model comparison:** DNN, conventional RNN, LSTM, and GRU are compared with one-, two-, and three-hidden-layer variants. Table 1 reports training time and normalized errors for training and testing; the one-hidden-layer GRU is the strongest reported test model.
+- **Traceability:** Numerical values in this note are taken from Table 1 and the metric discussion on pp. 8–10; values not recoverable from the extracted table are not inferred.
+
 ## 📚 BibTeX & Citation Reference
 ```bibtex
 @article{zhu2019shortterm,

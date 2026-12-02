@@ -1,19 +1,18 @@
 ---
 type: model
-name: "ChatEV"
-category: Stub (auto-generated)
-status: needs-review
+name: ChatEV
+category: Large Language Models / Text-to-Text Translation
 tags:
   - model
-  - chatev
+  - large-language-models
+  - text-to-text
+  - ev-charging
 ---
 
-# ChatEV
+# 💬 ChatEV
 
-ChatEV — concept referenced in this research knowledge base. This stub was auto-generated during broken-link cleanup and needs expert review.
+## Overview
+ChatEV (Fan et al., 2024) reformulates electric vehicle charging demand prediction as a text-to-text sequence translation task using a fine-tuned Sentence-T5 backbone, serializing numerical time series and context into textual prompt strings.
 
-Within this knowledge base the model page collects its architectural family, typical input/output structure, complexity characteristics, and the EV or load forecasting papers that apply it. Use the links below to jump to the papers and benchmark results that use it.
-
-## Referenced in this knowledge base
-
-[[2025_EV_STLLM_Spatio_Temporal_LLM]]
+## Literature Usage
+- [[2026_STAR_Spatio_Temporal_Agentic_Reasoning_EV]] — Evaluated as primary SOTA LLM baseline on ST-EVCDP dataset (15-min RMSE 0.0297, 60-min RMSE 0.0713, latency 45.6 ms/sample).

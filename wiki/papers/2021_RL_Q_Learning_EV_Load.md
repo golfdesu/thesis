@@ -85,6 +85,12 @@ MSE comparison across scenarios at 30%/50% penetration (Table IV; best in bold):
 - Fairness caveat: Q-learning used 10,000 iterations vs 500–3,000 for baselines, so part of the gain is compute rather than methodology.
 - Gap for thesis: combining RL model selection with probabilistic forecasts ([[TimeGrad]], [[Temporal_Fusion_Transformer]]) or applying it as a meta-learner over deep ensembles on real EV session data remains untested.
 
+## 🔍 Full-Text Evidence & Reproducibility
+- **Source coverage:** The source is a 9-page IEEE Transactions on Industrial Informatics article (Vol. 17, No. 6, June 2021, pp. 4229–4238). It defines three PHEV charging modes: smart, uncoordinated, and coordinated (Abstract and Sec. II).
+- **State/action formulation:** The paper models charging-time and charging-power decisions with scenario-specific constraints. The uncoordinated case uses a uniform charging-time distribution in Eq. (2), while smart charging uses electricity price and battery state of charge to shift demand.
+- **Learning architecture:** Q-learning is combined with ANN/RNN approximators. Eqs. (9)–(10) define ANN node output and the recurrent state/output; the Q-learning policy selects actions using reward feedback from the charging-load objective.
+- **Results traceability:** The conclusion reports successful optimal-policy selection across the available actions and scenarios. The PDF text layer does not expose reliable machine-readable metric tables, so exact numerical values are marked not extractable rather than reconstructed.
+
 ## 📚 BibTeX & Citation Reference
 ```bibtex
 @article{dabbaghjamanesh2021reinforcement,

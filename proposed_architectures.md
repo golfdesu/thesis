@@ -1,6 +1,6 @@
 # 🚀 Proposed Architectural Innovations for EV Charging Load Forecasting
 
-This document outlines three high-impact architectural proposals to overcome the limitations of current Transformer-based models for EV charging load forecasting. These proposals are synthesized from the gap analysis of all 118 ingested research papers (see [[research_gaps]] and [[index]]).
+This document outlines three high-impact architectural proposals to overcome the limitations of current Transformer-based models for EV charging load forecasting. These proposals are synthesized from the gap analysis of all 122 ingested research papers (see [[research_gaps]] and [[index]]).
 
 ---
 
@@ -47,14 +47,14 @@ To achieve publication in a Top-Tier Q1 Journal, the most promising approach is 
 **The Ultimate Architecture (The "Winning" Formula):**
 > **Mamba Backbone** (for fast historical encoding $O(N)$) + **Cross-Attention Layer** (for weather/price fusion) + **PICNN / Conformalized Quantile Head** (for coherent probabilistic output solving Gaps P-1 to P-5)
 
-> [!NOTE] **Global Novelty Verified (re-checked 2026-08-26 against all 118 local papers)**
-> - The full re-ingestion (118 papers in `wiki/papers/`) still confirms **0 overlap** between the Mamba backbone and the PICNN/Conformalized Quantile frameworks: [[2026_Mamba_3_Sequence_Modeling]], [[2026_Mamba_KAN_HyKANet_EV]], [[2026_PC_M3_Mamba_EV_Clusters]], plus the foundational TimeMachine ([[2024_TimeMachine_Mamba_Long_Term_Forecasting]]) and Bi-Mamba+ ([[2024_BiMamba_Bidirectional_Mamba_Forecasting]]) lines are all **point-forecast** Mamba/SSM models with no probabilistic heads, while [[2025_Coherent_Hierarchical_EV_Load]] (PICNN) and [[2024_Conformal_Prediction_DER]] (hierarchical conformal) use no Mamba/SSM backbones.
+> [!NOTE] **Global Novelty Verified (re-checked 2026-12-02 against all 122 local papers)**
+> - The full re-ingestion (122 papers in `wiki/papers/`) still confirms **0 overlap** between the Mamba backbone and the PICNN/Conformalized Quantile frameworks: [[2026_Mamba_3_Sequence_Modeling]], [[2026_Mamba_KAN_HyKANet_EV]], [[2026_PC_M3_Mamba_EV_Clusters]], plus the foundational TimeMachine ([[2024_TimeMachine_Mamba_Long_Term_Forecasting]]) and Bi-Mamba+ ([[2024_BiMamba_Bidirectional_Mamba_Forecasting]]) lines are all **point-forecast** Mamba/SSM models with no probabilistic heads, while [[2025_Coherent_Hierarchical_EV_Load]] (PICNN) and [[2024_Conformal_Prediction_DER]] (hierarchical conformal) use no Mamba/SSM backbones.
 > - **New nearest neighbors from papers 81–103 (each narrows the claim but misses ≥2 of the 3 components):**
 >   - [[2026_TFT_Conformal_Environmental_EV_Load]] — Transformer + quantile head + **post-hoc CQR conformal calibration** for EV load. Backbone is TFT (LSTM-attention), calibration is a *single static validation split* (no adaptivity under shift → Gap P-3 open), quantile head is a plain linear layer (**no PICNN monotonicity** → Gap P-1 open). No Mamba, no cross-attention exogenous fusion.
 >   - [[2026_DualDirection_Transformer_EV_Charging]] (USDT) — native probabilistic Transformer (per-step Gaussian + CRPS) on Informer/Probformer backbone. No Mamba, no coverage guarantees, covariates limited to calendar/station IDs.
 >   - [[2026_MetaLearning_Informer_Probabilistic_EV]] (MAML-Informer) — probabilistic few-shot per-station forecasting with PICP/CRPS/Winkler. Plain quantile heads: no conformal layer, no convexity constraint, no Mamba.
 > - Caveat refined: the corpus now contains **Mamba + attention hybrids** (HyKANet's dynamic adjacency module; MFT's scale-masked cross-attention in [[2026_MFT_Multi_Scale_Fusion_Transformer]]) — so *Mamba + cross-attention alone* is no longer claimable as novel. Likewise "first probabilistic/conformalized/dynamic-graph EV Transformer" claims are now refuted by USDT / MoghadamDost / EVformer ([[2026_EVformer_Spatio_Temporal_Decoupled_Citywide]]) respectively.
-> - **What remains unexplored (precisely):** the full combination — **Mamba backbone + cross-attention exogenous fusion + conformalized PICNN head** — i.e., an $O(N)$ SSM encoder fused with external drivers via attention, producing *monotonic* quantiles with *distribution-free* coverage that *adaptively recalibrates* under non-stationarity. No paper in the 118-paper corpus implements or ablates this combination; it remains the thesis's defensible novelty per Gaps 6 / T-7 / P-1..P-5 in [[research_gaps]].
+> - **What remains unexplored (precisely):** the full combination — **Mamba backbone + cross-attention exogenous fusion + conformalized PICNN head** — i.e., an $O(N)$ SSM encoder fused with external drivers via attention, producing *monotonic* quantiles with *distribution-free* coverage that *adaptively recalibrates* under non-stationarity. No paper in the 122-paper corpus implements or ablates this combination; it remains the thesis's defensible novelty per Gaps 6 / T-7 / P-1..P-5 in [[research_gaps]].
 
 ---
 
@@ -228,12 +228,12 @@ The original Mamba, physics-informed learning, and dynamic spatial-attention pro
 
 ---
 
-## 🏆 Realized Production Architecture (Model 00): Inverted Variate-Centric Custom Transformer
+## 🏆 Realized Production Architecture (Model 00 v8): Inverted Variate-Centric Custom Transformer
 
-**Status:** Official Canonical Model 00 across all 4 benchmark datasets (`acn_caltech`, `acn_caltech_no_weather`, `acn_jpn`, `acn_jpn_no_weather`).  
-**Empirical Result:** Global Rank 1 out of 32 benchmark architectures (Average Rank = 2.25).
+**Status:** Official Canonical Model 00 (`v8_gated_residual_composite`, 456,080 params) in `C:\Users\chaya\Documents\Program\Practice\model\00_tfm_custom_pytorch.py`, evaluated across 10 deterministic seeds (`[42, 123, 456, 789, 1024, 2024, 2025, 2026, 3407, 9999]`, `best_seed = 1024`).  
+**Empirical Result:** Global Rank #1 out of 32 benchmark architectures (Average Rank = 2.25).
 
-### 1. Key Novelty Mechanisms
+### 1. Key Novelty Mechanisms (v8)
 1. **Inverted Variate Tokenization for EV Load:**
    - Inverts standard sequence modeling $[B, L, N] \to [B, N, L]$.
    - Projects each variate's entire lookback window ($L=96$) to a token of dimension $d_{\text{model}}$.
@@ -241,19 +241,27 @@ The original Mamba, physics-informed learning, and dynamic spatial-attention pro
 2. **Endogenous-Exogenous (EEO) Subspace Disentanglement:**
    - Dual-stream input linear projections (`endo_proj` for internal load, lag, calendar features; `exo_proj` for external meteorological weather features).
    - Enforces distinct inductive representations between historical demand momentum and weather physics.
-3. **Tri-Objective Vectorized Batched Orthogonal Regularization:**
-   - **Intra-Matrix Isometry:** Gram matrix isometric penalty on attention projection weights:
+3. **Tri-Objective Dynamic Cosine-Annealed Orthogonal Regularization:**
+   - **Intra-Matrix Isometry:** Gram matrix isometric penalty on un-fused attention projection weights:
      $$\mathcal{L}_{\text{isometry}} = \sum_{W \in \{W_q, W_k, W_v, W_o\}} \|W^\top W - I\|_F^2$$
    - **Inter-Head Diversity:** Off-diagonal penalty on the normalized Gram matrix across attention heads, penalizing subspace redundancy:
      $$\mathcal{L}_{\text{inter\_head}} = \|\text{normalize}(W_{\text{heads}}) \text{normalize}(W_{\text{heads}})^\top - I\|_F^2$$
    - **EEO Cross-Subspace Orthogonality:** Normalized cosine penalty between endogenous and exogenous projection weights:
      $$\mathcal{L}_{\text{eeo}} = \frac{|\langle W_{\text{endo}}, W_{\text{exo}} \rangle|}{\|W_{\text{endo}}\|_F \|W_{\text{exo}}\|_F}$$
-4. **Dual-Context Target Readout Projection Head:**
-   - Concatenates the target variate token with global mean-pooled cross-variate context:
-     $$h_{\text{readout}} = [h_{\text{target}} \,\|\, \bar{h}_{\text{global}}] \in \mathbb{R}^{2 d_{\text{model}}}$$
-   - Projected through a 2-layer MLP with GELU, LayerNorm, and Dropout directly to horizon $H=48$.
+   - **Cosine Annealing:** Applies full geometric regularization early in training and decays it via cosine schedule during late fine-tuning.
+4. **Adaptive Gated Residual Readout Head (v8 Upgrade):**
+   - Replaces plain concatenation (preventing target-signal dilution) with a direct target linear pathway plus a sigmoid-gated contextual MLP pathway ($b_{\text{gate}}$ initialized to $-2.0$):
+     $$\hat{Y} = W_{\text{direct}} h_{\text{target}} + \sigma(W_{\text{gate}} h_{\text{target}} + b_{\text{gate}}) \odot \text{MLP}_{\text{ctx}}(\bar{h}_{\text{global}}) \in \mathbb{R}^{48}$$
+5. **Composite Balanced Forecast Loss (v8 Upgrade):**
+   - Combines **MSE** (peak/surge variance control) with **Smooth L1 Loss** (median MAE alignment and outlier robustness).
 
-### 2. Prior Art & Global Literature Positioning (Audit across 118 Papers)
+### 1b. Verified Model 00 v8 10-Seed Benchmark Results (`Practice\model`)
+| Dataset (`v3` w/ Weather) | MAE ↓ | RMSE ↓ | $R^2$ ↑ | WAPE (%) ↓ | Params | Peak VRAM (MB) |
+|---|:---:|:---:|:---:|:---:|:---:|:---:|
+| **Caltech** (`acn_caltech_v3`) | **4.9421 ± 0.1484** (#1/32) | 7.7435 ± 0.3312 | 0.6865 ± 0.0271 | 58.04% ± 1.74% | 456,080 | 574.8 |
+| **JPL** (`acn_jpl`) | **9.3439 ± 0.1656** (#1/32) | 18.0089 ± 0.2662 | **0.8300 ± 0.0050** | **32.27% ± 0.57%** | 456,080 | 505.8 |
+
+### 2. Prior Art & Global Literature Positioning (Audit across 122 Papers)
 - **iTransformer (Liu et al., ICLR 2024):** Proved inverted tokenization for general LTSF benchmarks, but used vanilla point projection heads and zero subspace disentanglement.
 - **BWO-ICEEMDAN-iTransformer (Zheng et al., Algorithms MDPI 2025):** Applied iTransformer as an off-the-shelf component to Singapore grid load following signal decomposition; zero architectural modification.
 - **MFT (Liu et al., Nature Scientific Reports 2026):** Pointwise temporal Transformer using Pearson-weighted cross-attention for weather; lacks inverted tokens, dual-stream projections, and orthogonal regularization.

@@ -119,6 +119,12 @@ $$\tilde{x}_{1:t}^{(0)} = \frac{x_{1:t}^{(0)} - \mu_{r, 1:t}}{\sigma_{r, 1:t}} \
 
 ---
 
+## 🔍 Full-Text Evidence & Reproducibility
+- **Pretraining/evaluation:** FlowState is pretrained on GIFT-Eval-Pretrain, Chronos pretraining data, synthetic CauKer series, and augmentation data; evaluation follows the zero-shot GIFT-Eval protocol over 97 tasks (Sec. 6.1 and Appendix A.1).
+- **Architecture:** The encoder is a continuous-time SSM discretized by zero-order hold; the functional basis decoder produces a continuous forecast that can be sampled at a requested resolution. Sampling-rate scale factors are changed at inference rather than learned as a fixed dataset-specific sampling grid (Secs. 3.1–3.3).
+- **Metrics:** GIFT-Eval normalizes MASE and quantile CRPS per task against a seasonal-naive baseline and reports the geometric mean across tasks (Appendix A.1).
+- **Ablation evidence:** Table 2 evaluates removal of sampling-rate adjustment, parallel prediction, output gating, causal RevIN, time noise, and decoder basis functions. The fixed-decoder ablation increases MASE from 0.725 to 0.754 (Appendix A.2).
+
 ## 📚 BibTeX & Citation Reference
 ```bibtex
 @inproceedings{graf2026flowstate,

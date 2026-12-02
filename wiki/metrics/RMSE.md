@@ -64,7 +64,7 @@ Where:
 | 2024 — [[2024_Physics_Informed_GAT_EV_Load]] | −5.29% vs SOTA spatiotemporal | PAG ablation: removing TPA degrades RMSE by 50.84%. |
 | 2024 — [[2024_Attention_Spatiotemporal_MultiGraph_EV_Load]] | STMGCN **78.831 kW** | Best overall test RMSE; noAG (TCN-only) worst at 90.681. |
 | 2025 — [[2025_REST_Network_Port_EV]] | **9.8 kW** headline | RESTNet ensemble vs SVR/RF/CNN/VGGNet/DeepSigRNet. |
-| 2025 — [[2026_Hybrid_XGBoost_BiLSTM_EV_Load]] | Hybrid 3: 3.9825 kWh | Persistence 6.70; Transformer unstable (R² ≈ 0). |
+| 2025 — [[2025_Mansour_Hybrid_XGBoost_BiLSTM_EV_Load]] | Hybrid 3: 3.9825 kWh | Persistence 6.70; Transformer unstable (R² ≈ 0). |
 | 2025 — [[2025_Coherent_Hierarchical_EV_Load]] | Reported with MAE/MASE | Coherent hierarchical probabilistic evaluation on ACN. |
 | 2026 — [[2026_Mamba_KAN_HyKANet_EV]] | Avg 4.67 (×10²), up to −14.8% vs PAG | Per-horizon: 2.81 (15 min) → 6.12 (60 min). |
 | 2026 — [[2026_Decomposition_Stacked_Meta_Learning_EV_Load]] | STL-Hybrid **0.797** | >90% RMSE reduction vs strongest benchmark Informer (8.734). |
@@ -94,3 +94,13 @@ When RMSE ≫ MAE, the dataset has significant outlier events (e.g., sudden dema
 - [[MAE]]
 - [[MAPE]]
 - [[V2G_SVE]]
+
+
+## Literature Usage
+- [[2026_STAR_Spatio_Temporal_Agentic_Reasoning_EV]] — Primary evaluation metric across 15, 30, 60-min horizons on ST-EVCDP (STAR achieves 0.0281, 0.0415, 0.0518).
+- [[2026_Yadav_Thermal_Aware_Fast_EV_Charging_CNN_BiLSTM]]: Evaluated for CNN-BiLSTM state prediction, achieving RMSE of 0.042 (nominal), 0.052 (fast 2C charging), and 0.071 (renewable variability).
+- [[2026_Pan_Multi_Timescale_EV_Charging_Load_FCW_NB]] — Evaluated on hourly continuous load curve regression (FCW-NB: 12.34 kW, GBM: 13.87 kW, RF: 15.01 kW, NB: 18.95 kW).
+- [[2021_RL_Q_Learning_EV_Load]] — Reinforcement Learning-Based Load Forecasting of Electric Vehicle Charging Station Using Q-Learning Technique
+- [[2025_LTLM_LSTM_EV_Load]] — Data-Driven Long-Term Learning Model for EV Charging Load Prediction
+- [[2025_MSSTGAN_City_EV_Load]] — Multi-Scale Spatial-Temporal Graph Attention Network for Charging Station Load Prediction
+- [[2025_CAT_Former_Short_Term_EV]] — Short term demand forecasting of electric vehicle charging stations using context aware temporal transformer model

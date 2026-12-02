@@ -102,7 +102,19 @@ Checklist inside Step 2 (all must be satisfied):
 
 1. **Frontmatter (G5):** Populate all required fields (`title`, `authors`, `year`, `journal_conference`, `doi_url`, `models_used`, `datasets_used`, `features_used`, `forecasting_horizon`, `metrics`, `tags`). Every concept that has a `wiki/*/*.md` page MUST be a `[[Wikilink]]` in the array — plain strings are not allowed for known concepts. Verify `year`/`doi_url` against the PDF text itself (not the PDF filename).
 2. **Equations (G3):** Extract ALL key equations **verbatim** from the text using LaTeX `$$...$$` display blocks with `\tag{}` and original symbols. Name each equation (e.g., `**Eq. 1 — Conditional OT Flow-Matching**: $$... \tag{1}$$`). Never paraphrase or invent equations. If a symbol is ambiguous in extraction, keep the PDF's notation and add `[as in PDF p.X]` rather than renaming.
-3. **Datasets & Links (G4):** Extract exact dataset names, sizes (#sessions/#stations/#points), resolution, and **every** URL/GitHub/Zenodo DOI/Kaggle link / government portal found — place in both frontmatter `datasets_used` and the `## 📊 Dataset & Input Features` section. For large corpora (e.g., TimeBench 1,032B) include the composition table. Create/update `wiki/datasets/*.md` per dataset (alias-aware — see below).
+3. **Datasets & Deep Link Hunting (G4):**
+   - **Deep Regex Sweep:** Run `https?://[^\s\)"\]]+` over the full text and PDF link annotations (`page.get_links()` via PyMuPDF) to capture long URLs, footnotes, and buried repositories.
+   - **Keyword Sweep:** Scan for `github.com`, `zenodo`, `kaggle`, `doi.org`, `huggingface.co/datasets`, `figshare`, `ieee-dataport`, `IEEE DataPort`, `Mendeley Data`, `supplementary material`.
+   - **Variant Disambiguation (Mandatory):**
+     | Short name | Variants — record which one the paper actually used |
+     |---|---|
+     | `Solar` | LSTNet Alabama 137 PV plants (2006, 5-min) vs. Open Power System Data vs. other |
+     | `Electricity` / `ECL` | UCI ElectricityLoadDiagrams20112014 (321 clients, hourly, 2012-2014) vs. other |
+     | `Weather` / `Weatherbench` | Max Planck Jena (21 vars, 10-min) vs. Weatherbench2 (ERA5) |
+     | `Traffic` / `Wiki_Pageviews` | Note specific city/region and time span |
+   - Extract exact dataset names, sizes (#sessions/#stations/#points), resolution, and **every** URL found — place in both frontmatter `datasets_used` and the `## 📊 Dataset & Input Features` section. Create/update `wiki/datasets/*.md` per dataset (alias-aware).
+   - Append newly discovered datasets and repositories to `dataset_extraction_report.md`.
+   *(Note: For retrospective scanning of existing papers without re-ingesting, run this deep scan directly on `scratch/txt/<target>.txt`).*
 4. **Performance (G4):** Extract concrete numerical results vs baselines with table/figure citations (e.g., `Table 1 p.5`, `Fig. 4`). **Never invent values.** If a results table is unreadable in the txt extraction, write `not extractable — see PDF p.X Table Y` and keep the structure. Include scaling/ablation results when present.
 5. **BibTeX & Citation Graph (G6):** Include the full BibTeX citation. Wikilink cited papers as `[[YYYY_Author_Keywords]]` **ONLY IF** the target `wiki/papers/YYYY_Author_*.md` (or `raw_sources/YYYY_*.pdf`) already exists in the vault. Otherwise use plain text (`Author et al. Year (Title)`) — wrapping a non-ingested paper in `[[ ]]` creates a ghost stub and fails G6. When in doubt, use plain text.
 

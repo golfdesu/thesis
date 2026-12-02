@@ -1,15 +1,15 @@
 # 🎓 พิมพ์เขียวกลยุทธ์การตีพิมพ์ & แผนการจบ ป.โท แบบ Fast-Track (< 1 ปี)
-> **บันทึกยุทธศาสตร์วิจัย:** โมเดล 00 (Full Seq2Seq + Attention Orthogonal Regularization)  
+> **บันทึกยุทธศาสตร์วิจัย:** โมเดล 00 (อัปเกรดเป็น **v8** แล้ว; ดูแผนรวมล่าสุดที่ `C:\Users\chaya\Documents\Program\Practice\model\roadmap.md`)  
 > **ยุทธศาสตร์วิศวกรรมไฟฟ้า (EE Strategy):** [[electrical_engineering_strategy]]  
-> **วันที่บันทึก:** 7 กันยายน 2026 (อัปเดต 8 ก.ย. 2026: EE Perspective & Roadmap)  
-> **ลิงก์โครงการ:** `golfdesu/my-model` (Benchmark Suite) และ `golfdesu/HPO` (Hyperparameter Tuning)
+> **วันที่บันทึก:** 7 กันยายน 2026 (อัปเดต 8 ก.ย. 2026: EE Perspective & Roadmap; ชี้เป้า Master Roadmap 2 ธ.ค. 2026)  
+> **ลิงก์โครงการ:** `golfdesu/my-model` (`C:\Users\chaya\Documents\Program\Practice\model`) และ `golfdesu/HPO` (`C:\Users\chaya\Documents\Program\Practice\hyperparameter_tuning`)
 
 ---
 
 ## ⚡ สรุปย่อในหน้าเดียว (One-Page Master Cheat-Sheet)
 
 1. **ความใหม่ระดับโลก (Novelty 100%):**
-   - ใน 118 เปเปอร์สาย EV และฐานข้อมูลสากล (IEEE, arXiv, ScienceDirect) **ยังไม่เคยมีใครทำ Attention Orthogonal Regularization ($W^T W \approx I$) บน Transformer สำหรับทำนายโหลด EV มาก่อน** (เดิมมีแค่ใน GANs สังเคราะห์ข้อมูล หรือ CNN)
+   - ใน 122 เปเปอร์สาย EV และฐานข้อมูลสากล (IEEE, arXiv, ScienceDirect) **ยังไม่เคยมีใครทำ Attention Orthogonal Regularization ($W^T W \approx I$) บน Transformer สำหรับทำนายโหลด EV มาก่อน** (เดิมมีแค่ใน GANs สังเคราะห์ข้อมูล หรือ CNN)
 2. **ตัวเลขหมัดเด็ด (ผล 10 Seeds เทียบกับ Baseline 03):**
    - **RMSE:** ชนะ 7.8289 vs 7.8750 kW | **$R^2$:** ชนะ 0.6801 vs 0.6762 (Win Rate 70% ใน 10 seeds)
    - **Peak WAPE:** ชนะ 27.14% vs 27.52% (คุมช่วงโหลดพีคได้แม่นยำกว่า ลดความเสี่ยงหม้อแปลงระเบิด/โอเวอร์โหลด)
@@ -19,13 +19,13 @@
    - *อย่าเขียนว่า:* "แค่ลองเอาเทคนิคนี้มาใส่กับดาต้าใหม่" (Reviewer จะปัดตกเป็น Incremental Application)
    - *ต้องขยี้ว่า:* ข้อมูล EV มีช่วงศูนย์เยอะสลับพีค (Bursty & Sparse) ทำให้ Transformer เกิด **Attention Rank Collapse & Head Redundancy** (หัวความสนใจยุบตัวไปมองแต่ค่าเฉลี่ย) การใส่ Orthogonal Regularization ช่วยลด Condition Number ($\kappa(W) \approx 1$) บังคับ Head Diversity ทำให้แต่ละหัวแยกจับ Base Load และ Spikes ได้อย่างอิสระ
 4. **ทำไมถึงจบ ป.โท ได้ในไม่ถึงปี (Fast-Track Graduation):**
-   - งานส่วนที่ยากและกินเวลาที่สุด (การทำ Literature Review 118 ฉบับ + รัน Benchmark 32 โมเดลครบ 10 seeds บน H100) **เราทำเสร็จหมดแล้ว** ซึ่งปกติงานขนาดนี้เพียงพอสำหรับเล่ม ป.เอก ด้วยซ้ำ
+   - งานส่วนที่ยากและกินเวลาที่สุด (การทำ Literature Review 122 ฉบับ + รัน Benchmark 32 โมเดลครบ 10 seeds บน H100) **เราทำเสร็จหมดแล้ว** ซึ่งปกติงานขนาดนี้เพียงพอสำหรับเล่ม ป.เอก ด้วยซ้ำ
    - สิ่งที่เหลือคือการประกอบร่างผลการทดลอง 32 โมเดลลงในเปเปอร์/เล่มวิทยานิพนธ์ ยื่นให้อาจารย์ที่ปรึกษาตรวจ และ Submit จบได้ทันที
 
 ---
 
 ## 📌 1. ทำไมงานนี้ถึงเป็น "First in the World" (ความใหม่ระดับสากล 100%)
-จากการสืบค้นทั้งในคลังวิทยานิพนธ์ 118 ฉบับ (`wiki/papers/`) และวรรณกรรมระดับโลก (IEEE Xplore, ScienceDirect, arXiv):
+จากการสืบค้นทั้งในคลังวิทยานิพนธ์ 122 ฉบับ (`wiki/papers/`) และวรรณกรรมระดับโลก (IEEE Xplore, ScienceDirect, arXiv):
 - **ยังไม่มีเปเปอร์ใดในโลก** ที่นำ **Attention Weight Orthogonal Regularization ($W^T W \approx I$)** มาประยุกต์ใช้กับ Transformer ในโดเมน **EV Charging Load Forecasting**
 - งานที่มีอยู่เดิมในสาย EV ใช้ Orthogonal Reg เพียงใน GANs (สังเคราะห์ดาต้า) หรือ CNN Autoencoder เท่านั้น
 - นี่คือ **First-Mover Advantage** ที่แท้จริงในการศึกษาพฤติกรรมของ Multi-Head Attention กับข้อมูลโหลดชาร์จรถยนต์ไฟฟ้า
@@ -70,7 +70,7 @@ gantt
     section ทดลอง & รวบรวม
     รัน 32 โมเดล & สังเคราะห์ผลด้วย aggregate_benchmark.py :done, 2026-09-01, 2026-09-08
     section ร่างผลงานวิจัย
-    ร่าง Manuscript เปเปอร์ (ดึง Literature 118 ฉบับ + ตาราง 32 โมเดล) :active, 2026-09-09, 2026-10-09
+    ร่าง Manuscript เปเปอร์ (ดึง Literature 122 ฉบับ + ตาราง 32 โมเดล) :active, 2026-09-09, 2026-10-09
     ส่งให้อาจารย์ที่ปรึกษาตรวจและปรับแก้ : 2026-10-10, 2026-10-31
     section ยื่นตีพิมพ์ & ทำเล่ม
     Submit เปเปอร์สู่วารสาร/Conference : 2026-11-01, 2026-11-15

@@ -17,3 +17,7 @@ Within this knowledge base the model page collects its architectural family, typ
 ## Referenced in this knowledge base
 
 [[2024_Attention_Spatiotemporal_MultiGraph_EV_Load]], [[2026_Mamba_KAN_HyKANet_EV]], [[2026_EVformer_Spatio_Temporal_Decoupled_Citywide]]
+
+
+## Literature Usage
+- [[2026_STAR_Spatio_Temporal_Agentic_Reasoning_EV]] — Evaluated as spatio-temporal GNN baseline on Shenzhen ST-EVCDP (15-min RMSE 0.0345, 60-min RMSE 0.0754).

@@ -91,3 +91,5 @@ Long-term load forecasting covers prediction horizons from **several days to mon
 - [[2025_Chronos_2_Univariate_to_Universal]] — Evaluated on mixed horizons via fev-bench/GIFT-Eval/Chronos Bench II (H dictated by benchmark tasks); 2-stage training extends max output patches and context 2048->8192 to support long-horizon and high-frequency seasonalities without heuristics; energy case hourly day-ahead (EPF-DE) and retail weekly quarter (Rossmann) illustrate short vs longer horizons.
 - [[2026_Moirai_2_When_Less_Is_More]] — Long-horizon degradation: MASE rank 4th short / 6th medium / 8th long (Fig. 4); multi-token prediction + recursive multi-quantile decoding mitigate but gap remains.
 - [[2024_Unified_Training_Universal_Time_Series_Transformers]] — Zero-shot probabilistic and point forecasting across short rolling horizons (24..144) and long sequence benchmarks (96..720 steps).
+- [[2025_LTLM_LSTM_EV_Load]] — Data-Driven Long-Term Learning Model for EV Charging Load Prediction
+- [[2026_FlowState_Sampling_Rate_Equivariant_Forecasting]] — FlowState: Sampling-Rate-Equivariant Time-Series Forecasting

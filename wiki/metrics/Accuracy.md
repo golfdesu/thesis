@@ -20,3 +20,4 @@ Fraction of correct predictions, used for classification tasks (e.g. classificat
 
 ## Usage in EV / Load Forecasting Papers
 Appears mainly in classification sub-tasks or event detection rather than load regression.
+- [[2026_Pan_Multi_Timescale_EV_Charging_Load_FCW_NB]] — Discrete load regime classification accuracy (FCW-NB: 88.9%, TAN: 86.7%, GBM: 85.4%, RF: 83.2%, NB: 78.3%).

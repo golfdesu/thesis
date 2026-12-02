@@ -94,4 +94,9 @@ $$\text{MAE} = \bar{y} \times \text{MAPE} \quad \text{(approximately, when error
 - [[V2G_SVE]]
 
 ## Literature Usage
+- [[2026_STAR_Spatio_Temporal_Agentic_Reasoning_EV]] — Evaluated on ST-EVCDP across 15, 30, 60-min horizons (STAR achieves 20.12%, 23.40%, 26.35%).
 - [[2024_TimesFM_Decoder_Only_Foundation_Model]] — msMAPE variant (Eq. 7) reported as Monash official metric; related to MAPE family.
+- [[2026_Pan_Multi_Timescale_EV_Charging_Load_FCW_NB]] — Evaluated on hourly continuous load curve regression (FCW-NB: 15.2%, GBM: 16.8%, RF: 18.5%, NB: 23.7%).
+- [[2025_LTLM_LSTM_EV_Load]] — Data-Driven Long-Term Learning Model for EV Charging Load Prediction
+- [[2025_MSSTGAN_City_EV_Load]] — Multi-Scale Spatial-Temporal Graph Attention Network for Charging Station Load Prediction
+- [[2025_CAT_Former_Short_Term_EV]] — Short term demand forecasting of electric vehicle charging stations using context aware temporal transformer model

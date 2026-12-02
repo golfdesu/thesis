@@ -24,3 +24,6 @@ MSSTGAN combines **Pyramid Split Attention (PSA)** for multi-scale temporal reso
 
 ## Literature References
 - [[2025_MSSTGAN_City_EV_Load]] - Proposed MSSTGAN for city-level EV charging station network load forecasting.
+
+## Literature Usage
+- [[2025_MSSTGAN_City_EV_Load]] — Multi-Scale Spatial-Temporal Graph Attention Network for Charging Station Load Prediction

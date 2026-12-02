@@ -33,3 +33,6 @@ Public EV charging station dataset from Perth & Kinross (Scotland, UK) capturing
 - [[2026_DualDirection_Transformer_EV_Charging]] — USDT probabilistic forecasting on 4 months / 2953 hourly points (RMSE 13.837 vs Informer 14.319); also zero-shot cross-domain target.
 - [[2026_ML_Comparison_EV_Charging_Forecasting]] — One of four cities (36 stations, 66,664 sessions, Jan 2016–Dec 2019); LSTM best everywhere short-term (station MAE 0.43–0.46), GRU lowest MAE at all mid/long-term levels (city MAE 8.17→6.54).
 - [[2026_INLA_Spatio_Temporal_EV_Demand]] — Sibling Scottish dataset: the ChargePlace Scotland corpus (Oct 2022–Apr 2025, incl. Perth & Kinross territory) extends Perth's records into the 2022–2025 era with tariff-break annotations; see [[ChargePlace_Scotland]].
+
+## Literature Usage
+- [[2025_MSSTGAN_City_EV_Load]] — Multi-Scale Spatial-Temporal Graph Attention Network for Charging Station Load Prediction

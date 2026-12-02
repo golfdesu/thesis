@@ -23,3 +23,6 @@ CAT-Former fuses **Temporal Features** ($h, dw, dt, dm, sd$) with **Contextual F
 
 ## Literature References
 - [[2025_CAT_Former_Short_Term_EV]] - Proposed CAT-Former for 1-hour and 1-day short-term EV station demand forecasting.
+
+## Literature Usage
+- [[2025_CAT_Former_Short_Term_EV]] — Short term demand forecasting of electric vehicle charging stations using context aware temporal transformer model

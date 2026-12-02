@@ -2,13 +2,29 @@
 name: socratic-defense
 description: >-
   Use this skill to simulate adversarial academic peer-review (Reviewer #2) and thesis defense examinations,
-  stress-testing proposed architectures, mathematical formulations, and empirical claims from both
-  Power Systems (Electrical Engineering) and Machine Learning perspectives.
+  or draft publication-grade point-by-point rebuttal letters for journal revisions, grounding defenses in the 118-paper vault and 32-model benchmark.
 ---
 
-# Socratic Defense & Reviewer #2 Simulator (`/socratic-defense`)
+# Socratic Defense & Rebuttal Hub (`/socratic-defense`)
 
-This skill transforms the agent into an adversarial examination committee and rigorous peer-reviewer to pressure-test research ideas, model architectures, and experimental results before formal submission or thesis defense.
+This skill serves as the comprehensive defense engine for your research, supporting both **interactive oral examinations (Thesis Defense Simulation)** and **formal written peer-review revisions (Point-by-Point Journal Rebuttals)**.
+
+---
+
+## 🎯 Dual Operational Modes
+
+### Mode 1: Oral Defense Simulation (`/socratic-defense oral`)
+- Simulates live cross-examination by committee members (Reviewer #1: Power Systems Traditionalist vs Reviewer #2: Rigorous AI/ML Purist).
+- Stress-tests assumptions, failure modes, baseline fairness, and mathematical proofs.
+- Evaluates candidate responses against a 3-tier rubric (Weak, Acceptable, Ironclad).
+
+### Mode 2: Written Journal Rebuttal (`/socratic-defense rebuttal`)
+- Ingests raw reviewer comments from IEEE Transactions / Elsevier journals.
+- Breaks feedback into atomic items (`[R1-C1]`, `[R2-C1]`, etc.) and maps them to vault evidence (118 papers, 32 benchmark models, 10 seeds).
+- Formulates professional 3-tier response cards:
+  - **Reviewer Comment:** Exact quote of critique.
+  - **Author Response:** Courteous, rigorous explanation with statistical proofs ($p < 0.01$) or physical grid constraints (IEEE C57.91).
+  - **Manuscript Revision:** Exact excerpt and diff added to the revised manuscript.
 
 ---
 

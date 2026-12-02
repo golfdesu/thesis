@@ -1,13 +1,13 @@
 # 📋 One-File Paper Digest — All Papers (for AI Gap Analysis)
 
-> **Purpose**: single-file, self-contained digest of ALL 118 ingested papers (source: `wiki/papers/*.md`, generated 2026-09-14). Built so an AI agent can read ONE file and immediately know what every paper did — enabling research-gap identification without opening individual notes.
+> **Purpose**: single-file, self-contained digest of ALL 122 ingested papers (source: `wiki/papers/*.md`, generated 2026-12-02). Built so an AI agent can read ONE file and immediately know what every paper did — enabling research-gap identification without opening individual notes.
 > **Entry format**: `### filename` → Title — venue, year → metadata line (Models / Horizon / Metrics / Data / Features) → **What they did** (objective & contribution) → **Method core** → **Key results** (numbers) → **Gaps/Limitations**.
 > **Ordering**: newest first. Wikilinks were flattened to plain text; equations omitted; full details/equations/BibTeX live in the linked per-paper note. GENERATED FILE — do not hand-edit; fix source notes and rerun `gen_paper_digest.py`.
 
 ## 🗂️ Corpus Snapshot
-- Total papers: **118**
-- By year: 1997 (1) · 2001 (1) · 2013 (1) · 2014 (2) · 2015 (1) · 2017 (3) · 2018 (2) · 2019 (5) · 2020 (3) · 2021 (10) · 2022 (3) · 2023 (12) · 2024 (27) · 2025 (24) · 2026 (23)
-- Most-cited model concepts: LSTM (47), Transformer (34), Informer (18), DeepAR (16), PatchTST (16), ARIMA (13), RNN (12), MLP (12), GRU (11), SVR (11), TimesFM (11), XGBoost (10)
+- Total papers: **122**
+- By year: 1997 (1) · 2001 (1) · 2013 (1) · 2014 (2) · 2015 (1) · 2017 (3) · 2018 (2) · 2019 (5) · 2020 (3) · 2021 (10) · 2022 (3) · 2023 (12) · 2024 (27) · 2025 (24) · 2026 (27)
+- Most-cited model concepts: LSTM (50), Transformer (34), Informer (18), PatchTST (17), DeepAR (16), ARIMA (14), RNN (12), MLP (12), GRU (11), SVR (11), TimesFM (11), XGBoost (10)
 
 ## 🔎 Quick-Scan Table
 | Paper | Yr | Venue | Core Models | Horizon | Data (#) |
@@ -19,6 +19,7 @@
 | 2026_EnergyMamba_Graph_Mamba_ASCQR | 2026 | ACM SIGKDD Conference on Knowledge … | EnergyMamba, AS_CQR … | Short_Term_Forecasting | 3 |
 | 2026_FlowState_Sampling_Rate_Equivariant_Forecasting | 2026 | Proceedings of the 43rd International … | FlowState, Mamba_SSM … | Short_Term_Forecasting … | 7 |
 | 2026_INLA_Spatio_Temporal_EV_Demand | 2026 | arXiv preprint (arXiv:2604.19841) | INLA_Latent_Gaussian_Model (proposed-new; … | day-ahead daily … | 1 |
+| 2026_Li_Behavior_Guided_Online_Probabilistic_EV_Load | 2026 | arXiv preprint arXiv:2608.24441 | Behavior_Guided_Online_Forecaster, LSTM … | Short_Term_Forecasting | 1 |
 | 2026_Lyapunov_EV_Scheduling | 2026 | arXiv preprint arXiv:2604.16873 … | Forecast-Enhanced Lyapunov Optimization, RHC … | Short_Term_Forecasting | 2 |
 | 2026_MFT_Multi_Scale_Fusion_Transformer | 2026 | Scientific Reports (Nature … | MFT, Transformer … | Long_Term_Forecasting | 1 |
 | 2026_ML_Comparison_EV_Charging_Forecasting | 2026 | arXiv preprint arXiv:2512.17257 … | ARIMA, XGBoost … | Short_Term_Forecasting | 4 |
@@ -28,13 +29,16 @@
 | 2026_MetaLearning_Informer_Probabilistic_EV | 2026 | Applied Soft Computing | MAML-Informer, Informer … | Short_Term_Forecasting | 3 |
 | 2026_Moirai_2_When_Less_Is_More | 2026 | arXiv preprint arXiv:2511.11698v3 … | Moirai, Moirai_MoE … | Long_Term_Forecasting | 5 |
 | 2026_PC_M3_Mamba_EV_Clusters | 2026 | Electronics (MDPI), vol. 15, art. 2380 | PC-M3, Mamba-3 … | Day_Ahead_Forecasting | 5 |
+| 2026_Pan_Multi_Timescale_EV_Charging_Load_FCW_NB | 2026 | Technical Gazette (Tehnički vjesnik), … | Feature_Correlation_Weighted_Naive_Bayes, … | Short_Term_Forecasting … | 1 |
 | 2026_SSM_Transformer_LSTM_Grid_Benchmark | 2026 | arXiv preprint (arXiv:2602.21415) | S_Mamba, PowerMamba … | Long_Term_Forecasting | 1 |
+| 2026_STAR_Spatio_Temporal_Agentic_Reasoning_EV | 2026 | Electronics (MDPI), Vol. 15, Issue … | STAR, Flan_T5 … | Short_Term_Forecasting | 1 |
 | 2026_Similar_Day_Selection_EV_Load | 2026 | Applied Energy | XGBoost, NSGA-II … | Day_Ahead_Forecasting | 1 |
 | 2026_TFT_Conformal_Environmental_EV_Load | 2026 | Computers and Electrical Engineering, … | Temporal_Fusion_Transformer, … | Short_Term_Forecasting | 2 |
 | 2026_TS_ICL_Time_Indexed_Foundation_Model | 2026 | arXiv preprint arXiv:2606.05878 … | TS-ICL, Chronos-2 … | Short_Term_Forecasting … | 6 |
 | 2026_TiRex_2_Multivariate_Streaming_Forecasting | 2026 | arXiv preprint arXiv:2607.01204 … | TiRex-2, TiRex … | Short_Term_Forecasting … | 8 |
 | 2026_Toto_2_Scaling_Era | 2026 | arXiv preprint arXiv:2605.20119v2 … | Toto, TimesFM … | Long_Term_Forecasting | 6 |
 | 2026_TriModal_Causal_EV_Demand | 2026 | Pattern Recognition Letters, Vol. … | TriCast, SAGE_Semantic_Aware_Graph_Encoder … | Short_Term_Forecasting | 1 |
+| 2026_Yadav_Thermal_Aware_Fast_EV_Charging_CNN_BiLSTM | 2026 | Scientific Reports (Nature), Vol. 16, … | CNN_BiLSTM, Adaptive_Sliding_Mode_Control … | Short_Term_Forecasting | 2 |
 | 2025_BWO_ICEEMDAN_iTransformer | 2025 | Algorithms (MDPI), vol. 18, no. 5, … | iTransformer, ICEEMDAN … | Short_Term_Forecasting | 1 |
 | 2025_Benchmark_Foundation_Models | 2025 | IEEE Access | Chronos, Chronos-Bolt … | Short_Term_Forecasting | 4 |
 | 2025_CAT_Former_Short_Term_EV | 2025 | Scientific Reports, Vol. 15, Article … | CAT-Former (Context-Aware Temporal … | 1-Hour Ahead and … | 2 |
@@ -45,6 +49,7 @@
 | 2025_Hybrid_LSTM_Transformer_Demand | 2025 | Scientific Reports (Nature … | LSTM, Transformer … | Long_Term_Forecasting | 3 |
 | 2025_LTLM_LSTM_EV_Load | 2025 | 2025 IEEE DELCON - International … | LTLM, LSTM | Long_Term_Forecasting | 1 |
 | 2025_MSSTGAN_City_EV_Load | 2025 | IEEE Access, Vol. 13, pp. 29000-29017 | Multi-Scale Spatial-Temporal Graph Attention … | City-Level … | 4 |
+| 2025_Mansour_Hybrid_XGBoost_BiLSTM_EV_Load | 2025 | Scientific Reports 16:374 | XGBoost, BiLSTM … | Short_Term_Forecasting | 2 |
 | 2025_Meta_Learning_Physics_Informed_GACN_Power_System | 2025 | IEEE Transactions on Network Science … | Meta-PIGACN, Physics-Informed Graph Attention … | Real-Time … | 4 |
 | 2025_MixerInformer_Transfer_Learning_New_EV_Stations | 2025 | arXiv preprint (submitted to … | MIK-TST, MLP-Mixer … | Long_Term_Forecasting | 1 |
 | 2025_Multi_View_Graph_Intrusion_Detection_EV | 2025 | Applied Energy | MVGCRL, Mask_Attention_Graph_Transformer … | Spatial_Temporal_Forec … | 1 |
@@ -58,7 +63,6 @@
 | 2025_TiRex_Zero_Shot_Forecasting_In_Context_Learning | 2025 | 39th Conference on Neural Information … | TiRex, xLSTM … | Short_Term_Forecasting … | 9 |
 | 2025_Transformer_BiLSTM_Price_Forecasting | 2025 | IEEE Transactions on Industry … | Transformer_BiLSTM, Transformer … | Day_Ahead_Forecasting | 3 |
 | 2025_Vertical_Federated_EGAT_LSTM | 2025 | Processes | V2AFedEGAT-LSTM, EGAT … | Short_Term_Forecasting | 3 |
-| 2026_Hybrid_XGBoost_BiLSTM_EV_Load | 2025 | Scientific Reports 16:374 | XGBoost, BiLSTM … | Short_Term_Forecasting | 2 |
 | 2024_Adaptive_Probabilistic_Netload | 2024 | IEEE Transactions on Power Systems, … | GAM, Kalman_Filter … | Day_Ahead_Forecasting | 2 |
 | 2024_Attention_Spatiotemporal_MultiGraph_EV_Load | 2024 | IEEE Transactions on Smart Grid, Vol. … | STMGCN, TCN … | Short_Term_Forecasting | 1 |
 | 2024_Autoformer_EV_Charging | 2024 | 2024 6th International Conference on … | Autoformer, LSTM | Long_Term_Forecasting | 1 |
@@ -306,6 +310,32 @@ Bouaachra et al. · arXiv preprint (arXiv:2604.19841) · 2026
   - Case study limited to dense central Glasgow — generalisation to sparse Scottish regions unclear; CPS network may not represent private/workplace charging.
   - **Proposed future directions**: scaling to all of Scotland; hierarchical multi-scale forecasting (CPID → neighbourhood → local authority, coherent across aggregations); **hybrid two-stage INLA–ML pipeline** — XGBoost first stage for nonlinear covariate interactions, INLA second stage on its residuals (following Hu et al. 2026, "XGBoost meets INLA", wildfire forecasting) — directly relevant to thesis hybrid-model …
 
+### 2026_Li_Behavior_Guided_Online_Probabilistic_EV_Load
+**A Behavior-Guided Online Probabilistic Forecasting Method for Electric vehicle Charging Loads**  
+Li et al. · arXiv preprint arXiv:2608.24441 · 2026
+<https://doi.org/10.48550/arXiv.2608.24441>
+**Models**: Behavior_Guided_Online_Forecaster, LSTM, TCN, PatchTST, FSNet, OneNet  
+**Horizon**: Short_Term_Forecasting  
+**Metrics**: MSE, Pinball_Loss, PICP, PINAW, Coverage_Deviation  
+**Data**: China_Multi_Prototype_EV_Dataset  
+**Features**: Historical_Load, Calendar_Features, Dual_Timescale_Behavior_Descriptors, Behavior_Drift_Intensity
+
+- **What they did:**
+  - Address the dual challenges of strong behavioral heterogeneity across charging stations and severe temporal concept drift under evolving operating conditions in online EV load forecasting.
+  - Propose a behavior-guided online probabilistic forecasting framework integrating a fixed long-term behavioral anchor (60 days) with a rolling short-term state (7 days, 168 hours) to explicitly capture behavioral shifts.
+  - Introduce a semantic prompt encoding mechanism utilizing a frozen language model (DistilGPT2) to map numerical behavioral shifts into semantic representations for drift-aware residual correction.
+  - Implement a delayed-feedback online adaptation mechanism to guarantee temporally consistent model updates when observations become available across different forecasting horizons (1 h and 4 h).
+- **Method core:** **Model Type**: Behavior-Guided Online Probabilistic Forecaster (Dual-Timescale Behavior Representation + Frozen LLM Prompt Encoder + Monotonic Quantile Decoder)
+- **Key results:**
+  - **Station-Wise Ablation Analysis (Fig. 8 p.8)**: Relative Pinball loss improvement of full model over Time-Series-only baseline across the 10 individual charging stations:
+  - Station A1: +5.2%
+  - Station A2: +5.8%
+- **Gaps/Limitations:**
+  - **Memory Footprint of Language Model**: Although DistilGPT2 remains strictly frozen during training and adaptation, storing 81.93M parameters requires noticeably more static storage than lightweight pure-recurrent baselines (LSTM: 0.05M params), which may constrain ultra-low-power micro-RTUs.
+  - **Delayed-Feedback Horizon Penalty**: Because model parameter updates $\theta_u^+$ can only be evaluated once true labels arrive at $u = t+H$, longer forecasting horizons (e.g. Day-Ahead $H=24$) induce a 24-hour feedback lag, making real-time adaptation less responsive to sudden intraday anomalies.
+  - **Station-Isolated Modeling without Spatial Transfer**: The framework models each of the 10 charging stations independently without an underlying spatial-temporal graph adjacency matrix, failing to capture load migration between adjacent charging stations during localized traffic congestion.
+  - **Fixed Anchor Rigidity under Structural Station Changes**: The long-term anchor $b_s^L$ is fixed to the initial 60-day distribution. If a charging station undergoes physical infrastructure expansion (e.g. adding 10 high-power DC chargers), the fixed anchor will permanently misrepresent the baseline, necessitating manual re-anchoring.
+
 ### 2026_Lyapunov_EV_Scheduling
 **Forecast-Enhanced Lyapunov Optimization for Real-Time EV Charging Scheduling**  
 Huang et al. · arXiv preprint arXiv:2604.16873 [math.OC] · 2026
@@ -538,6 +568,32 @@ Tang et al. · Electronics (MDPI), vol. 15, art. 2380 · 2026
   - Feasibility certified only relative to imputed polytopes (no true BMS data in ACN-Data/ElaadNL); validation on true vehicle-side measurements is next step.
   - Bidirectional V2G/G2V exercised only on synthetic dsgrid-TEMPO stress test (real corpora charge-only); future work: degradation co-optimisation head.
 
+### 2026_Pan_Multi_Timescale_EV_Charging_Load_FCW_NB
+**Multi-Timescale Electric Vehicle Charging Load Forecasting Using a Feature-Correlation-Weighted Naive Bayes Model**  
+Pan et al. · Technical Gazette (Tehnički vjesnik), Vol. 33, No. 5, pp. 2098-2111 · 2026
+<https://doi.org/10.17559/tv-20251031003103>
+**Models**: Feature_Correlation_Weighted_Naive_Bayes, Tree_Augmented_Naive_Bayes, Naive_Bayes, Random_Forest, Gradient_Boosting_Machine  
+**Horizon**: Short_Term_Forecasting / Day_Ahead_Forecasting / Multi_Timescale_Forecasting  
+**Metrics**: RMSE, MAE, MAPE, Accuracy, F1_Score  
+**Data**: Household_EV_Charging_Fleet_Dataset  
+**Features**: Travel_Chain_Features, Daily_Mileage, Temperature, Traffic_Speed, State_of_Charge, Road_Grade
+
+- **What they did:**
+  - Resolve the failure of traditional Naive Bayes (NB) models in electric vehicle (EV) charging load forecasting caused by the unrealistic class-conditional independence assumption among coupled spatiotemporal driving and environmental features.
+  - Formulate a novel **Feature-Correlation-Weighted Naive Bayes (FCW-NB)** model that calculates pairwise feature correlation ratios $\tau(x_i, x_j)$ and aggregates them via geometric mean scaling $\omega_X$ into posterior probability computations, achieving structural dependency modeling without the topological complexity and computational burden of Tree-Augmented Naive Bayes (TAN) or Averaged One-Dependence …
+  - Construct a high-fidelity multi-timescale EV travel chain and energy consumption framework incorporating trip start times, travel durations, dwell durations, ambient temperature-dependent HVAC consumption, and a 4-tier road grade speed-energy polynomial model.
+  - Enable high-efficiency multi-timescale load forecasting encompassing short-term dynamic load classification (hourly states: Low $\le 3\text{ kW}$, Medium $3\text{--}20\text{ kW}$, High $> 20\text{ kW}$), daily aggregate load curves, and multi-seasonal variations (summer, autumn, winter) with ultra-fast training (1.05 s) and real-time inference (0.11 ms/sample).
+- **Method core:** **Model Type**: Feature-Correlation-Weighted Naive Bayes (FCW-NB) classifier and continuous load estimator coupled with Monte Carlo travel chain trip generation.
+- **Key results:**
+  - **Classification Performance & Algorithmic Efficiency Comparison (Table 7 p.2107)**:
+  - **Multi-Class Hourly Load Classification Benchmark (Table 8 p.2108)**: Evaluated on 1,944 test intervals across Low ($\le 3\text{ kW}$), Medium ($3\text{--}20\text{ kW}$), and High ($> 20\text{ kW}$) charging load regimes:
+  - **Continuous Hourly Load Curve Regression Accuracy (Table 9 p.2109)**: Continuous quantitative charging load forecasting across all seasons:
+- **Gaps/Limitations:**
+  - **Discretization Sensitivity of Continuous Covariates**: The feature-correlation weighting mechanism relies on categorical binning/discretization of continuous variables (speed, temperature, mileage) to evaluate empirical frequencies $\psi(x_i, x_j)$. Inappropriate bin width selection can introduce quantization noise or sparse bin counts.
+  - **Unidirectional Fleet Demographics**: Evaluated exclusively on private passenger battery electric vehicles with Level-2 AC home charging infrastructure; commercial fleets, electric buses, logistics vans, and ultra-fast DC public charging stations exhibiting different charging elasticity are not addressed.
+  - **Absence of Real-Time Grid Feedback & V2G Dynamics**: The forecasting framework assumes price-inelastic, uncoordinated charging behavior and does not account for dynamic time-of-use tariffs, demand response signals, or bidirectional Vehicle-to-Grid (V2G) power injections.
+  - **Station-Level Spatial Topologies**: The travel chain model simulates aggregated fleet demands within a single municipal zone and does not model multi-node electrical feeder power flows or distribution transformer thermal constraints.
+
 ### 2026_SSM_Transformer_LSTM_Grid_Benchmark
 **Benchmarking State Space Models, Transformers, and Recurrent Networks for US Grid Forecasting**  
 Hong et al. · arXiv preprint (arXiv:2602.21415) · 2026
@@ -559,6 +615,33 @@ Hong et al. · arXiv preprint (arXiv:2602.21415) · 2026
   - **Hourly resolution** — no sub-hourly dynamics relevant to fast-charging ramps.
   - Weather benchmark only at W=24; single seed (42), no significance testing; L=240 not ablated; efficiency measured by parameter count, not wall-clock latency; ancillary-service results preliminary (ERCOT only); excludes foundation models (Chronos, TimesFM), TimeMixer, and hybrid Mamba-Transformer designs.
   - Reanalysis weather instead of operational NWP forecasts inflates weather benefit at longer horizons. **Thesis relevance**: provides exactly the three-way (SSM/Transformer/RNN) architectural comparison Gap T-7 asks for — but at grid aggregate scale, leaving open whether the channel-independence vs cross-variate vs selective-SSM trade-off transfers to sparse, stochastic, price/weather-sensitive station-level EV loads.
+
+### 2026_STAR_Spatio_Temporal_Agentic_Reasoning_EV
+**STAR: Spatio-Temporal Agentic Reasoning for Interpretable Electric Vehicle Charging Demand Prediction**  
+Zhou et al. · Electronics (MDPI), Vol. 15, Issue 17, Article 3833 · 2026
+<https://doi.org/10.3390/electronics15173833>
+**Models**: STAR, Flan_T5, ChatEV, Time_LLM, LLMTime, STGCN, Graph_WaveNet, LSTM, ARIMA  
+**Horizon**: Short_Term_Forecasting  
+**Metrics**: RMSE, MAE, MAPE  
+**Data**: ST_EVCDP  
+**Features**: Temporal_Patching, Urban_Knowledge_Graph, Chain_of_Thought_Reasoning, Charging_Occupancy_Ratio, Electricity_Price, Historical_Load
+
+- **What they did:**
+  - Re-architect urban EV charging demand prediction from a translation-based paradigm (text-to-text conversion) into a generative spatio-temporal agentic reasoning framework (STAR).
+  - Resolve the numerical precision loss of tokenized time series by introducing a **Temporal Patching Alignment** mechanism that projects continuous multi-variate segments into high-dimensional semantic tokens, avoiding string-token fragmentation.
+  - Capture non-Euclidean urban spatial dependencies through a **Graph-Conditioned Spatial Context Fusion (GCSAF)** module, actively querying an Urban Knowledge Graph (UKG) via cross-attention topological retrieval based on temporal query states.
+  - Emulate "System 2" deliberative cognition via an **Agentic Chain-of-Thought (CoT) Inference Engine**, forcing the LLM agent to articulate intermediate reasoning traces (trend identification, spatial causality, contextual synthesis) before generating numerical predictions.
+  - Deploy a two-stage training paradigm: Stage 1 multi-modal alignment pretraining (frozen LLM), followed by Stage 2 end-to-end LoRA fine-tuning optimizing a hybrid loss balancing discrete rationale generation with continuous regression.
+- **Method core:** **Model Type**: Spatio-Temporal Agentic Reasoning Network (Temporal Patching + GAT Structural Vector Store + Cross-Attention Spatial Retrieval + Flan-T5 Reasoning Backbone + LoRA Adapter + Linear Prediction Head).
+- **Key results:**
+  - **Full Benchmark Comparison Across Horizons (Table 3 p.16)**: *(Note: RMSE and MAE values are reported in $\times 10^{-2}$. Best in bold, second-best underlined).*
+  - **Horizon Scaling & Precision Preservation**: At the 60-min horizon, STAR achieves an RMSE of $5.18 \times 10^{-2}$, representing a **27.3% improvement** over ChatEV ($7.13 \times 10^{-2}$) and **30.2% improvement** over Graph WaveNet ($7.42 \times 10^{-2}$). While text-tokenized models (ChatEV, PromptCast) suffer …
+  - **Ablation Study (Table 4 p.18, 60 min horizon)**:
+- **Gaps/Limitations:**
+  - **Teacher Distillation Dependency**: Ground-truth reasoning traces $\mathcal{R}_{gt}$ require distillation from proprietary closed-source models (GPT-4), which incurs API costs and limits fully self-contained on-premises offline training.
+  - **Static Graph Topology**: The UKG distance threshold $D_{\max} = 10\text{ km}$ and road-network distance matrix remain static, failing to reflect dynamic traffic congestion, road closures, or temporary charging station outages.
+  - **Deterministic Point Forecast Head**: While STAR generates rich qualitative reasoning traces explaining demand variance, its numerical output head produces deterministic point forecasts rather than full probabilistic distributions or quantile intervals ($P_{10}, P_{50}, P_{90}$).
+  - **Single-City Validation**: Validation is conducted exclusively on the Shenzhen ST-EVCDP dataset; cross-city transferability across differing national charging standards (e.g. US CCS/NACS or European Mennekes) remains unverified.
 
 ### 2026_Similar_Day_Selection_EV_Load
 **A similar day selection framework with heterogeneous feature integration for electric vehicle charging load forecasting**  
@@ -702,6 +785,32 @@ Wang et al. · Pattern Recognition Letters, Vol. 206, pp. 8–14 (Elsevier) · 2
   - Only 57/247 zones have dynamic pricing; elasticity learning is constrained by sparse dynamic-price coverage.
   - Conclusion text inconsistently states "outperforms 14 baselines" vs 16 baselines compared in Section 3.2/Table 1.
   - Data/code availability by request only — reproducibility depends on authors.
+
+### 2026_Yadav_Thermal_Aware_Fast_EV_Charging_CNN_BiLSTM
+**Thermal aware fast EV charging and intelligent energy management using CNN-BiLSTM under highly variable renewable energy conditions**  
+Yadav et al. · Scientific Reports (Nature), Vol. 16, Article 69909 · 2026
+<https://doi.org/10.1038/s41598-026-69909-1>
+**Models**: CNN_BiLSTM, Adaptive_Sliding_Mode_Control, LSTM, CNN, PID, Fuzzy_Logic  
+**Horizon**: Short_Term_Forecasting  
+**Metrics**: RMSE, MSE, MAE, Total_Harmonic_Distortion  
+**Data**: NASA_Li_Ion_Battery_Dataset; Renewable_EV_Charging_Thermal_Dataset  
+**Features**: Battery_Temperature, State_of_Charge, Battery_Current, Battery_Voltage, Solar_Irradiance, Wind_Speed, DC_Bus_Voltage
+
+- **What they did:**
+  - Resolve the critical operational bottleneck where extremely fast EV charging (up to 2C rate) combined with highly intermittent renewable energy generation (solar PV and wind gusts) induces severe distribution transformer stress, DC bus voltage fluctuations, high total harmonic distortion (THD), and catastrophic battery thermal runaway.
+  - Propose a novel hybrid CNN-BiLSTM-assisted Adaptive Sliding Mode Control (CBA) framework for grid-connected renewable-powered EV fast charging stations. The CNN-BiLSTM operates as an intelligent feedforward predictor for battery state of charge (SoC), temperature dynamics, and renewable disturbance forecasting, while ASMC serves as a robust closed-loop feedback controller enforcing strict physical and thermal …
+  - Integrate an advanced composite Battery Thermal Management System (BTMS) combining paraffin-based phase change material (PCM), graphene conductive additives, aluminum heat-dissipating fins, and active liquid cooling channels to clamp maximum cell temperatures below the 50 °C safety degradation ceiling.
+  - Rigorously validate the complete electro-thermal-mechanical system through both extensive numerical simulations and an experimental hardware-in-the-loop (HIL) laboratory testbench based on a dSPACE DS1103 real-time platform, a 40 kW DC-DC converter, an 18 kW solar array, a 15 kVA PMSG wind turbine emulator, and multi-capacity Li-ion battery packs.
+- **Method core:** **Model Type**: CNN-BiLSTM Assisted Adaptive Sliding Mode Control (CBA) Architecture (Dual-Layer Feedforward AI Disturbance Compensator + Feedback Variable-Structure Controller). — **CNN-BiLSTM Feedforward Architecture**:
+- **Key results:**
+  - **Comprehensive Controller Benchmark (Table 7 p.13)**:
+  - **Grid Power Quality & Harmonic Decomposition (Table 8 p.23)**:
+  - **Dynamic Similarity Validation between 160 kW Simulation and 18 kW Hardware (Table 9 p.28)**:
+- **Gaps/Limitations:**
+  - **Lack of Theoretical CNN-BiLSTM Error Bounds**: The feedforward neural network disturbance estimation error $\tilde{d}(t)$ is assumed to be bounded by a constant $\bar{D}_{est}$ in the Lyapunov stability proof, but an analytical error bound derived directly from neural network weights and Lipschitz continuity is not established.
+  - **Hardware Computational Overhead**: While the dSPACE DS1103 handles the $100\ \mu\text{s}$ sampling loop for ASMC switching, executing bidirectional LSTM recurrent inferences at microsecond timescales requires dedicated FPGA coprocessors or downsampled multi-rate control loops ($100\ \mu\text{s}$ for ASMC, $10\text{ ms}$ for CNN-BiLSTM).
+  - **Battery Degradation & Aging Coupling**: The experimental evaluation focuses on short-term 15-minute fast-charging profiles (20% to 85% SoC). The long-term impact on solid-electrolyte interphase (SEI) growth, lithium plating, and capacity fade over 1,000+ fast-charging cycles was not experimentally tracked.
+  - **Uniform Cell Temperature Assumption**: The lumped-parameter thermal model discretizes the cell into core, shell, and surface nodes, neglecting localized spatial thermal gradients and micro-channel coolant flow maldistribution across large multi-cell battery packs (e.g. 100+ cells in series).
 
 ### 2025_BWO_ICEEMDAN_iTransformer
 **BWO–ICEEMDAN–iTransformer: A Short-Term Load Forecasting Model for Power Systems with Parameter Optimization**  
@@ -964,6 +1073,33 @@ Tian et al. · IEEE Access, Vol. 13, pp. 29000-29017 · 2025
   - Computational efficiency optimization targeted for future real-time deployment.
   - Daily aggregation discards intra-day load shape; transferability to other spatio-temporal domains (renewables, urban traffic) left untested.
   - Thesis gap: multi-scale pyramid attention is a candidate module for handling sparse station networks; deterministic point forecasts only (no uncertainty quantification).
+
+### 2025_Mansour_Hybrid_XGBoost_BiLSTM_EV_Load
+**Electric vehicles charging stations load forecasting based on hybrid XGBoost-BiLSTM model**  
+Mansour et al. · Scientific Reports 16:374 · 2025
+<https://doi.org/10.1038/s41598-025-29739-z>
+**Models**: XGBoost, BiLSTM, LightGBM, Ensemble_Stacking, CNN, TCN, Transformer, SARIMAX, Prophet  
+**Horizon**: Short_Term_Forecasting  
+**Metrics**: MAE, MSE, RMSE, R_squared  
+**Data**: Caltech_ACN; Synthetic_Cross_Site_EVCS_Dataset  
+**Features**: kWhDelivered, Charging_Duration, Arrival_Departure_Time, Calendar_Features, Calendar_Features, Lag_Features, Rolling_Mean_Features, Holiday_Indicator
+
+- **What they did:**
+  - Short-term, hourly, **station-level** EV charging load forecasting of session energy delivered (kWhDelivered) for energy management and grid stability.
+  - Contributions:
+  - **Hybrid 3**: a hybrid XGBoost–BiLSTM **stacking ensemble** with an XGBoost meta-learner that learns optimal nonlinear combinations of base-learner predictions.
+  - Comprehensive benchmarking against **24 baseline models** spanning statistical (Persistence, Seasonal Naïve, SARIMAX, Prophet), ML (XGBoost, LightGBM), DL (CNN, TCN, Transformer, BiLSTM), and ensemble families (boosting/bagging/stacking/weighted), plus two alternative hybrids (Hybrid 1 feature concatenation; Hybrid 2 sequential prediction fusion).
+  - Five-fold walk-forward validation, one-way ANOVA significance testing, component-wise ablation, and cross-site external validation on a synthetic ~1.96M-session dataset.
+- **Method core:** **Hybrid 3 pipeline**: (1) optimized XGBoost base regressor (Optuna-tuned n_estimators/max_depth/learning_rate) trained on scaled features; (2) BiLSTM with three bidirectional LSTM layers (128, 64, 64 units), L2 = 0.0001, dropout = 0.07, learning rate 0.0005 (AdamW), batch size 128, on 3D reshaped input; (3) their predictions stacked column-wise into meta-feature matrices; (4) …
+- **Key results:**
+  - **Cleaned data test set (Table 7)**: Hybrid 3 **MAE 2.6870 kWh / RMSE 3.9825 kWh / R² 0.6395** — 3.4% better than standalone BiLSTM (MAE 2.7816, R² 0.5950), ranked 4th overall. Best model: Boosting (XGBoost+BiLSTM+LightGBM) MAE 2.6432 / R² 0.6437; Weighted Blending/Sum (XGB+BiLSTM+LGBM) 2.6438 / R² 0.6445; LightGBM …
+  - **Original (outlier-retained) data (Table 8)**: Hybrid 3 led by test MAE **3.5431 kWh / RMSE 5.9546 / R² 0.5285**, showing robustness to noise; TCN unstable (train MAE 3246 kWh).
+  - **Walk-forward validation (5 folds)**: Hybrid 3 lowest mean **MAE 2.5351 kWh (SD 1.2885)** and highest mean **R² 0.6289**, but high variability (CV 0.5082); best fold MAE 1.27 kWh / R² 0.91. XGBoost (mean MAE 3.0963, CV 0.1080) and LightGBM (3.1581, CV 0.1226) more stable → preferable for real-time deployment.
+- **Gaps/Limitations:**
+  - Single real site (ACN-Caltech) training limits geographic/operational generalization — demonstrated by weak zero-shot cross-site transfer (R² ≈ 0.01); domain adaptation or retraining needed.
+  - Heavy reliance on accurate charging-duration data, which may be unavailable for long-horizon forecasts; temporal features are overshadowed, so time-of-use/grid-event-driven variation is poorly captured.
+  - High walk-forward CV (0.51) indicates sensitivity to temporal drift → periodic (e.g., monthly) retraining advised.
+  - Future work: incorporate weather/electricity prices/demand-response events; reinforcement-learning-based forecast-to-control; adaptive ensemble weighting; lightweight hybrids; enhanced SHAP/attention explainability.
 
 ### 2025_Meta_Learning_Physics_Informed_GACN_Power_System
 **Meta-Learning Enhanced Physics-Informed Graph Attention Convolutional Network for Distribution Power System State Estimation**  
@@ -1281,33 +1417,6 @@ Han et al. · Processes · 2025
   - Collaborative cloud assumed semi-honest ("not purely malicious"); malicious-cloud inference not covered — future work on data decomposition and multi-cloud collaborative training.
   - Encrypted offline training still ~10× slower than local training (homomorphic overhead); online stage avoids encryption.
   - Only simulated dispatch-generated data (no real charging-session records); single-station target per case.
-
-### 2026_Hybrid_XGBoost_BiLSTM_EV_Load
-**Electric vehicles charging stations load forecasting based on hybrid XGBoost-BiLSTM model**  
-Mansour et al. · Scientific Reports 16:374 · 2025
-<https://doi.org/10.1038/s41598-025-29739-z>
-**Models**: XGBoost, BiLSTM, LightGBM, Ensemble_Stacking, CNN, TCN, Transformer, SARIMAX, Prophet  
-**Horizon**: Short_Term_Forecasting  
-**Metrics**: MAE, MSE, RMSE, R_squared  
-**Data**: Caltech_ACN; Synthetic_Cross_Site_EVCS_Dataset  
-**Features**: kWhDelivered, Charging_Duration, Arrival_Departure_Time, Calendar_Features, Calendar_Features, Lag_Features, Rolling_Mean_Features, Holiday_Indicator
-
-- **What they did:**
-  - Short-term, hourly, **station-level** EV charging load forecasting of session energy delivered (kWhDelivered) for energy management and grid stability.
-  - Contributions:
-  - **Hybrid 3**: a hybrid XGBoost–BiLSTM **stacking ensemble** with an XGBoost meta-learner that learns optimal nonlinear combinations of base-learner predictions.
-  - Comprehensive benchmarking against **24 baseline models** spanning statistical (Persistence, Seasonal Naïve, SARIMAX, Prophet), ML (XGBoost, LightGBM), DL (CNN, TCN, Transformer, BiLSTM), and ensemble families (boosting/bagging/stacking/weighted), plus two alternative hybrids (Hybrid 1 feature concatenation; Hybrid 2 sequential prediction fusion).
-  - Five-fold walk-forward validation, one-way ANOVA significance testing, component-wise ablation, and cross-site external validation on a synthetic ~1.96M-session dataset.
-- **Method core:** **Hybrid 3 pipeline**: (1) optimized XGBoost base regressor (Optuna-tuned n_estimators/max_depth/learning_rate) trained on scaled features; (2) BiLSTM with three bidirectional LSTM layers (128, 64, 64 units), L2 = 0.0001, dropout = 0.07, learning rate 0.0005 (AdamW), batch size 128, on 3D reshaped input; (3) their predictions stacked column-wise into meta-feature matrices; (4) …
-- **Key results:**
-  - **Cleaned data test set (Table 7)**: Hybrid 3 **MAE 2.6870 kWh / RMSE 3.9825 kWh / R² 0.6395** — 3.4% better than standalone BiLSTM (MAE 2.7816, R² 0.5950), ranked 4th overall. Best model: Boosting (XGBoost+BiLSTM+LightGBM) MAE 2.6432 / R² 0.6437; Weighted Blending/Sum (XGB+BiLSTM+LGBM) 2.6438 / R² 0.6445; LightGBM …
-  - **Original (outlier-retained) data (Table 8)**: Hybrid 3 led by test MAE **3.5431 kWh / RMSE 5.9546 / R² 0.5285**, showing robustness to noise; TCN unstable (train MAE 3246 kWh).
-  - **Walk-forward validation (5 folds)**: Hybrid 3 lowest mean **MAE 2.5351 kWh (SD 1.2885)** and highest mean **R² 0.6289**, but high variability (CV 0.5082); best fold MAE 1.27 kWh / R² 0.91. XGBoost (mean MAE 3.0963, CV 0.1080) and LightGBM (3.1581, CV 0.1226) more stable → preferable for real-time deployment.
-- **Gaps/Limitations:**
-  - Single real site (ACN-Caltech) training limits geographic/operational generalization — demonstrated by weak zero-shot cross-site transfer (R² ≈ 0.01); domain adaptation or retraining needed.
-  - Heavy reliance on accurate charging-duration data, which may be unavailable for long-horizon forecasts; temporal features are overshadowed, so time-of-use/grid-event-driven variation is poorly captured.
-  - High walk-forward CV (0.51) indicates sensitivity to temporal drift → periodic (e.g., monthly) retraining advised.
-  - Future work: incorporate weather/electricity prices/demand-response events; reinforcement-learning-based forecast-to-control; adaptive ensemble weighting; lightweight hybrids; enhanced SHAP/attention explainability.
 
 ### 2024_Adaptive_Probabilistic_Netload
 **Adaptive Probabilistic Forecasting of Electricity (Net-)Load**  
@@ -2029,7 +2138,7 @@ Xiong et al. · 2023 2nd Asia Power and Electrical Technology Conference (APET),
   - No comparison against classical ML baselines (SVR, PSO-SVM) or recent hybrid models; no statistical significance testing.
   - Hyperparameters (kernel size, LSTM units, number of encoder layers) not systematically tuned or justified; training details (optimizer, epochs, loss function) not reported in extracted text.
   - Single-step-ahead prediction only (96-point daily profile implied); no multi-horizon evaluation.
-  - Research gap: ensemble/hybrid approaches with richer feature sets and probabilistic uncertainty quantification remain open — connects to 2020_Ensemble_EV_Load and 2026_Hybrid_XGBoost_BiLSTM_EV_Load.
+  - Research gap: ensemble/hybrid approaches with richer feature sets and probabilistic uncertainty quantification remain open — connects to 2020_Ensemble_EV_Load and 2025_Mansour_Hybrid_XGBoost_BiLSTM_EV_Load.
 
 ### 2023_Crossformer_Cross_Dimension_Dependency
 **Crossformer: Transformer Utilizing Cross-Dimension Dependency for Multivariate Time Series Forecasting**  

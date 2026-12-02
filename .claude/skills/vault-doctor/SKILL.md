@@ -17,7 +17,11 @@ This skill acts as an automated diagnostic and maintenance protocol for the enti
 1. **Broken Link Detection & Resolution:** Scans all 1,190+ notes to find unresolved `[[wikilinks]]` and identify suggestions or canonical note renames.
 2. **Catalog & Citation Synchronization:** Ensures that `wiki/papers/*.md` (118 notes), `raw_sources/*.pdf` (119 PDFs), `raw_sources/paper_index.md`, `index.md`, and `thesis_references.bib` have exact 1-to-1 parity.
 3. **YAML Frontmatter Integrity Check:** Scans all paper summaries to confirm they contain mandatory YAML keys (`title`, `authors`, `year`, `doi_url`, `models_used`, `datasets_used`, `metrics`) and valid formatting.
-4. **Automated Repair & AI Digest Regeneration:** Automatically rebuilds out-of-sync catalogs and reruns `gen_paper_digest.py` to keep `paper_digest.md` up to date.
+4. **Deep BibTeX & Citation Integrity Audit (`/vault-doctor bibtex`):**
+   - **Ghost Citations:** Scans manuscript drafts and chapter notes for `\cite{key}` that do not exist in `thesis_references.bib`.
+   - **Orphan Citations:** Detects `.bib` entries never referenced in the vault.
+   - **Metadata & Style Linter:** Audits missing DOIs, volume, pages, year, author separators (`and`), and uppercase bracing `{{EV}}` / `{{LSTM}}` to prevent BibTeX lowercasing.
+5. **Automated Repair & AI Digest Regeneration:** Automatically rebuilds out-of-sync catalogs and reruns `gen_paper_digest.py` to keep `paper_digest.md` up to date.
 
 ---
 

@@ -56,7 +56,7 @@ tags: [feature, weather, traffic, contextual, external]
 - 2023 — [[2023_Transformer_EV_Demand]] : NOAA-derived temperature max/min, snowfall and precipitation as Transformer exogenous features.
 - 2023 — [[2023_Multi_Branch_ResTrans_Solar]] : Full NSRDB meteorological suite (GHI/DNI/DHI, wind, pressure, solar zenith) in multi-branch ResTrans.
 - 2024 — [[2024_Attention_Spatiotemporal_MultiGraph_EV_Load]] : Temperature/humidity/wind-speed node features in attention multigraph network (Beijing).
-- 2025 — [[2026_Hybrid_XGBoost_BiLSTM_EV_Load]] : Adding synthetic temperature/humidity and retraining only the meta-learner improved cross-site MAE from 4.16 → **2.94 kWh** (29.3%).
+- 2025 — [[2025_Mansour_Hybrid_XGBoost_BiLSTM_EV_Load]] : Adding synthetic temperature/humidity and retraining only the meta-learner improved cross-site MAE from 4.16 → **2.94 kWh** (29.3%).
 - 2025 — [[2025_Vertical_Federated_EGAT_LSTM]] : Traffic flow as vertically-held private feature fused with grid-side data via federated EGAT-LSTM.
 - 2026 — [[2026_CNN_LSTM_Attention_Fast_Charging]] : Temperature/humidity/wind speed + NREL SAM irradiance features for DC fast-charging forecasting.
 - 2026 — [[2026_TFT_Conformal_Environmental_EV_Load]] : Open-Meteo temperature/rainfall/solar radiation as TFT known future inputs; VSN flags them as comparatively low-importance vs temporal features on Palo Alto data.
@@ -85,3 +85,7 @@ tags: [feature, weather, traffic, contextual, external]
 - [[Arrival_Departure_Time]]
 - [[Electricity_Tariff]]
 - [[CAT_Former]]
+
+## Literature Usage
+- [[2025_QR_LSTM_Attention_EV_Load]] — Probabilistic Forecast of EV Charging Demand using Quantile Regression and LSTM with Attention Mechanism
+- [[2025_CAT_Former_Short_Term_EV]] — Short term demand forecasting of electric vehicle charging stations using context aware temporal transformer model

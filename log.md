@@ -5,13 +5,10 @@ Append-only log recording all ingestion, synthesis, and maintenance operations.
 ---
 
 ## [2026-09-14] maintenance | Vault Link Repair & Catalog Resync (118 Papers)
-- **Broken Link Repair**: Fixed 22 broken targets across 43 notes (69 occurrences) that remained after previous stub file cleanups. Updated links to canonical notes (e.g. 2026_PC_M3_Mamba_EV_Clusters, 2026_Lyapunov_EV_Scheduling, 2026_Hybrid_XGBoost_BiLSTM_EV_Load, 2014_Kingma_Adam_Optimization, 2019_ApplSci_EV_Load_Forecasting, 2021_Day_Ahead_EV_Demand).
-- **Audit Tool Enhancement**: Updated scripts/report_broken_links.py to resolve root-level markdown notes (
-esearch_gaps.md, index.md, etc.).
+- **Broken Link Repair**: Fixed 22 broken targets across 43 notes (69 occurrences) that remained after previous stub file cleanups. Updated links to canonical notes (e.g. 2026_PC_M3_Mamba_EV_Clusters, 2026_Lyapunov_EV_Scheduling, 2025_Mansour_Hybrid_XGBoost_BiLSTM_EV_Load, 2014_Kingma_Adam_Optimization, 2019_ApplSci_EV_Load_Forecasting, 2021_Day_Ahead_EV_Demand).
+- **Audit Tool Enhancement**: Updated scripts/report_broken_links.py to resolve root-level markdown notes (`research_gaps.md`, `index.md`, etc.).
 - **Catalog Synchronization**:
-  - Rebuilt 
-aw_sources/paper_index.md with complete 1-118 sequential list mapped to PDFs in 
-aw_sources/.
+  - Rebuilt `raw_sources/paper_index.md` with complete 1-118 sequential list mapped to PDFs in `raw_sources/`.
   - Cleaned up duplicate stub lines at bottom of index.md and synchronized count from 130 to 118.
 - **Verification**: Ran scripts/report_broken_links.py confirming **0 broken targets** across 8,919 links in 1,191 notes. Regenerated paper_digest.md with all 118 papers.
 
@@ -75,10 +72,10 @@ aw_sources/.
 - Extracted mathematical equations: Virtual Demand Queue $q_g(t)$, Virtual Delay Queue $z_g(t)$, Drift-Plus-Penalty Minimization P5', Maximum Delay Bound $D_g < O(w)$, Optimality Cost Gap $O(1/wV)$.
 - Created `wiki/papers/2021_Huang_Lyapunov_EV_Scheduling.md` and updated `wiki/models/Lyapunov_Optimization.md`.
 
-## [2026-07-31] ingest | 2021_Dabbaghjamanesh_RL_Q_Learning_EV_Load
+## [2026-07-31] ingest | 2021_RL_Q_Learning_EV_Load
 - Ingested paper by Dabbaghjamanesh et al. (IEEE TII 2021).
 - Extracted mathematical equations: PHEV SOC & Charging Duration $t_D$, Q-learning Value Update, Exponential Error Reward Function $r_t(\lambda_i)$.
-- Created `wiki/papers/2021_Dabbaghjamanesh_RL_Q_Learning_EV_Load.md` and updated `wiki/models/Q_Learning.md`.
+- Created `wiki/papers/2021_RL_Q_Learning_EV_Load.md` and updated `wiki/models/Q_Learning.md`.
 
 ## [2026-07-31] ingest | 2022_Zhang_GCN_TRN_EV_Availability
 - Ingested paper by Zhang & Wang (ACM CSSE 2022).
@@ -170,20 +167,20 @@ aw_sources/.
 - Extracted mathematical equations: Wavelet Noise Reduction (WNR) db4 DWT, ResMMoT Top-$K$ Sparse MoE Routing $y = \sum_{i \in S} g_i(x) f_i(x)$, Informer ProbSparse Attention $\mathcal{A}(Q, K, V)$.
 - Created `wiki/papers/2025_Bao_ResMMoT_Informer_Time_Series.md` and updated `wiki/models/ResMMoT_Informer.md`.
 
-## [2026-07-31] ingest | 2025_Tian_MSSTGAN_City_EV_Load
+## [2026-07-31] ingest | 2025_MSSTGAN_City_EV_Load
 - Ingested paper by Tian et al. (IEEE Access 2025).
 - Extracted mathematical equations: Spatio-Temporal Embedding $X_{\text{STE}}$, Pyramid Split Spatial Attention $H_S^{(l)} = \text{Softmax}(X_q X_k^T / \sqrt{D}) X_v$, Adaptive Gated Fusion $H^{(l)} = z \odot H_S + (1-z) \odot H_T$.
-- Created `wiki/papers/2025_Tian_MSSTGAN_City_EV_Load.md` and updated `wiki/models/MSSTGAN.md`.
+- Created `wiki/papers/2025_MSSTGAN_City_EV_Load.md` and updated `wiki/models/MSSTGAN.md`.
 
-## [2026-07-31] ingest | 2025_Matrone_QR_LSTM_Attention_EV_Load
+## [2026-07-31] ingest | 2025_QR_LSTM_Attention_EV_Load
 - Ingested paper by Matrone et al. (ACM E-Energy 2025).
 - Extracted mathematical equations: LSTM Encoder-Decoder with Attention, Pinball Loss $L_\tau(y, \hat{y})$, Continuous Ranked Probability Score $\text{CRPS}(\hat{F}, y)$.
-- Created `wiki/papers/2025_Matrone_QR_LSTM_Attention_EV_Load.md` and updated `wiki/models/QR_LSTM_Attention.md`.
+- Created `wiki/papers/2025_QR_LSTM_Attention_EV_Load.md` and updated `wiki/models/QR_LSTM_Attention.md`.
 
-## [2026-07-31] ingest | 2025_Hussain_CAT_Former_Short_Term_EV
+## [2026-07-31] ingest | 2025_CAT_Former_Short_Term_EV
 - Ingested paper by Hussain et al. (Scientific Reports 2025).
 - Extracted mathematical equations: Temporal Vector $X_{\text{temporal}}$, Contextual Vector $X_{\text{context}} = [S_{\text{lat}}, S_{\text{long}}, W_{\text{temp}}, W_{\text{percip}}, W_{\text{wind}}]$, Multi-Head Self-Attention Decoder Output.
-- Created `wiki/papers/2025_Hussain_CAT_Former_Short_Term_EV.md` and updated `wiki/models/CAT_Former.md`.
+- Created `wiki/papers/2025_CAT_Former_Short_Term_EV.md` and updated `wiki/models/CAT_Former.md`.
 
 ## [2026-07-31] ingest | 2026_Romia_CNN_LSTM_Attention_Fast_Charging
 - Ingested paper by Romia & Huang (IEEE TIA 2026).
@@ -618,3 +615,100 @@ aw_sources/.
 - **Digest & Integrity**: Regenerated `paper_digest.md` (130 papers, 391 KB). Integrity audit passed 100% with 0 leftover old wikilinks.
 
 - **Post-Migration Audit**: Resolved all 20 historical ghost links (e.g., misformatted `[[_refs]]` strings and invalid cross-references) to reach **0 Ghost Links** across all 130 papers (G6 Compliance 100%).
+
+## [2026-09-15] ingest | 2026_Li_Behavior_Guided_Online_Probabilistic_EV_Load
+- **Pre-flight & Duplicate Check**: Passed 3-place duplicate checks (a) raw_sources/New/2608.24441.pdf -> raw_sources/2026_Li_Behavior_Guided_Online_Probabilistic_EV_Load.pdf canonical copy; (b) no matching note in wiki/papers/; (c) verified arXiv:2608.24441 uniqueness via OpenAlex metadata query.
+- **Full Text Extraction**: Extracted 10 pages (50,299 chars) to `scratch/txt/2026_Li_Behavior_Guided_Online_Probabilistic_EV_Load.txt` and `scratch/txt/2608.24441.txt` via PyMuPDF.
+- **Paper Note Creation**: Created `wiki/papers/2026_Li_Behavior_Guided_Online_Probabilistic_EV_Load.md` strictly following `schema.md` template with PaperSkeletonBuilder and Python raw string `r"""` (0 control chars, 13 verbatim LaTeX equations with `\tag{1}`..`\tag{13}`, 0 ghost links).
+- **Refs Dump**: Created `wiki/references/2026_Li_Behavior_Guided_Online_Probabilistic_EV_Load_refs.md` containing all 28 extracted citations verbatim.
+- **Concept Propagation**:
+  - Models (6): [[Behavior_Guided_Online_Forecaster]] (created), [[FSNet]] (created), [[OneNet]] (created), [[LSTM]] (updated), [[PatchTST]] (updated), [[TCN]] (updated).
+  - Datasets (1): [[China_Multi_Prototype_EV_Dataset]] (created).
+  - Features (4): [[Dual_Timescale_Behavior_Descriptors]] (created), [[Behavior_Drift_Intensity]] (created), [[Historical_Load]] (updated), [[Calendar_Features]] (updated).
+  - Horizons (1): [[Short_Term_Forecasting]] (updated).
+  - Metrics (5): [[Coverage_Deviation]] (created), [[PINAW]] (created), [[Pinball_Loss]] (updated), [[PICP]] (updated), [[MSE]] (updated).
+- **Catalogs Updated**: `raw_sources/paper_index.md` (#119), `index.md` (119 papers), `thesis_references.bib` (added `@article{li2026behavior}`), `dataset_extraction_report.md` (#78).
+- **Verification & DoD**: All Gates G1-G8 passed.
+
+## [2026-09-15] ingest | 2026_STAR_Spatio_Temporal_Agentic_Reasoning_EV
+- **Pre-flight & Duplicate Check**: Passed 3-place duplicate checks: (a) raw_sources/New/2026_STAR_Agentic_Reasoning_EV.pdf -> raw_sources/2026_STAR_Spatio_Temporal_Agentic_Reasoning_EV.pdf canonical copy; (b) no matching note in wiki/papers/; (c) verified DOI 10.3390/electronics15173833 uniqueness.
+- **Full Text Extraction**: Extracted 27 pages (93,695 chars) to `scratch/txt/2026_STAR_Spatio_Temporal_Agentic_Reasoning_EV.txt` via PyMuPDF.
+- **Paper Note Creation**: Created `wiki/papers/2026_STAR_Spatio_Temporal_Agentic_Reasoning_EV.md` strictly following `schema.md` template with raw string `r"""` (0 control chars, 17 verbatim LaTeX equations with `\tag{1}`..`\tag{17}`, 0 ghost links).
+- **Refs Dump**: Created `wiki/references/2026_STAR_Spatio_Temporal_Agentic_Reasoning_EV_refs.md` containing all 51 extracted citations verbatim.
+- **Concept Propagation**:
+  - Models (9): [[STAR]] (created), [[Flan_T5]] (created), [[ChatEV]] (created), [[Time_LLM]] (created), [[STGCN]] (updated), [[Graph_WaveNet]] (updated), [[LLMTime]] (updated), [[LSTM]] (updated), [[ARIMA]] (updated).
+  - Datasets (1): [[ST_EVCDP]] (created).
+  - Features (6): [[Temporal_Patching]] (created), [[Urban_Knowledge_Graph]] (created), [[Chain_of_Thought_Reasoning]] (created), [[Charging_Occupancy_Ratio]] (created), [[Electricity_Price]] (created), [[Historical_Load]] (updated).
+  - Metrics (3): [[RMSE]] (updated), [[MAE]] (updated), [[MAPE]] (updated).
+  - Horizons (1): [[Short_Term_Forecasting]] (updated).
+- **Catalogs Updated**: `raw_sources/paper_index.md` (#120), `index.md` (120 papers), `thesis_references.bib` (added `@article{zhou2026star}`), `dataset_extraction_report.md` (#79).
+- **Verification & DoD**: All Gates G1-G8 passed.
+## [2026-09-15] ingest | 2026_Yadav_Thermal_Aware_Fast_EV_Charging_CNN_BiLSTM
+- **Pre-flight & Duplicate Check**: Passed 3-place duplicate checks: (a) raw_sources/New/2026_Thermal_Aware_Fast_EV_Charging_CNN_BiLSTM.pdf -> raw_sources/2026_Yadav_Thermal_Aware_Fast_EV_Charging_CNN_BiLSTM.pdf canonical copy; (b) no matching note in wiki/papers/; (c) verified DOI 10.1038/s41598-026-69909-1 uniqueness in Scientific Reports.
+- **Full Text Extraction**: Extracted 35 pages (94,977 chars, 2,016 lines) to `scratch/txt/2026_Yadav_Thermal_Aware_Fast_EV_Charging_CNN_BiLSTM.txt` via PyMuPDF.
+- **Paper Note Creation**: Created `wiki/papers/2026_Yadav_Thermal_Aware_Fast_EV_Charging_CNN_BiLSTM.md` strictly following `schema.md` template with raw string `r"""` (0 control chars, 45 verbatim LaTeX equations with `\tag{1}`..`\tag{45}`, 0 ghost links).
+- **Refs Dump**: Created `wiki/references/2026_Yadav_Thermal_Aware_Fast_EV_Charging_CNN_BiLSTM_refs.md` containing all 30 extracted citations verbatim.
+- **Concept Propagation**:
+  - Models (6): [[CNN_BiLSTM]] (created), [[Adaptive_Sliding_Mode_Control]] (created), [[PID]] (created), [[Fuzzy_Logic]] (updated), [[LSTM]] (updated), [[CNN]] (updated), [[BiLSTM]] (updated).
+  - Datasets (2): [[NASA_Li_Ion_Battery_Dataset]] (created), [[Renewable_EV_Charging_Thermal_Dataset]] (created).
+  - Features (7): [[Battery_Temperature]] (created), [[Battery_Current]] (created), [[Battery_Voltage]] (created), [[Solar_Irradiance]] (created), [[DC_Bus_Voltage]] (created), [[Temperature]] (updated), [[Solar_Power]] (updated), [[State_of_Charge]] (updated), [[Wind_Speed]] (updated).
+  - Metrics (4): [[Total_Harmonic_Distortion]] (created), [[RMSE]] (updated), [[MSE]] (updated), [[MAE]] (updated).
+  - Horizons (1): [[Short_Term_Forecasting]] (updated).
+- **Catalogs Updated**: `raw_sources/paper_index.md` (#121), `index.md` (121 papers), `thesis_references.bib` (added `@article{yadav2026thermal}`), `dataset_extraction_report.md` (#80).
+- **Verification & DoD**: All Gates G1-G8 passed.
+## [2026-09-15] ingest | 2026_Pan_Multi_Timescale_EV_Charging_Load_FCW_NB
+- **Pre-flight & Duplicate Check**: Passed 3-place duplicate checks: (a) raw_sources/2026_Pan_Multi_Timescale_EV_Charging_Load_FCW_NB.pdf canonical copy verified; (b) no matching note in wiki/papers/; (c) verified DOI 10.17559/tv-20251031003103 uniqueness in Technical Gazette (Tehnički vjesnik).
+- **Full Text Extraction**: Extracted 14 pages (85,912 chars, 3,171 lines) to `scratch/txt/2026_Pan_Multi_Timescale_EV_Charging_Load_FCW_NB.txt` via PyMuPDF.
+- **Paper Note Creation**: Created `wiki/papers/2026_Pan_Multi_Timescale_EV_Charging_Load_FCW_NB.md` strictly following `schema.md` template with raw string `r"""` (0 control chars, 23 verbatim LaTeX equations with `\tag{1}`..`\tag{23}`, 0 ghost links).
+- **Refs Dump**: Created `wiki/references/2026_Pan_Multi_Timescale_EV_Charging_Load_FCW_NB_refs.md` containing all 28 extracted citations verbatim.
+- **Concept Propagation**:
+  - Models (5): [[Feature_Correlation_Weighted_Naive_Bayes]] (created), [[Tree_Augmented_Naive_Bayes]] (created), [[Naive_Bayes]] (created), [[Gradient_Boosting_Machine]] (created), [[Random_Forest]] (updated).
+  - Datasets (1): [[Household_EV_Charging_Fleet_Dataset]] (created).
+  - Features (6): [[Travel_Chain_Features]] (created), [[Road_Grade]] (created), [[Daily_Mileage]] (updated), [[Temperature]] (updated), [[Traffic_Speed]] (updated), [[State_of_Charge]] (updated).
+  - Metrics (5): [[RMSE]] (updated), [[MAE]] (updated), [[MAPE]] (updated), [[Accuracy]] (updated), [[F1_Score]] (updated).
+  - Horizons (3): [[Multi_Timescale_Forecasting]] (created), [[Short_Term_Forecasting]] (updated), [[Day_Ahead_Forecasting]] (updated).
+- **Catalogs Updated**: `raw_sources/paper_index.md` (#122), `index.md` (122 papers), `thesis_references.bib` (added `@article{pan2026multi}`), `dataset_extraction_report.md` (#81).
+- **Verification & DoD**: All Gates G1-G8 passed.
+
+## [2026-09-26] maintenance | vault completeness repair
+- Corrected `wiki/datasets/ERCOT_GridSet.md` YAML quoting and updated the content audit to recognize valid SSRN source URLs.
+- Renamed `wiki/papers/2026_Hybrid_XGBoost_BiLSTM_EV_Load.md` to `wiki/papers/2025_Mansour_Hybrid_XGBoost_BiLSTM_EV_Load.md` to match the verified publication year and updated vault references.
+- Corrected `raw_sources/paper_index.md` count to 122 and documented 7 source PDFs awaiting paper-note ingestion.
+- Regenerated `paper_digest.md`; validation passed with 0 broken links, 0 YAML issues, 0 year mismatches, 0 DOI-format issues, and 0 mojibake findings.
+
+## [2026-09-26] ingest | seven pending PDFs
+- Duplicate checks (a)/(b)/(c): no content duplicate found for the seven previously unrepresented PDFs; canonical files already existed in `raw_sources/`.
+- Extracted full text with PyMuPDF to `scratch/txt/` for 7 PDFs (4–26 pages each).
+- Created 7 schema-compliant paper notes and 7 references dumps; propagated model, dataset, feature, horizon, and metric links.
+- Updated `index.md`, `raw_sources/paper_index.md`, `thesis_references.bib`, and `dataset_extraction_report.md`.
+- Pending caveat: several PDF result tables are image-based; notes mark those values as `not extractable` rather than inventing numbers.
+
+## [2026-09-26] maintenance | duplicate ingest reconciliation
+- Verified that the seven PDFs previously flagged as pending already had canonical paper notes under alternate filenames.
+- Merged the new full-text evidence into the canonical notes, replaced duplicate links, removed only the seven duplicate notes/reference dumps created in the prior pass, and restored catalog uniqueness.
+- These PDFs are recorded as duplicate aliases, not additional papers; no source PDF was deleted or modified.
+
+
+## [2026-12-02] maintenance | Vault Error Fixes & Synthesis Refresh (122 Papers)
+- **Research Gaps & Broken Links**: Updated `scripts/generate_full_research_gaps.py` to dynamically extract gaps from all 122 `wiki/papers/*.md` notes, fixed 16 broken wikilinks to canonical targets, prevented mid-wikilink snippet truncation, and regenerated `scratch/_all_extracted_gaps.json` and `research_gaps.md` (122 papers, 559 gap items).
+- **Index Cleanup**: Removed 7 duplicate paper summary entries from `index.md` and updated `[[paper_digest]]` count to 122 papers.
+- **Gate G1 Heading Fix**: Standardized `## 📚 BibTeX & Citation Reference` heading in `2024_PowerMamba_Power_Systems_SSM.md`, `2025_Stochastic_MPC_Conformal_Hub.md`, and `2026_INLA_Spatio_Temporal_EV_Demand.md`.
+- **Synthesis Refresh**: Fixed broken link `[[2026_PC_M3_Mamba_EV_Clusters]]` in `progress_summary_and_research_gaps.md` and updated corpus counts (118 -> 122) across `progress_summary_and_research_gaps.md`, `proposed_architectures.md`, `transformer_research_ideas.md`, and `fast_track_thesis_strategy.md`.
+- **File Cleanup & Digest**: Removed duplicated sentence in `schema.md` line 124, repaired broken `` line wraps in `log.md`, and regenerated `paper_digest.md` via `gen_paper_digest.py`.
+
+## [2026-12-02] maintenance | Bidirectional Ecosystem Link (Thesis <-> Practice/model)
+- **Thesis `AGENTS.md`**: Added `## 4-Pillar Research Ecosystem & Companion Workspaces` linking Pillar 2 (`C:\Users\chaya\Documents\Program\Practice\hyperparameter_tuning`), Pillar 3 (`C:\Users\chaya\Documents\Program\Practice\model`), Pillar 4 (`C:\Users\chaya\Documents\Program\Practice\bencmark`), and companion workspaces (`00_MLE_Foundations_Reference.md`, `Progress`), plus the Cross-Workspace Source-of-Truth Rule.
+- **Skills Linked**: Updated `.agents/skills/benchmark-analyzer/SKILL.md` and `.agents/skills/manuscript-writer/SKILL.md` to read canonical benchmark outputs (`docs/benchmark_summary.*`, `outputs/benchmark_summary.csv`, `ablation_summary.md`, `*_results.json`, `plots/`) directly from `C:\Users\chaya\Documents\Program\Practice\model`, and refreshed counts to 122 papers / 559 gaps.
+- **Benchmark Repo `AGENTS.md`**: Updated `C:\Users\chaya\Documents\Program\Practice\model\AGENTS.md` §1.1 to reflect 122 ingested papers, 559 extracted gaps, and 122 BibTeX entries in Pillar 1.
+
+## [2026-12-02] maintenance | 3-Workspace Directory Reorganization
+- **Thesis Vault (`Obsidian/Thesis`)**: Moved one-off root scripts/plans (`extract.py`, `ingest_3_papers.py`, `ingest_single_nature.py`, `Thesis_HTML_Plan.md`) to `scratch/archive/`; moved `scan_results.json` to `scratch/scan_results.json` (updated `scan_datasets.py`); organized `scratch/` by moving 87 one-off `.py` scripts to `scratch/legacy_scripts/` and 11 temporary files/cookies/dumps to `scratch/tmp_archive/`.
+- **Benchmark Suite (`Practice/model`)**: Moved Caltech & JPL Model 00 v8 artifacts to `outputs/alr_fix/acn_caltech_v3/00_tfm_custom_pytorch_v8/` and `outputs/alr_fix/acn_jpn_v3/00_tfm_custom_pytorch_v8/`; moved 3 duplicate unsuffixed Model 00 artifacts to `archive/root_duplicates/`; moved 9 SLURM `.sbatch` scripts to `slurm/`; moved duplicate root state files (`audit_state.json`, `paper_alignment_state.json`) to `archive/legacy_states/`.
+- **HPO Suite (`Practice/hyperparameter_tuning`)**: Moved 8 `*_best_params_jpl_v3.json` files to `best_params/acn_jpl_v3/`; moved 11 root `*_best_params.json` files to `best_params/root_pulled/` (preserving `best_params/acn_caltech_v3/`); moved 11 SLURM `.sbatch` scripts to `slurm/`; archived root `paper_alignment_state.json` to `archive/legacy/paper_alignment_state_root.json`.
+
+## [2026-12-02] sync | Model 00 v8 Architecture & 10-Seed Results
+- **Sources Synced**: Read canonical v8 outputs (`v8_gated_residual_composite`, 456,080 params, 10 seeds) from `C:\Users\chaya\Documents\Program\Practice\model\outputs\alr_fix\acn_caltech_v3\00_tfm_custom_pytorch_v8\00_tfm_custom_pytorch_caltech_results.json` and `acn_jpn_v3\00_tfm_custom_pytorch_v8\00_tfm_custom_pytorch_jpl_results.json`.
+- **Files Updated**:
+  - `wiki/models/Model00_Inverted_Custom_Transformer.md`: Updated architecture diagram, Composite Balanced Loss + Dynamic Cosine-Annealed Orthogonal Reg equations, Adaptive Gated Residual Readout Head formulation, and verified Caltech (`MAE 4.9421 ± 0.1484, R2 0.6865`) & JPL (`MAE 9.3439 ± 0.1656, R2 0.8300`) 10-seed benchmark tables.
+  - `proposed_architectures.md`: Upgraded `Realized Production Architecture (Model 00)` section to v8 with verified 10-seed results table.
+  - `progress_summary_and_research_gaps.md`: Replaced legacy `5.5811 kW` summary in `Direct Support for Model 00` with verified Model 00 v8 metrics.

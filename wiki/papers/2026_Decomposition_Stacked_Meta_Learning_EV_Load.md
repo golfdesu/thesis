@@ -95,4 +95,4 @@ tags: [paper, ev-load-forecasting, ml]
 ## 🔗 Key References & Citation Graph
 - [[2021_Informer_Beyond_Efficient_Transformer]] — Informer baseline
 - [[2020_NBEATS_Interpretable_Time_Series_Forecasting]] — interpretable decomposition-style forecasting lineage
-- Related vault papers: [[2025_BWO_ICEEMDAN_iTransformer]], [[2023_VMD_Prophet_LSTM]], [[2026_Hybrid_XGBoost_BiLSTM_EV_Load]], [[2019_EV_Load_Forecasting]], [[2023_DLinear_Are_Transformers_Effective_LTSF]]
+- Related vault papers: [[2025_BWO_ICEEMDAN_iTransformer]], [[2023_VMD_Prophet_LSTM]], [[2025_Mansour_Hybrid_XGBoost_BiLSTM_EV_Load]], [[2019_EV_Load_Forecasting]], [[2023_DLinear_Are_Transformers_Effective_LTSF]]

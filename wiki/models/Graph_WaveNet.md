@@ -31,6 +31,7 @@ $$h = g(\Theta_1 \star X + b) \odot \sigma(\Theta_2 \star X + c)$$
 - **Weaknesses**: adaptive adjacency is static once trained (dynamic/time-varying dependencies left as future work); point forecasts only, no uncertainty quantification; receptive field must be engineered to equal input length.
 
 ## Literature Usage
+- [[2026_STAR_Spatio_Temporal_Agentic_Reasoning_EV]] — Evaluated as spatio-temporal baseline with adaptive adjacency matrix on ST-EVCDP (15-min RMSE 0.0338, 60-min RMSE 0.0742).
 - [[2019_Graph_WaveNet_Spatial_Temporal_Modeling]] — Original paper: SOTA MAE/RMSE/MAPE on METR-LA (15-min 2.69/5.15/6.90%) and PEMS-BAY (1.30/2.74/2.73%), gains growing with horizon vs GGRU/DCRNN/STGCN.
 - [[2024_Attention_Spatiotemporal_MultiGraph_EV_Load]] — STMGCN for Beijing fast-charging load inherits the WaveNet-style gated-TCN temporal block inside a multi-graph convolutional layer with spatiotemporal attention (MAE 53.287 kW / RMSE 78.831 kW); TCN-only ablation degrades to 61.145/90.681 kW.
 - [[2024_Physics_Informed_GAT_EV_Load]] — Cited as the spatial-temporal backbone lineage for EV-station GNN forecasters where dependency structure must be learned rather than given.

@@ -1,20 +1,60 @@
 # -*- coding: utf-8 -*-
 """Comprehensive Synthesis of Literature Taxonomy & Research Gaps for Thesis.
 
-Synthesizes all papers in wiki/papers/ (dynamic count, currently 118).
+Synthesizes all papers in wiki/papers/ (dynamically extracted).
 Organized into 8 structured pillars with exact Wikilinks, mathematical descriptions, and open frontier challenges.
 """
 
 import json
+import re
 from pathlib import Path
 from datetime import date
 
 VAULT = Path("C:/Users/chaya/Documents/Obsidian/Thesis")
+PAPERS_DIR = VAULT / "wiki" / "papers"
 GAPS_FILE = VAULT / "scratch" / "_all_extracted_gaps.json"
 OUT_FILE = VAULT / "research_gaps.md"
 
+
+def extract_all_gaps():
+    """Extract limitations & research gaps directly from all wiki/papers/*.md notes."""
+    records = []
+    for p in sorted(PAPERS_DIR.glob("*.md")):
+        t = p.read_text(encoding="utf-8")
+        title_m = re.search(r'^title:\s*["\']?(.*?)["\']?\s*$', t, re.M)
+        year_m = re.search(r'^year:\s*(\d{4})', t, re.M)
+        title = title_m.group(1) if title_m else p.stem
+        year = year_m.group(1) if year_m else p.stem[:4]
+        m = re.search(r'^## 💡 Limitations & Identified Research Gaps\s*\n(.*?)(?=^## |\Z)', t, re.M | re.S)
+        gaps = []
+        if m:
+            for line in m.group(1).splitlines():
+                s = line.strip()
+                if re.match(r'^([-*]|\d+\.)\s+', s):
+                    gaps.append(re.sub(r'^([-*]|\d+\.)\s+', '', s))
+        records.append({
+            "file": p.stem,
+            "title": title,
+            "year": year,
+            "gap_count": len(gaps),
+            "gaps": gaps,
+        })
+    GAPS_FILE.write_text(json.dumps(records, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    return records
+
+
+def format_gap_preview(gap_text, max_len=180):
+    """Flatten wikilinks before truncating so snippets never split inside [[...]]."""
+    clean = re.sub(r'\[\[([^\]|]+)\|([^\]]+)\]\]', r'\2', gap_text)
+    clean = re.sub(r'\[\[([^\]]+)\]\]', r'\1', clean)
+    clean = clean.replace("|", "\\|")
+    if len(clean) > max_len:
+        return f"• {clean[:max_len]}…"
+    return f"• {clean}"
+
+
 def build_synthesis():
-    data = json.loads(GAPS_FILE.read_text(encoding="utf-8"))
+    data = extract_all_gaps()
     today = date.today().isoformat()
     total_papers = len(data)
     total_gaps = sum(p["gap_count"] for p in data)
@@ -59,7 +99,7 @@ def build_synthesis():
     L.append("  - *Evidence in Corpus:* Highlighted in [[2025_Coherent_Hierarchical_EV_Load]], [[2024_Feature_Enhanced_Probabilistic_EV_Load]], [[2024_MQ_TCN_Transfer_Learning_EV]].")
     L.append("  - *State of Solution:* [[2025_Coherent_Hierarchical_EV_Load]] solves this via **PICNN (Partially Input Convex Neural Networks)**, but only for point-like static architectures without Mamba/Transformer sequence modeling.")
     L.append("- **Gap P-2: Autoregressive Accumulation & Marginal Path Independence**: Predicting joint future distributions $p(y_{t+1}, \\dots, y_{t+H} | x)$ via marginal quantiles ignores temporal covariance between future steps.")
-    L.append("  - *Evidence in Corpus:* [[2021_DeepAR_Probabilistic_Forecasting]], [[2024_DiffPLF_Conditional_Diffusion_EV]], [[2026_USDT_Dual_Direction_Probabilistic_Transformer]].")
+    L.append("  - *Evidence in Corpus:* [[2020_DeepAR_Probabilistic_Forecasting]], [[2024_DiffPLF_Conditional_Diffusion_EV]], [[2026_DualDirection_Transformer_EV_Charging]].")
     L.append("- **Gap P-3: Non-Stationary Calibration Lag under Environmental Shift**: Static conformal prediction (e.g. [[2026_TFT_Conformal_Environmental_EV_Load]]) fails when extreme weather or holiday behavioral shifts invalidate the calibration split.")
     L.append("- **Gap P-4: Diffusion Sampling Latency**: Diffusion-based probabilistic models (e.g. [[2024_DiffPLF_Conditional_Diffusion_EV]], [[2021_TimeGrad_Diffusion_Forecasting]]) achieve high distributional quality but require 50-100 denoising steps, making real-time microgrid dispatch infeasible.")
     L.append("- **Gap P-5: Extreme Peak Tail Oversmoothing**: Standard Pinball Loss $\\mathcal{L}_q(y, \\hat{y}) = \\max(q(y - \\hat{y}), (q-1)(y - \\hat{y}))$ underweights low-probability, high-magnitude peak spikes.")
@@ -80,32 +120,32 @@ def build_synthesis():
     # Pillar 3
     L.append("### 3. Spatial-Temporal & Dynamic Graph Migration Gaps (ST-1 to ST-6)")
     L.append("> **Problem:** EV charging load is inherently coupled across city networks due to traffic migration, queuing congestion, and driver routing preferences.")
-    L.append("- **Gap ST-1: Static vs Dynamic Adjacency Matrices**: Most GCN/GAT methods ([[2022_GCN_TRN_Efficient_Transformer]], [[2024_Attention_Based_Spatiotemporal_MultiGraph]]) use static distance matrices, failing to reflect real-time traffic jams or station queue overflow.")
+    L.append("- **Gap ST-1: Static vs Dynamic Adjacency Matrices**: Most GCN/GAT methods ([[2022_GCN_TRN_EV_Availability]], [[2024_Attention_Spatiotemporal_MultiGraph_EV_Load]]) use static distance matrices, failing to reflect real-time traffic jams or station queue overflow.")
     L.append("- **Gap ST-2: Citywide Station Heterogeneity**: Urban central fast-chargers exhibit high-entropy bursty demand, while suburban residential chargers follow diurnal slow-charging patterns.")
-    L.append("  - *Evidence in Corpus:* [[2025_Multi_Scale_Spatial_Temporal_Graph_Attention_Network]], [[2026_EVformer_Spatio_Temporal_Decoupled_Citywide]].")
-    L.append("- **Gap ST-3: Privacy-Preserving Inter-Operator Collaboration**: Charging Network Operators (CNOs) cannot share proprietary user transaction logs due to competitive and PDPA constraints, necessitating Vertical/Horizontal Federated Learning ([[2025_Vertical_Federated_Learning_EV_Charging]], [[2025_Personalized_Federated_Learning_Household]]).")
+    L.append("  - *Evidence in Corpus:* [[2025_MSSTGAN_City_EV_Load]], [[2026_EVformer_Spatio_Temporal_Decoupled_Citywide]].")
+    L.append("- **Gap ST-3: Privacy-Preserving Inter-Operator Collaboration**: Charging Network Operators (CNOs) cannot share proprietary user transaction logs due to competitive and PDPA constraints, necessitating Vertical/Horizontal Federated Learning ([[2025_Vertical_Federated_EGAT_LSTM]], [[2025_Personalized_Federated_Learning]]).")
     L.append("")
 
     # Pillar 4
     L.append("### 4. Peak-Load Underestimation & Asymmetric Risk (PK-1 to PK-4)")
     L.append("> **Problem:** Mean-squared error (MSE) inherently penalizes errors symmetrically, causing neural networks to predict regression toward the mean and systematically underestimate peak charging spikes.")
     L.append("- **Gap PK-1: Severe Transformer Peak Zone Underestimation**: Benchmark tests demonstrate that Transformer architectures suffer from **Peak Zone WAPE of 25% to 37%**, creating catastrophic transformer/feeder overload risks.")
-    L.append("  - *Evidence in Corpus:* [[2026_Multi_scale_fusion_transformer]], [[2024_Feature_enhanced_deep_learning_probabilistic]], `transformer_research_ideas.md`.")
+    L.append("  - *Evidence in Corpus:* [[2026_MFT_Multi_Scale_Fusion_Transformer]], [[2024_Feature_Enhanced_Probabilistic_EV_Load]], `transformer_research_ideas.md`.")
     L.append("- **Gap PK-2: Lack of Asymmetric Penalty in Objective Functions**: Standard training losses do not penalize under-prediction (which causes grid blackouts) more heavily than over-prediction.")
     L.append("")
 
     # Pillar 5
     L.append("### 5. Data Scarcity, Few-Shot Station Generalization & Cold-Start (DS-1 to DS-5)")
     L.append("> **Problem:** Newly commissioned charging stations have zero or only several days of historical telemetry.")
-    L.append("- **Gap DS-1: Zero-Shot Generalization Degradation**: Time-series foundation models (Chronos-2, TimesFM, Moirai-2) degrade when transferred zero-shot to volatile single-station EV loads without task-specific fine-tuning ([[2025_Benchmarking_Time_Series_Foundation_Models]], [[2025_Chronos_2_Univariate_to_Universal]]).")
-    L.append("- **Gap DS-2: Inductive Transfer vs Meta-Learning Adaptation**: Inductive transfer (e.g. [[2024_Location_based_Probabilistic_Load_Forecasting_MQ_TCN]]) requires similar source stations via DTW matching, whereas meta-learning (e.g. [[2023_MetaProbformer_EV_Load]], [[2026_MAML_Informer_Probabilistic_EV]]) requires computationally heavy bi-level optimization.")
+    L.append("- **Gap DS-1: Zero-Shot Generalization Degradation**: Time-series foundation models (Chronos-2, TimesFM, Moirai-2) degrade when transferred zero-shot to volatile single-station EV loads without task-specific fine-tuning ([[2025_Benchmark_Foundation_Models]], [[2025_Chronos_2_Univariate_to_Universal]]).")
+    L.append("- **Gap DS-2: Inductive Transfer vs Meta-Learning Adaptation**: Inductive transfer (e.g. [[2024_MQ_TCN_Transfer_Learning_EV]]) requires similar source stations via DTW matching, whereas meta-learning (e.g. [[2023_MetaProbformer_EV_Load]], [[2026_MetaLearning_Informer_Probabilistic_EV]]) requires computationally heavy bi-level optimization.")
     L.append("")
 
     # Pillar 6
     L.append("### 6. Downstream Grid Integration, V2G & Market Dispatch (EM-1 to EM-5)")
     L.append("> **Problem:** Forecasting models are evaluated purely on statistical errors (RMSE/MAE) rather than downstream operational economic value.")
-    L.append("- **Gap EM-1: Decoupling of Statistical Accuracy and Operational Value**: A model with 5% lower RMSE can result in higher battery degradation or higher peak demand charges in real-world microgrid MPC dispatch ([[2024_A_Reliable_Evaluation_Metric_V2G_Scheduling]], [[2025_A_Stochastic_Model_Predictive_Control_Approach]]).")
-    L.append("- **Gap EM-2: Price-Elasticity & Behavioral Feedback Loops**: Dynamic TOU pricing changes driver charging behavior, which in turn alters the load curve (endogenous feedback loop) ([[2026_TriCast_Tri_Modal_Causal_EV]], [[2024_Day_ahead_market_participation_DL]]).")
+    L.append("- **Gap EM-1: Decoupling of Statistical Accuracy and Operational Value**: A model with 5% lower RMSE can result in higher battery degradation or higher peak demand charges in real-world microgrid MPC dispatch ([[2024_V2G_SVE_Evaluation_Metric]], [[2025_Stochastic_MPC_Microgrid_EV]]).")
+    L.append("- **Gap EM-2: Price-Elasticity & Behavioral Feedback Loops**: Dynamic TOU pricing changes driver charging behavior, which in turn alters the load curve (endogenous feedback loop) ([[2026_TriModal_Causal_EV_Demand]], [[2024_EV_Load_Forecasting_DAM]]).")
     L.append("")
 
     # Section 2: Complete Per-Paper Gap Registry
@@ -117,7 +157,7 @@ def build_synthesis():
     L.append("|---|---|---|---|---|")
 
     for idx, p in enumerate(data, 1):
-        gaps_preview = "<br>".join([f"• {g[:180]}…" if len(g) > 180 else f"• {g}" for g in p["gaps"][:3]])
+        gaps_preview = "<br>".join([format_gap_preview(g) for g in p["gaps"][:3]])
         if len(p["gaps"]) > 3:
             gaps_preview += f"<br>*(+{len(p['gaps'])-3} more gaps in note)*"
         if not gaps_preview:

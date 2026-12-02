@@ -1,8 +1,8 @@
 # Broken Wiki-Link Report
 
 - Vault: `C:\Users\chaya\Documents\Obsidian\Thesis`
-- Notes scanned: **1191**
-- Total wiki-links found: **8919**
+- Notes scanned: **1244**
+- Total wiki-links found: **9177**
 - Broken (unresolved) targets: **0**
 - Total broken-link occurrences: **0**
 

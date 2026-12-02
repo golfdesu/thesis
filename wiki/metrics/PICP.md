@@ -50,3 +50,8 @@ It should match the nominal coverage (PINC); deviations are quantified by the **
 - [[Winkler_Score]]
 - [[CRPS]]
 - [[Pinball_Loss]]
+
+
+## Literature Usage
+- [[2026_Li_Behavior_Guided_Online_Probabilistic_EV_Load]] — Evaluated at 90% nominal level (proposed model achieves PICP@90 of 0.898 for 1-h and 0.897 for 4-h ahead).
+- [[2025_QR_LSTM_Attention_EV_Load]] — Probabilistic Forecast of EV Charging Demand using Quantile Regression and LSTM with Attention Mechanism

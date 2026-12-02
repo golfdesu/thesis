@@ -16,4 +16,4 @@ The dataset entry records access conditions, temporal resolution, geographic cov
 
 ## Referenced in this knowledge base
 
-[[2026_Hybrid_XGBoost_BiLSTM_EV_Load]]
+[[2025_Mansour_Hybrid_XGBoost_BiLSTM_EV_Load]]

@@ -3,7 +3,7 @@ name: manuscript-writer
 description: >-
   Use this skill to draft, structure, and refine Q1-grade journal manuscripts (IEEE TSG, Applied Energy,
   Energy and AI) and Master's thesis chapters (Chapters 1 to 5) for EV charging load forecasting,
-  synthesizing the 118-paper corpus, 32-model empirical benchmark, and Model 00 engineering formulation.
+  synthesizing the 122-paper corpus, 32-model empirical benchmark, and Model 00 engineering formulation.
 ---
 
 # Manuscript & Thesis Chapter Writer Skill (`/manuscript-writer`)
@@ -17,7 +17,7 @@ This skill defines the end-to-end workflow for authoring publication-ready acade
 1. **Journal Manuscript Drafting:** Full papers or targeted sections (Abstract, Introduction, Related Work, Methodology, Benchmark Evaluation, Engineering Discussion, Conclusion) targeted at Q1 venues (*IEEE Transactions on Smart Grid*, *Applied Energy*, *Energy and AI*, *Electric Power Systems Research*).
 2. **Master's Thesis 5-Chapter Drafting:**
    - **Chapter 1:** Introduction, Background, Physical Grid Motivation, Research Objectives, Scope, and Contributions.
-   - **Chapter 2:** Comprehensive Literature Review & Gap Analysis (synthesizing the 118-paper corpus across 8 research pillars).
+   - **Chapter 2:** Comprehensive Literature Review & Gap Analysis (synthesizing the 122-paper corpus across 8 research pillars).
    - **Chapter 3:** Proposed Methodology (Model 00: Inverted Variate Tokenization, EEO Subspace Disentanglement, and Tri-Objective Orthogonal Regularization).
    - **Chapter 4:** Rigorous Empirical Benchmark & Comparative Evaluation (32 models across 10 deterministic seeds on NVIDIA H100; Caltech & JPL datasets).
    - **Chapter 5:** Engineering Implications for Smart Grids, EMS/SCADA Integration, Limitations, and Future Directions.
@@ -26,16 +26,17 @@ This skill defines the end-to-end workflow for authoring publication-ready acade
 
 ## 🛠️ Mandatory Grounding Sources
 
-Every claim, baseline comparison, and citation must be grounded strictly in the local vault:
+Every claim, baseline comparison, and citation must be grounded strictly in the local vault and canonical benchmark repository:
 
-1. **Experimental Ground Truth:**
-   - `proposed_architectures.md` — Complete formulation and 10-seed performance of Model 00 vs 32 benchmark architectures.
+1. **Experimental Ground Truth (`C:\Users\chaya\Documents\Program\Practice\model` + Vault Synthesis):**
+   - **Canonical Code & Raw Results (`C:\Users\chaya\Documents\Program\Practice\model`)** — Primary empirical source of truth: `docs/benchmark_summary.md`, `docs/benchmark_summary.tex`, `outputs/benchmark_summary.csv`, `ablation_summary.md`, `00_tfm_custom_pytorch*.json`, and `plots/` (10 deterministic seeds across 32 models).
+   - `proposed_architectures.md` — Complete formulation and 10-seed performance synthesis of Model 00 vs 32 benchmark architectures.
    - `fast_track_thesis_strategy.md` — Empirical highlights (RMSE, R2, Peak WAPE, Seed Std, Win Rate, Training Speed).
    - `electrical_engineering_strategy.md` — Power systems framing (transformer thermal protection, spinning reserves, dispatch horizons).
-2. **Literature & Citations:**
-   - `paper_digest.md` — Verified one-file digest of all 118 papers.
-   - `research_gaps.md` — 531 extracted gaps across 8 taxonomy pillars.
-   - `thesis_references.bib` — Master BibTeX bibliography (118 verified entries).
+2. **Literature & Citations (Obsidian Thesis Vault):**
+   - `paper_digest.md` — Verified one-file digest of all 122 papers.
+   - `research_gaps.md` — 559 extracted gaps across 8 taxonomy pillars (122 papers).
+   - `thesis_references.bib` — Master BibTeX bibliography (122 verified entries).
 
 ---
 

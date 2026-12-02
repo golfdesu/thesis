@@ -31,3 +31,6 @@ Open dataset provided by Dundee City Council (Scotland, UK) covering extensive p
 - [[2026_ML_Geographical_Transferability_EV]] — Dundee one of 12 cities in the ML/DL transferability benchmark (27 stations, 25.5 events/day/station).
 - [[2026_ML_Comparison_EV_Charging_Forecasting]] — One of four cities (67 stations, 52,752 sessions, Jan 2017–Dec 2018); Transformer dominates short-term region/city (city MAE 14.52→13.22) but collapses on sparse daily long-term data (city MAE ≈ 93) where GRU wins (21.48@5d).
 - [[2026_INLA_Spatio_Temporal_EV_Demand]] — Sibling Scottish dataset: the nationwide [[ChargePlace_Scotland]] corpus (Oct 2022–Apr 2025) covers the 2022–2025 era Dundee's council portal predates, including Dundee City's stable pre-tariff charging behavior used as the EDA contrast case.
+
+## Literature Usage
+- [[2025_MSSTGAN_City_EV_Load]] — Multi-Scale Spatial-Temporal Graph Attention Network for Charging Station Load Prediction

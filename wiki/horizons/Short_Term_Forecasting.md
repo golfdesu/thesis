@@ -47,7 +47,7 @@ Short-term EV charging load forecasting covers prediction horizons from **5 minu
 - 2025 — [[2025_EV_STLLM_Spatio_Temporal_LLM]] : LLM-based spatio-temporal forecaster evaluated at 1–6 step horizons incl. critical-day scenarios.
 - 2025 — [[2025_Vertical_Federated_EGAT_LSTM]] : Vertical federated EGAT-LSTM for short-term zonal load without sharing raw grid data.
 - 2025 — [[2025_DC_Charging_Profiles_TFT]] : TFT session-profile prediction for DC fast charging with quantile outputs.
-- 2025 — [[2026_Hybrid_XGBoost_BiLSTM_EV_Load]] : Walk-forward validated XGBoost/BiLSTM stacking for short-term station demand.
+- 2025 — [[2025_Mansour_Hybrid_XGBoost_BiLSTM_EV_Load]] : Walk-forward validated XGBoost/BiLSTM stacking for short-term station demand.
 - 2025 — [[2025_Stochastic_MPC_Microgrid_EV]] : Stochastic MPC couples short-term forecasts with microgrid EV dispatch (operating cost metric).
 - 2025 — [[2025_BWO_ICEEMDAN_iTransformer]] : BWO + ICEEMDAN preprocessing sharpens iTransformer short-term accuracy on Singapore market data.
 - 2026 — [[2026_Mamba_KAN_HyKANet_EV]] : HyKANet targets 15–60 min horizons explicitly; per-horizon RMSE 2.81 (15 min) → 6.12 (60 min).
@@ -75,6 +75,8 @@ Short-term EV charging load forecasting covers prediction horizons from **5 minu
 - [[Spatial_Temporal_Forecasting]]
 
 ## Literature Usage
+- [[2026_STAR_Spatio_Temporal_Agentic_Reasoning_EV]] — Evaluated on 15-min, 30-min, and 60-min urban EV charging demand prediction horizons across 247 traffic zones.
+- [[2026_Li_Behavior_Guided_Online_Probabilistic_EV_Load]] — Evaluated on 1-h-ahead and 4-h-ahead rolling online probabilistic forecasting tasks across 10 charging stations.
 - [[2026_TiRex_2_Multivariate_Streaming_Forecasting]] — Evaluated on short-term horizons in GIFT-Eval and fev-bench.
 - [[2026_TS_ICL_Time_Indexed_Foundation_Model]] — Evaluated on 100 forecasting tasks in fev-bench.
 - [[2026_FlowState_Sampling_Rate_Equivariant_Forecasting]] — Evaluated across short-term horizons in GIFT-Eval benchmark.
@@ -83,3 +85,9 @@ Short-term EV charging load forecasting covers prediction horizons from **5 minu
 - [[2026_Toto_2_Scaling_Era]] — Toto 2.0 zero-shot across BOOM (2048 ctx) / GIFT-Eval (4096 ctx) / TIME (per-task ctx); single-pass stable to ~768 steps, block decoding beyond; 2k-8k stability study (r=0.99 at 2k, 0.818 at 8k for 2.5B).
 - [[2025_Chronos_2_Univariate_to_Universal]] — Evaluated on mixed horizons via fev-bench/GIFT-Eval/Chronos Bench II (H dictated by benchmark tasks); 2-stage training extends max output patches and context 2048->8192 to support long-horizon and high-frequency seasonalities without heuristics; energy case hourly day-ahead (EPF-DE) and retail weekly quarter (Rossmann) illustrate short vs longer horizons.
 - [[2024_Unified_Training_Universal_Time_Series_Transformers]] — Zero-shot probabilistic and point forecasting across short rolling horizons (24..144) and long sequence benchmarks (96..720 steps).
+- [[2026_Yadav_Thermal_Aware_Fast_EV_Charging_CNN_BiLSTM]]: Deployed for real-time 15-minute fast charging trajectory tracking and 100-microsecond converter loop disturbance compensation.
+- [[2026_Pan_Multi_Timescale_EV_Charging_Load_FCW_NB]] — Hourly discrete load regime classification and short-term continuous curve regression.
+- [[2019_ApplSci_EV_Load_Forecasting]] — Short-Term Load Forecasting for Electric Vehicle Charging Stations Based on Deep Learning Approaches
+- [[2021_RL_Q_Learning_EV_Load]] — Reinforcement Learning-Based Load Forecasting of Electric Vehicle Charging Station Using Q-Learning Technique
+- [[2025_QR_LSTM_Attention_EV_Load]] — Probabilistic Forecast of EV Charging Demand using Quantile Regression and LSTM with Attention Mechanism
+- [[2025_CAT_Former_Short_Term_EV]] — Short term demand forecasting of electric vehicle charging stations using context aware temporal transformer model

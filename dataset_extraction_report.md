@@ -1976,3 +1976,50 @@ New dataset page created: `wiki/datasets/UrbanEV_Dataset.md`. DOIs: 10.1016/j.co
   - Official TiRex-2 Code & Weights: `https://github.com/NX-AI/tirex`
 - **Key Dataset Text Snippets / Context**:
   > "To support scalable multivariate pretraining, we propose a synthetic coupling pipeline that composes diverse multivariate samples on the fly from large univariate corpora." (p.1 Abstract)
+
+### 78. 2026_Li_Behavior_Guided_Online_Probabilistic_EV_Load.pdf
+- **Paper**: [[2026_Li_Behavior_Guided_Online_Probabilistic_EV_Load]]
+- **Identified Datasets**:
+  - **China Multi-Prototype EV Charging Dataset**: Real-world hourly charging load profiles from 10 highly heterogeneous charging stations (A1 to A10) across urban China, covering commercial, residential, highway, and public fleet charging profiles.
+- **Dataset & Code Links (Direct/Long URLs)**:
+  - Dataset Source DOI: `https://doi.org/10.1038/s41597-026-00000-0`
+  - Paper arXiv DOI: `https://doi.org/10.48550/arXiv.2608.24441`
+- **Key Dataset Text Snippets / Context**:
+  > "To comprehensively evaluate the proposed method, we conduct extensive experiments on a real-world EV charging dataset collected from 10 diverse charging stations in China [26]. The dataset spans multiple prototypes, including commercial complexes, residential areas, highway service stations, and public fleet depots, exhibiting pronounced heterogeneity in daily load profiles, peak timing, and user behavioral dynamics." (p.6 §IV.A)
+
+### 79. 2026_STAR_Spatio_Temporal_Agentic_Reasoning_EV.pdf
+- **Paper**: [[2026_STAR_Spatio_Temporal_Agentic_Reasoning_EV]]
+- **Identified Datasets**:
+  - **ST-EVCDP Dataset (Shenzhen, China)**: Real-world public EV charging demand dataset aggregating occupancy ratio, charging duration, charging volume, and pricing schemes from 18,061 public EV charging piles distributed across 247 traffic zones in Shenzhen over 30 days at 5-minute intervals.
+- **Dataset & Code Links (Direct/Long URLs)**:
+  - Paper DOI: `https://doi.org/10.3390/electronics15173833`
+  - Reference Dataset Citation: Li et al., 2024 (UrbanEV Benchmark) & Fan et al., 2024 (ChatEV Benchmark)
+- **Key Dataset Text Snippets / Context**:
+  > "We evaluate our model using ST-EVCDP dataset collected from Shenzhen, China, which serves as a standard for large-scale urban charging analysis [44]. This dataset aggregates real-time charging occupancy information from N = 18,061 public EV charging piles distributed across 247 traffic zones. The data spans a period of 30 days from 19 June to 18 July 2022, with a fine-grained time interval of Delta t = 5 min... generating over 2.13 million spatio-temporal data points." (p.13 Section 4.1.1)
+### 80. 2026_Yadav_Thermal_Aware_Fast_EV_Charging_CNN_BiLSTM.pdf
+
+- **Identified Datasets**:
+  - **NASA Li-ion Battery Aging Dataset**: NASA Ames Prognostics Center of Excellence (PCoE) standard reference dataset for lithium-ion battery cycling, capacity fade, and electro-thermal behavior. Used for offline pretraining of the CNN-BiLSTM network across 80 epochs.
+  - **Renewable EV Charging & Thermal Testbench Dataset**: Real-time simulation and experimental testbed dataset integrating solar PV (160 kW sim / 18 kW exp), wind turbine generation (130 kW sim / 15 kVA PMSG exp), battery energy storage system (BESS), and EV battery packs (2.0 kWh to 50 kWh sim, 3.0 kWh to 8.0 kWh exp). Sampled at 100 µs controller loop rate.
+- **Dataset & Code Links (Direct/Long URLs)**:
+  - https://www.nasa.gov/intelligent-systems-division/discovery-and-systems-health/pcoe/pcoe-data-set-repository/
+  - https://doi.org/10.1038/s41598-026-69909-1
+- **Key Dataset Text Snippets / Context**:
+  - p. 14: *"The CNN-BiLSTM model is developed offline utilizing the NASA Li-ion battery dataset with the input feature vector [V, I, T, SoC] where V, I, T and SoC are the measured battery voltage, current, temperature and state of charge/capacity, respectively."*
+  - p. 15: *"The CNN-BiLSTM model was trained offline on the NASA Li-ion battery dataset only using battery-specific characteristics... During the online running phase, the trained CNN-BiLSTM receives the battery-state input vector [V, I, T, SoC]."*
+  - p. 28 Table 9: *"Comparison of Dynamic Similarity Parameters Between Simulation and Experimental Systems: PV Rating (160 kW sim / 18 kW exp), Wind Generator Rating (130 kW sim / 15 kVA PMSG exp), Battery Charging C-rate (2C identical), Maximum Allowable Temperature (45 °C identical), Thermal Time Constant (310 s sim / 305 s exp, within 1.6%)."*
+### 81. 2026_Pan_Multi_Timescale_EV_Charging_Load_FCW_NB.pdf
+- **Paper**: [[2026_Pan_Multi_Timescale_EV_Charging_Load_FCW_NB]]
+- **Identified Datasets**:
+  - **Household EV Charging Fleet Dataset (Chengdu & Deyang, Sichuan, China)**: Real-world operational tracking of 120 residential pure EVs across 9 months (270 consecutive days spanning summer, autumn, and winter). Contains 32,180 verified charging sessions and 6,480 hourly aggregated load samples. Telemetry includes OBD-II CAN bus recordings (SOC, battery voltage, current, cell temperatures), onboard GPS trajectories (instantaneous speeds, travel durations, dwell times across residential, workplace, and commercial zones), ambient weather data (temperature, humidity, solar irradiance), and 4-tier road network traffic classifications.
+- **Dataset & Code Links (Direct/Long URLs)**:
+  - Paper DOI & Open Access Link: `https://doi.org/10.17559/tv-20251031003103`
+  - Hrčak Journal Repository: `https://hrcak.srce.hr/file/505746`
+- **Key Dataset Text Snippets / Context**:
+  > "To validate the effectiveness and practical applicability of the proposed FCW-NB model across multiple timescales, real-world operational and charging data from 120 household pure electric vehicles in Sichuan Province, China were collected over a 9-month monitoring window (270 days). The dataset comprises 32,180 individual charging events and 6,480 continuous hourly load intervals, spanning diverse seasonal conditions (summer, autumn, and winter)." (Section 4.1 pp. 2105-2106)
+
+
+### 82. 2026_FlowState_Sampling_Rate_Equivariant_Forecasting.pdf
+- **Identified Datasets:** Pretraining uses GIFT-Eval-Pretrain, Chronos pretraining data, and synthetic CauKer series. Evaluation is GIFT-Eval (97 tasks), with ETTm1, ETTh1, Traffic and related benchmark datasets. Links: https://huggingface.co/spaces/Salesforce/GIFT-Eval and https://arxiv.org/abs/2508.05287.
+- **Dataset & Code Links:** https://arxiv.org/abs/2508.05287; links explicitly present in PDF are recorded in the paper note.
+- **Key Dataset Text Snippets / Context:** Full-text extraction completed from 2554 lines; see `scratch/txt/2026_FlowState_Sampling_Rate_Equivariant_Forecasting.txt`.

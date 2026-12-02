@@ -19,7 +19,7 @@ Grid Search evaluates model performance across an exhaustive Cartesian product o
 - **Neural Networks**: Hidden dimensions $\{32, 64, 128, 256\}$, dropout rate $\{0.1, 0.2, 0.5\}$.
 
 ## Papers Utilizing Grid / Random Search
-- [[2026_Hybrid_XGBoost_BiLSTM_EV_Load]] - Used grid search to tune XGBoost max depth, learning rate, and BiLSTM hidden units.
+- [[2025_Mansour_Hybrid_XGBoost_BiLSTM_EV_Load]] - Used grid search to tune XGBoost max depth, learning rate, and BiLSTM hidden units.
 - [[2021_Day_Ahead_EV_Demand]] - Grid search over temporal feature encodings, sequence length, and hidden layer counts.
 - [[2019_ApplSci_EV_Load_Forecasting]] - Tuned GRU/LSTM layer depths and look-back window sizes.
 

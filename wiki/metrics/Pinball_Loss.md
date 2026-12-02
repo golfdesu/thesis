@@ -45,6 +45,7 @@ It is asymmetric: under-prediction of a high quantile is penalized more heavily 
 | Quantile-loss variants (same family) | [[2019_LogSparse_Enhancing_Locality_Transformer]], [[2020_DeepAR_Probabilistic_Forecasting]], [[2021_TFT_Temporal_Fusion_Transformers]] (P50/P90), [[2023_MetaProbformer_EV_Load]], [[2025_DC_Charging_Profiles_TFT]], [[2025_Coherent_Hierarchical_EV_Load]] (MLP baseline trained on summed pinball over α ∈ {0.05,…,0.95}). |
 
 ## Literature Usage
+- [[2026_Li_Behavior_Guided_Online_Probabilistic_EV_Load]] — Primary online loss function and probabilistic evaluation metric (proposed model achieves 1-h Pinball of 0.097 vs OneNet 0.118).
 - [[2025_Chronos_2_Univariate_to_Universal]] — **Pinball/quantile loss** Eq.4 sum_q q*max(z-zq,0)+(1-q)*max(zq-z,0) over 21 quantiles (extension of standard 9-level); trained multi-patch direct, 21 levels include 0.01/0.99 extremes.
 
 ## Related Pages
@@ -53,3 +54,4 @@ It is asymmetric: under-prediction of a high quantile is penalized more heavily 
 - [[Winkler_Score]]
 - [[PICP]]
 - [[2026_Toto_2_Scaling_Era]] — Training loss: rho_tau=(y-qhat)(tau-1[y<qhat]) (Eq.2), L_quantile=1/|T| sum rho_tau (Eq.3), T={0.1..0.9}; sign-valued gradient Eq.4 motivates NorMuon; quantiles sorted at inference.
+- [[2025_QR_LSTM_Attention_EV_Load]] — Probabilistic Forecast of EV Charging Demand using Quantile Regression and LSTM with Attention Mechanism

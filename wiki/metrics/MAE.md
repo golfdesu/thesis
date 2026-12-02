@@ -37,7 +37,7 @@ $$\text{MAE} = \frac{1}{N} \sum_{i=1}^N |\hat{y}_i - y_i|$$
 - 2025 — [[2025_REST_Network_Port_EV]] : RESTNet weighted ensemble beat SVR/RF/CNN/VGGNet/DeepSigRNet on MAE (headline RMSE 9.8 kW, MAPE 6.5%).
 - 2025 — [[2025_EV_STLLM_Spatio_Temporal_LLM]] : Customized loss = MAE + λ·FFT frequency-domain term; Data 1 3-step volume MAE 19.49 (40.81% better than ChatEV); critical-day few-shot MAE 8.49.
 - 2025 — [[2025_CAT_Former_Short_Term_EV]] : CAT-Former Park 1 MSE 0.4610 / MAE 0.6789 (−5.75% MAE vs Hybrid Transformer).
-- 2025 — [[2026_Hybrid_XGBoost_BiLSTM_EV_Load]] : Stacking Hybrid 3 test MAE 2.6870 kWh; removing meta-learner degrades MAE to 3.5071 (+30.5%, p < 0.001).
+- 2025 — [[2025_Mansour_Hybrid_XGBoost_BiLSTM_EV_Load]] : Stacking Hybrid 3 test MAE 2.6870 kWh; removing meta-learner degrades MAE to 3.5071 (+30.5%, p < 0.001).
 - 2025 — [[2025_MSSTGAN_City_EV_Load]] : MSSTGAN Palo Alto MAE 0.0332 vs ST-GAT 0.0697; best MAPE on all four city datasets.
 - 2025 — [[2025_BWO_ICEEMDAN_iTransformer]] : BWO-tuned ICEEMDAN + iTransformer pipeline on Singapore market data evaluated with MAE/RMSE.
 - 2025 — [[2025_Coherent_Hierarchical_EV_Load]] : PICNN + DCL coherent reconciliation achieved best MAE at nearly all stations in hierarchical ACN evaluation.
@@ -55,8 +55,16 @@ $$\text{MAE} = \frac{1}{N} \sum_{i=1}^N |\hat{y}_i - y_i|$$
 - Canonical TS benchmarks also rely heavily on MAE/MSE families: [[2023_PatchTST_A_Time_Series_is_Worth_64_Words]] (channel-independent patching), [[2023_DLinear_Are_Transformers_Effective_LTSF]] (linear models rival Transformers in long-term MAE benchmarks), [[2025_Benchmark_Foundation_Models]] (zero-shot foundation-model comparison).
 
 ## Literature Usage
+- [[2026_STAR_Spatio_Temporal_Agentic_Reasoning_EV]] — Evaluated on ST-EVCDP across 15, 30, 60-min horizons (STAR achieves 0.0168, 0.0245, 0.0312).
 - [[2026_TS_ICL_Time_Indexed_Foundation_Model]] — Point forecast and imputation accuracy metric.
 - [[2024_TimesFM_Decoder_Only_Foundation_Model]] — Primary metric (Eq. 6): MAE = 1/H ||y - hat y||_1; scaled by naive baseline (GM) on Monash/Darts.
 
 - [[2025_Sundial_Highly_Capable_Time_Series_Foundation_Models]]
 - [[2024_Unified_Training_Universal_Time_Series_Transformers]] — Evaluated zero-shot out-of-distribution across 6 datasets (Electricity, Solar, Walmart, Weather, Istanbul Traffic, Turkey Power) and 9 Monash benchmarks using continuous/discrete quantile approximations.
+- [[2026_Yadav_Thermal_Aware_Fast_EV_Charging_CNN_BiLSTM]]: Used alongside RMSE to assess battery temperature and voltage tracking errors.
+- [[2026_Pan_Multi_Timescale_EV_Charging_Load_FCW_NB]] — Evaluated on hourly continuous load curve regression (FCW-NB: 8.56 kW, GBM: 9.12 kW, RF: 10.33 kW, NB: 14.21 kW).
+- [[2021_RL_Q_Learning_EV_Load]] — Reinforcement Learning-Based Load Forecasting of Electric Vehicle Charging Station Using Q-Learning Technique
+- [[2025_LTLM_LSTM_EV_Load]] — Data-Driven Long-Term Learning Model for EV Charging Load Prediction
+- [[2026_FlowState_Sampling_Rate_Equivariant_Forecasting]] — FlowState: Sampling-Rate-Equivariant Time-Series Forecasting
+- [[2025_MSSTGAN_City_EV_Load]] — Multi-Scale Spatial-Temporal Graph Attention Network for Charging Station Load Prediction
+- [[2025_CAT_Former_Short_Term_EV]] — Short term demand forecasting of electric vehicle charging stations using context aware temporal transformer model

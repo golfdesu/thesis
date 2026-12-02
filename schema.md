@@ -121,7 +121,7 @@ tags:
 ```
 
 ## 🔗 Key References & Citation Graph
-- Cited Foundation Papers in Vault: [[2017_Attention_Is_All_You_Need]], [[2021_TFT_Temporal_Fusion_Transformers]] — wikilink `[[YYYY_Author_Keywords]]` **ONLY IF** the target `wiki/papers/YYYY_Author_*.md` (or `raw_sources/YYYY_*.pdf`) already exists; otherwise use plain text (`Author et al. Year (Title)`). Wrapping a non-ingested paper in `[[ ]]` creates a ghost stub and fails G6. When in doubt, use plain text. — wikilink \`[[YYYY_Author_Keywords]]\` **ONLY IF** the target \`wiki/papers/YYYY_Author_*.md\` (or \`raw_sources/YYYY_*.pdf\`) already exists; otherwise use plain text (\`Author et al. Year (Title)\`). Wrapping a non-ingested paper in \`[[ ]]\` creates a ghost stub and fails G6. When in doubt, use plain text.
+- Cited Foundation Papers in Vault: [[2017_Attention_Is_All_You_Need]], [[2021_TFT_Temporal_Fusion_Transformers]] — wikilink `[[YYYY_Author_Keywords]]` **ONLY IF** the target `wiki/papers/YYYY_Author_*.md` (or `raw_sources/YYYY_*.pdf`) already exists; otherwise use plain text (`Author et al. Year (Title)`). Wrapping a non-ingested paper in `[[ ]]` creates a ghost stub and fails G6. When in doubt, use plain text.
 
 > [!IMPORTANT]
 > **Mandatory Dataset & Citation Rules for Every Ingestion**:

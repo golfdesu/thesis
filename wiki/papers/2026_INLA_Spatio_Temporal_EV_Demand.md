@@ -66,7 +66,7 @@ Prior on log-precision: $\theta_t = \log \tau_t \sim \text{Log-Gamma}(a=1,\ b=5\
 - Case study limited to dense central Glasgow — generalisation to sparse Scottish regions unclear; CPS network may not represent private/workplace charging.
 - **Proposed future directions**: scaling to all of Scotland; hierarchical multi-scale forecasting (CPID → neighbourhood → local authority, coherent across aggregations); **hybrid two-stage INLA–ML pipeline** — XGBoost first stage for nonlinear covariate interactions, INLA second stage on its residuals (following Hu et al. 2026, "XGBoost meets INLA", wildfire forecasting) — directly relevant to thesis hybrid-model discussions.
 
-## 📚 BibTeX
+## 📚 BibTeX & Citation Reference
 ```bibtex
 @misc{2026_Bouaachra_INLA_EV,
   author        = {Bouaachra, Kaoutar and Amara-Ouali, Yvenn and Goude, Yannig and Lachieze-Rey, Rapha{\"e}l},

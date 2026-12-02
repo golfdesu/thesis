@@ -30,6 +30,7 @@ MSE loss: $\mathcal{L} = \mathbb{E}_x \frac{1}{M}\sum_{i=1}^{M} \left\| \hat{x}_
 - **Weaknesses**: channel-independence ignores explicit cross-channel correlations (GNN extension suggested); point forecasts only (no uncertainty); memory-heavy for very long inputs (OOMs ≥ L=1440).
 
 ## Literature Usage
+- [[2026_Li_Behavior_Guided_Online_Probabilistic_EV_Load]] — Evaluated as online Transformer baseline (1-h MSE 0.678, Pinball 0.179, PICP 0.812); behavior-guided adaptation drops 1-h MSE to 0.365.
 - [[2026_TiRex_2_Multivariate_Streaming_Forecasting]] — Evaluated as baseline comparison on fev-bench and GIFT-Eval where TiRex-2 achieves SOTA zero-shot accuracy in multivariate and covariate-aware settings.
 - [[2026_FlowState_Sampling_Rate_Equivariant_Forecasting]] — Compared as baseline on GIFT-Eval zero-shot benchmark where FlowState achieves state-of-the-art accuracy with significantly lower parameter counts.
 - [[2025_TiRex_Zero_Shot_Forecasting_In_Context_Learning]] — Evaluated as baseline comparison in zero-shot time series benchmark (GiftEval-ZS and Chronos-ZS), where TiRex (35M) outperforms baseline models across short and long horizons.

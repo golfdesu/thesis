@@ -26,3 +26,6 @@ Q-Learning is a model-free, off-policy Reinforcement Learning algorithm that lea
 
 ## Literature References
 - [[2021_RL_Q_Learning_EV_Load]] - Applied Q-learning for ensemble selection in uncoordinated, coordinated, and smart EV charging.
+
+## Literature Usage
+- [[2021_RL_Q_Learning_EV_Load]] — Reinforcement Learning-Based Load Forecasting of Electric Vehicle Charging Station Using Q-Learning Technique

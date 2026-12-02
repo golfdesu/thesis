@@ -40,7 +40,7 @@ ACN-Data is a public open-source dataset of EV charging sessions collected from 
 | [[2024_EV_Load_Forecasting_DAM]] | Day-ahead-market load-curve forecasting benchmark |
 | [[2024_Physics_Informed_GAT_EV_Load]] | Caltech (54), JPL (50) & Office-1 (8) sites for transferable PAG demand prediction |
 | [[2025_Hybrid_LSTM_Transformer_Demand]] | Caltech + JPL hybrid LSTM-Transformer day-ahead benchmark |
-| [[2026_Hybrid_XGBoost_BiLSTM_EV_Load]] | XGBoost-BiLSTM stacking ensemble evaluation |
+| [[2025_Mansour_Hybrid_XGBoost_BiLSTM_EV_Load]] | XGBoost-BiLSTM stacking ensemble evaluation |
 | [[2025_Coherent_Hierarchical_EV_Load]] | Coherent hierarchical probabilistic forecasting with Meteostat weather |
 | [[2026_PC_M3_Mamba_EV_Clusters]] | ACN-Data sessions + ACN-Sim for physics-constrained Mamba cluster EM |
 | [[2026_CNN_LSTM_Attention_Fast_Charging]] | Attention-enhanced CNN-LSTM fast-charging load forecast |

@@ -15,3 +15,6 @@ Normalized Mean Absolute Error: [[MAE]] divided by a normalizing constant (mean 
 ## Referenced in this knowledge base
 
 *(none recorded)*
+
+## Literature Usage
+- [[2019_ApplSci_EV_Load_Forecasting]] — Short-Term Load Forecasting for Electric Vehicle Charging Stations Based on Deep Learning Approaches

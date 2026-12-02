@@ -17,3 +17,4 @@ As an input feature it appears in the feature lists of forecasting papers collec
 ## Referenced in this knowledge base
 
 [[2019_Deep_Probabilistic_Scheduling_Power_Markets]], [[2025_Stochastic_MPC_Microgrid_EV]]
+- [[2026_Yadav_Thermal_Aware_Fast_EV_Charging_CNN_BiLSTM]]: 160 kW simulated / 18 kW experimental PV generation integrated into the DC microgrid EV fast charging facility.

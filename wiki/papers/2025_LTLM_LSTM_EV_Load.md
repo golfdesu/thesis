@@ -50,6 +50,12 @@ tags: [paper, ev-load-forecasting, ml]
 - Exogenous drivers absent: weather (cloudy/rainy/stormy/clear), vacations/usage patterns deferred to future work.
 - Authors' own improvement roadmap: hyperparameter tuning (epochs, batch size, lr, dropout), GRU/Transformer alternatives, recursive multi-step forecasting, hybrid LSTM+ARIMA, continuous re-training via real-time API service.
 
+## 🔍 Full-Text Evidence & Reproducibility
+- **Source coverage:** The six-page IEEE DELCON 2025 paper compares traditional, machine-learning, and deep-learning approaches for EV charging-load demand. It motivates LTLM because EV demand is nonlinear, volatile, and difficult to extrapolate over monthly/annual horizons (Secs. I–II).
+- **Method details:** The workflow includes historical load preparation, a learning-based forecasting block, and an LSTM implementation. The paper contrasts short-term fit with long-term degradation and presents actual-versus-predicted plots in Figs. 4–8.
+- **Results traceability:** The conclusion states that the LSTM follows short-term trends accurately but is not well fitted for long-term forecasts (Fig. 8 and Sec. V). The plotted values do not yield defensible exact metrics in text extraction; no numeric value is invented here.
+- **Reproducibility limitation:** The paper does not identify a public dataset repository or provide enough station-level schema details to reproduce the experiment independently.
+
 ## 📚 BibTeX & Citation Reference
 ```bibtex
 @inproceedings{weqar2025datadriven,

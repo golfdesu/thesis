@@ -37,3 +37,7 @@ GRU, introduced by Cho et al. (2014), is a computationally efficient variant of 
 - 2026 — [[2026_ML_Geographical_Transferability_EV]] — Bi-GRU variant (2×64 units) among six benchmark models across 12 cities; beats MLP/LASSO on MAE and transfers well, though SGD stays best overall.
 - 2026 — [[2026_ML_Comparison_EV_Charging_Forecasting]] — GRU consistently wins mid-term (2–8 h) in Dundee/Perth at all horizons/levels (Perth city MAE 8.17→6.54) and long-term (GRU best Dundee city MAE 21.48@5d where Transformer collapses to ≈93), thanks to its stronger local-temporal-continuity inductive bias on sparse data.
 - 2024 — [[2024_TOU_Price_Meteorology_EV_Charging_Load]] — Two-layer GRU as temporal backend of CNN-GRU beats standalone GRU/BP/LSTM at every 4–168 h horizon on mall-station load (168 h RMSE 71.50 vs GRU 77.09); GRU preferred over LSTM for its cheaper two-gate computation.
+
+## Literature Usage
+- [[2019_ApplSci_EV_Load_Forecasting]] — Short-Term Load Forecasting for Electric Vehicle Charging Stations Based on Deep Learning Approaches
+- [[2025_CAT_Former_Short_Term_EV]] — Short term demand forecasting of electric vehicle charging stations using context aware temporal transformer model

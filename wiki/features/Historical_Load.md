@@ -90,6 +90,8 @@ EV charging load exhibits:
 - [[Weather_Traffic]]
 
 ## Literature Usage
+- [[2026_STAR_Spatio_Temporal_Agentic_Reasoning_EV]] — 5-minute historical charging load sequence with L=12 lookback (60 min) patched into semantic tokens.
+- [[2026_Li_Behavior_Guided_Online_Probabilistic_EV_Load]] — Hourly charging load sequence with lookback L=24 hours combined with delayed-feedback gradient updates.
 - [[2026_TiRex_2_Multivariate_Streaming_Forecasting]] — Embedded as target time series $V_{tgt}$ within hybrid time/variate mixing blocks.
 - [[2026_TS_ICL_Time_Indexed_Foundation_Model]] — Processed via continuous timestamp alignment and Perceiver encoder cross-attention.
 - [[2026_FlowState_Sampling_Rate_Equivariant_Forecasting]] — Normalized with running causal mean and variance (Eq. 8-9) and processed directly without patching.
@@ -100,3 +102,10 @@ EV charging load exhibits:
 - [[2025_Chronos_2_Univariate_to_Universal]] — Past target values Y_{1:T} as core input (V, U) together with optional covariates; univariate mode ignores covariates and still beats Toto-1.0 on multivariate subset.
 - [[2026_Moirai_2_When_Less_Is_More]] — Univariate past values Y_1:c + missing indicator m_i, patched (x_hat = x||m), instance norm from first 30% only; multivariate as independent channels.
 - [[2024_Unified_Training_Universal_Time_Series_Transformers]] — Inputs include historical univariate/multivariate target channels flattened into 1D sequences with dynamic exogenous covariates, rotary position embeddings, and binary variate indicators.
+- [[2019_ApplSci_EV_Load_Forecasting]] — Short-Term Load Forecasting for Electric Vehicle Charging Stations Based on Deep Learning Approaches
+- [[2021_RL_Q_Learning_EV_Load]] — Reinforcement Learning-Based Load Forecasting of Electric Vehicle Charging Station Using Q-Learning Technique
+- [[2025_LTLM_LSTM_EV_Load]] — Data-Driven Long-Term Learning Model for EV Charging Load Prediction
+- [[2026_FlowState_Sampling_Rate_Equivariant_Forecasting]] — FlowState: Sampling-Rate-Equivariant Time-Series Forecasting
+- [[2025_MSSTGAN_City_EV_Load]] — Multi-Scale Spatial-Temporal Graph Attention Network for Charging Station Load Prediction
+- [[2025_QR_LSTM_Attention_EV_Load]] — Probabilistic Forecast of EV Charging Demand using Quantile Regression and LSTM with Attention Mechanism
+- [[2025_CAT_Former_Short_Term_EV]] — Short term demand forecasting of electric vehicle charging stations using context aware temporal transformer model

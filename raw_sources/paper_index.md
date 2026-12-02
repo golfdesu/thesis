@@ -1,6 +1,6 @@
 # Paper Index
 
-ทั้งหมด 118 papers
+ทั้งหมด 122 papers
 
 1. [1997_Long_Short_Term_Memory](<1997_Long_Short_Term_Memory.pdf>)
 2. [2001_Neural_Networks_STLF_Review](<2001_Neural_Networks_for_Short_Term_Load_Forecasting_A_Review_and_Evaluation.pdf>)
@@ -13,7 +13,7 @@
 9. [2017_QRA_Sister_Forecasts_Probabilistic_Load](<2017_QRA_Sister_Forecasts_Probabilistic_Load.pdf>)
 10. [2018_Empirical_TCN_Sequence_Modeling](<2018_Empirical_TCN_Sequence_Modeling.pdf>)
 11. [2018_Reptile_First_Order_Meta_Learning](<2018_Reptile_First_Order_Meta_Learning.pdf>)
-12. [2019_ApplSci_EV_Load_Forecasting](<2019_EV_Charging_Load_Forecasting_Comparative_DL.pdf>)
+12. [2019_ApplSci_EV_Load_Forecasting](<2019_STLF_EVCS_Deep_Learning.pdf>)
 13. [2019_Deep_Probabilistic_Scheduling_Power_Markets](<2019_Deep_Probabilistic_Scheduling_Power_Markets.pdf>)
 14. [2019_EV_Load_Forecasting](<2019_EV_Charging_Load_Forecasting_Comparative_DL.pdf>)
 15. [2019_Graph_WaveNet_Spatial_Temporal_Modeling](<2019_Graph_WaveNet_Spatial_Temporal_Modeling.pdf>)
@@ -28,7 +28,7 @@
 24. [2021_Hierarchical_Probabilistic_EV_Load](<2021_Ensemble_Hierarchical_Probabilistic_EV_Load.pdf>)
 25. [2021_Informer_Beyond_Efficient_Transformer](<2021_Informer_Beyond_Efficient_Transformer.pdf>)
 26. [2021_Probabilistic_Queuing_EV_Load](<2021_Deep_Learning_Based_Probabilistic_Forecasting_of_Electric_Vehicle_Charging_Load_With_a_Novel_Queuing_Model.pdf>)
-27. [2021_RL_Q_Learning_EV_Load](<2021_Deep_Learning_Based_Probabilistic_Forecasting_of_Electric_Vehicle_Charging_Load_With_a_Novel_Queuing_Model.pdf>)
+27. [2021_RL_Q_Learning_EV_Load](<2021_Reinforcement_Learning_Based_Load_Forecasting_of_Electric_Vehicle_Charging_Station_Using_Q_Learning_Technique.pdf>)
 28. [2021_TFT_Temporal_Fusion_Transformers](<2021_TFT_Temporal_Fusion_Transformers.pdf>)
 29. [2021_TimeGrad_Diffusion_Forecasting](<2021_TimeGrad_Diffusion_Forecasting.pdf>)
 30. [2022_GCN_TRN_EV_Availability](<2022_GCN_TRN_Efficient_Transformer_based_Electric_Vehicle_Charging_Demand_Forecasting_System.pdf>)
@@ -75,19 +75,19 @@
 71. [2024_iTransformer_Inverted_Transformers_Effective_Time_Series](<2024_iTransformer_Inverted_Transformers_Effective_Time_Series.pdf>)
 72. [2025_BWO_ICEEMDAN_iTransformer](<2025_BWO_ICEEMDAN_iTransformer_Power_System_Load_Forecasting.pdf>)
 73. [2025_Benchmark_Foundation_Models](<2025_Benchmarking_Time_Series_Foundation_Models_for_Short_Term_EV_Charging_Demand_Forecasting.pdf>)
-74. [2025_CAT_Former_Short_Term_EV](<2025_Long_Short_Term_Financial_Time_Series_Forecasting_Based_on_Residual_Multiscale_TCN_Sparse_Expert_Network_and_Informer.pdf>)
+74. [2025_CAT_Former_Short_Term_EV](<2025_Short_term_demand_forecasting_of_electric_vehicle_charging_stations_using_context_aware_temporal_transformer_model.pdf>)
 75. [2025_Chronos_2_Univariate_to_Universal](<2025_Chronos_2_Univariate_to_Universal.pdf>)
 76. [2025_Coherent_Hierarchical_EV_Load](<2025_Coherent_Hierarchical_Probabilistic_Forecasting_of_Electric_Vehicle_Charging_Demand.pdf>)
 77. [2025_DC_Charging_Profiles_TFT](<2025_Deep_Learning_Predicts_Real_World_Electric_Vehicle_DC_Charging_Profiles_and_Durations.pdf>)
 78. [2025_EV_STLLM_Spatio_Temporal_LLM](<2025_EV_STLLM_Electric_Vehicle_Spatio_Temporal_Large_Language_Model.pdf>)
 79. [2025_Hybrid_LSTM_Transformer_Demand](<2025_Charging_stations_demand_forecasting_using_LSTM_based_hybrid_transformer_model.pdf>)
-80. [2025_LTLM_LSTM_EV_Load](<2025_Electric_Vehicles_Charging_Stations_Load_Forecasting_Based_on_Hybrid_XGBoost_BiLSTM_Model.pdf>)
-81. [2025_MSSTGAN_City_EV_Load](<2025_Personalized_Federated_Learning_for_Household_Electricity_Load_Prediction_with_Imbalanced_Historical_Data.pdf>)
+80. [2025_LTLM_LSTM_EV_Load](<2025_Data_Driven_Long_Term_Learning_Model_for_EV_Charging_Load_Prediction.pdf>)
+81. [2025_MSSTGAN_City_EV_Load](<2025_Multi_Scale_Spatial_Temporal_Graph_Attention_Network_for_Charging_Station_Load_Prediction.pdf>)
 82. [2025_Meta_Learning_Physics_Informed_GACN_Power_System](<2025_Meta_Learning_Enhanced_Physics_Informed_Graph_Attention_Convolutional_Network_for_Distribution_Power_System_State_Estimation.pdf>)
 83. [2025_MixerInformer_Transfer_Learning_New_EV_Stations](<2025_MixerInformer_Transfer_Learning_New_EV_Stations.pdf>)
 84. [2025_Multi_View_Graph_Intrusion_Detection_EV](<2025_Multi_View_Graph_Contrastive_Representative_Learning_for_Intrusion_Detection_in_EV_Charging_Station.pdf>)
 85. [2025_Personalized_Federated_Learning](<2025_Personalized_Federated_Learning_for_Household_Electricity_Load_Prediction_with_Imbalanced_Historical_Data.pdf>)
-86. [2025_QR_LSTM_Attention_EV_Load](<2025_Electric_Vehicles_Charging_Stations_Load_Forecasting_Based_on_Hybrid_XGBoost_BiLSTM_Model.pdf>)
+86. [2025_QR_LSTM_Attention_EV_Load](<2025_Probabilistic_Forecast_of_EV_Charging_Demand_using_Quantile_Regression_and_LSTM_with_Attention_Mechanism.pdf>)
 87. [2025_REST_Network_Port_EV](<2025_REST_Network_Ensemble_Deep_Learning_EV_Charging_Load_Forecasting_Port_Supply_Chains.pdf>)
 88. [2025_ResMMoT_Informer_Time_Series](<2025_Long_Short_Term_Financial_Time_Series_Forecasting_Based_on_Residual_Multiscale_TCN_Sparse_Expert_Network_and_Informer.pdf>)
 89. [2025_Stochastic_MPC_Conformal_Hub](<2025_Stochastic_MPC_Conformal_Hub.pdf>)
@@ -102,7 +102,7 @@
 98. [2026_EVformer_Spatio_Temporal_Decoupled_Citywide](<2026_EVformer_Spatio_Temporal_Decoupled_Citywide.pdf>)
 99. [2026_EnergyMamba_Graph_Mamba_ASCQR](<2026_EnergyMamba_Graph_Mamba_ASCQR.pdf>)
 100. [2026_FlowState_Sampling_Rate_Equivariant_Forecasting](<2026_FlowState_Sampling_Rate_Equivariant_Forecasting.pdf>)
-101. [2026_Hybrid_XGBoost_BiLSTM_EV_Load](<2026_Attention_Enhanced_CNN_LSTM_Models_for_Forecasting_EV_Fast_Charging_Load_at_Public_Stations.pdf>)
+101. [2025_Mansour_Hybrid_XGBoost_BiLSTM_EV_Load](<2026_Attention_Enhanced_CNN_LSTM_Models_for_Forecasting_EV_Fast_Charging_Load_at_Public_Stations.pdf>)
 102. [2026_INLA_Spatio_Temporal_EV_Demand](<2026_INLA_Spatio_Temporal_EV_Demand.pdf>)
 103. [2026_Lyapunov_EV_Scheduling](<2021_Forecast_Enhanced_Lyapunov_Optimization_for_Real_Time_EV_Charging_Scheduling.pdf>)
 104. [2026_MFT_Multi_Scale_Fusion_Transformer](<2026_Multi_scale_fusion_transformer_for_EV_charging_station_load_prediction.pdf>)
@@ -120,3 +120,17 @@
 116. [2026_TiRex_2_Multivariate_Streaming_Forecasting](<2026_TiRex_2_Multivariate_Streaming_Forecasting.pdf>)
 117. [2026_Toto_2_Scaling_Era](<2026_Toto_2_Scaling_Era.pdf>)
 118. [2026_TriModal_Causal_EV_Demand](<2026_TriModal_Causal_EV_Demand.pdf>)
+119. [2026_Li_Behavior_Guided_Online_Probabilistic_EV_Load](<2026_Li_Behavior_Guided_Online_Probabilistic_EV_Load.pdf>)
+120. [2026_STAR_Spatio_Temporal_Agentic_Reasoning_EV](<2026_STAR_Spatio_Temporal_Agentic_Reasoning_EV.pdf>)
+121. [2026_Yadav_Thermal_Aware_Fast_EV_Charging_CNN_BiLSTM](<2026_Yadav_Thermal_Aware_Fast_EV_Charging_CNN_BiLSTM.pdf>)
+122. [2026_Pan_Multi_Timescale_EV_Charging_Load_FCW_NB](<2026_Pan_Multi_Timescale_EV_Charging_Load_FCW_NB.pdf>)
+## Duplicate source PDFs (canonical notes already indexed)
+
+- `2019_STLF_EVCS_Deep_Learning.pdf` → [[2019_ApplSci_EV_Load_Forecasting]]
+- `2021_Reinforcement_Learning_Based_Load_Forecasting_of_Electric_Vehicle_Charging_Station_Using_Q_Learning_Technique.pdf` → [[2021_RL_Q_Learning_EV_Load]]
+- `2025_Data_Driven_Long_Term_Learning_Model_for_EV_Charging_Load_Prediction.pdf` → [[2025_LTLM_LSTM_EV_Load]]
+- `2025_Graf_FlowState_Sampling_Rate_Equivariant_Forecasting.pdf` → [[2026_FlowState_Sampling_Rate_Equivariant_Forecasting]]
+- `2025_Multi_Scale_Spatial_Temporal_Graph_Attention_Network_for_Charging_Station_Load_Prediction.pdf` → [[2025_MSSTGAN_City_EV_Load]]
+- `2025_Probabilistic_Forecast_of_EV_Charging_Demand_using_Quantile_Regression_and_LSTM_with_Attention_Mechanism.pdf` → [[2025_QR_LSTM_Attention_EV_Load]]
+- `2025_Short_term_demand_forecasting_of_electric_vehicle_charging_stations_using_context_aware_temporal_transformer_model.pdf` → [[2025_CAT_Former_Short_Term_EV]]
+

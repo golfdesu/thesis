@@ -81,6 +81,12 @@ Park 1 actual 58.294 kWh → CAT-Former 59.208 (closest among most models); Rec 
 - Loses to the LSTM-based Hybrid Transformer on the Rec 1 1-day-ahead case — context-aware attention does not universally dominate.
 - Thesis gap: explicit lat/long + weather injection into vanilla Transformer attention is a strong, simple spatial-context baseline for cross-station short-term forecasting.
 
+## 🔍 Full-Text Evidence & Reproducibility
+- **Study design:** CAT-Former uses public Boulder City charging data from multiple locations and forecasts one hour and one day ahead. The paper analyzes temporal features such as hour, day, month, weekday/weekend, and session duration together with contextual/location information (Secs. Methodology and Design and Implementation).
+- **Baselines:** The study compares CAT-Former with simple and hybrid Transformer variants and recurrent baselines including LSTM, BiLSTM, GRU, and RNN.
+- **Results traceability:** The authors report the lowest MSE and MAE for CAT-Former on the evaluated one-hour and one-day horizons across selected locations (Results and Discussion, pp. 13–18). The plotted per-location values are not reliably machine-readable, so exact values are not fabricated.
+- **Generalization gap:** All experiments are tied to Boulder locations; external-city transfer, station cold-start behavior, and performance under missing contextual metadata remain open.
+
 ## 📚 BibTeX & Citation Reference
 ```bibtex
 @article{hussain2025catformer,

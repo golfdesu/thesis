@@ -4,8 +4,8 @@ Welcome to your LLM-driven Research Wiki for **Machine Learning & Deep Learning 
 
 ---
 
-## 📄 Paper Summaries (`wiki/papers/`)
-- [[paper_digest]] - **One-file digest of ALL 118 papers** (contribution + method + results + gaps per paper) built for fast AI-agent reading & research-gap analysis.
+## 📄 Paper Summaries
+- [[paper_digest]] - **One-file digest of ALL 122 papers** (contribution + method + results + gaps per paper) built for fast AI-agent reading & research-gap analysis.
 - [[github_repositories_index]] - Master Catalog of Official GitHub Repositories & Code Bases across all papers.
 - [[dataset_extraction_report]] - Comprehensive Dataset Extraction & URL Report across all 73 sections / 126 papers.
 
@@ -28,7 +28,7 @@ Welcome to your LLM-driven Research Wiki for **Machine Learning & Deep Learning 
 - [[2019_LogSparse_Enhancing_Locality_Transformer]] - Li et al. (2019): Enhancing the Locality and Breaking the Memory Bottleneck of Transformer on Time Series Forecasting.
 - [[2017_MAML_Model_Agnostic_Meta_Learning]] - Finn et al. (2017): Model-Agnostic Meta-Learning for Fast Adaptation of Deep Networks.
 - [[2018_Reptile_First_Order_Meta_Learning]] - Nichol et al. (2018): On First-Order Meta-Learning Algorithms.
-- [[2026_Hybrid_XGBoost_BiLSTM_EV_Load]] - Mansour et al. (2025): Electric vehicles charging stations load forecasting based on hybrid XGBoost-BiLSTM model (Nature Sci Rep).
+- [[2025_Mansour_Hybrid_XGBoost_BiLSTM_EV_Load]] - Mansour et al. (2025): Electric vehicles charging stations load forecasting based on hybrid XGBoost-BiLSTM model (Nature Sci Rep).
 - [[2026_Decomposition_Stacked_Meta_Learning_EV_Load]] - Ullah et al. (2026): Decomposition and Stacked Meta-Learning for Short-Term Electric Vehicle Load Forecasting.
 - [[2024_Attention_Spatiotemporal_MultiGraph_EV_Load]] - Shi et al. (2024): Load Forecasting of Electric Vehicle Charging Stations: Attention Based Spatiotemporal MultiGraph Convolutional Networks.
 - [[2025_Meta_Learning_Physics_Informed_GACN_Power_System]] - Wu et al. (2025): Meta-Learning Enhanced Physics-Informed Graph Attention Convolutional Network for Distribution Power System State Estimation.
@@ -98,7 +98,18 @@ Welcome to your LLM-driven Research Wiki for **Machine Learning & Deep Learning 
 - [[2026_TS_ICL_Time_Indexed_Foundation_Model]] - TS-ICL: A Flexible Time-Indexed Foundation Model for Time Series via In-Context Learning (arXiv 2026, EDF R&D)
 - [[2026_TiRex_2_Multivariate_Streaming_Forecasting]] - TiRex-2: Generalizing TiRex to Multivariate Data and Streaming (arXiv 2026, JKU Linz & NXAI)
 
+- [[2026_Li_Behavior_Guided_Online_Probabilistic_EV_Load]] - Li et al. (2026): Behavior-Guided Online Probabilistic Forecasting Method for Electric Vehicle Charging Loads via dual-timescale prompts and drift-aware adaptation (arXiv:2608.24441).
+
+- [[2026_STAR_Spatio_Temporal_Agentic_Reasoning_EV]] - Zhou et al. (2026): STAR: Spatio-Temporal Agentic Reasoning for Interpretable Electric Vehicle Charging Demand Prediction (Electronics 15(17):3833).
+- [[2026_Yadav_Thermal_Aware_Fast_EV_Charging_CNN_BiLSTM]] - Yadav et al. (2026): Thermal aware fast EV charging and intelligent energy management using CNN-BiLSTM under highly variable renewable energy conditions (Sci. Rep. 16:69909).
+- [[2026_Pan_Multi_Timescale_EV_Charging_Load_FCW_NB]] - Pan et al. (2026): Multi-Timescale Electric Vehicle Charging Load Forecasting Using a Feature-Correlation-Weighted Naive Bayes Model (Tech. Gazette 33(5):2098-2111).
+
 ## 🧠 Machine Learning & Deep Learning Models (`wiki/models/`)
+- [[Feature_Correlation_Weighted_Naive_Bayes]] - Data-driven pairwise feature correlation ratio weighting for Naive Bayes posterior estimation without independence assumptions.
+- [[STAR|STAR (Spatio-Temporal Agentic Reasoning)]] - Temporal patching + GAT urban knowledge graph + Flan-T5 CoT reasoning for EV charging demand.
+- [[ChatEV]] - Text-to-text sequence translation baseline on Sentence-T5.
+- [[Time_LLM]] - Cross-modality reprogramming time-series foundation model.
+- [[Behavior_Guided_Online_Forecaster]] - Dual-timescale behavior prompt encoder with frozen DistilGPT2 and drift-adaptive monotonic quantile decoder for streaming EV loads.
 - [[MFT|Multi-scale Fusion Transformer (MFT)]] - Scale-masked attention (3M) + cross-attention feature reweighting (MFM) for 96h forecasts.
 - [[CNN_LSTM_Attention|CNN-LSTM-Attention]] - 1D-CNN + LSTM + Single-Head Attention for single-step 1h fast-charging load forecast.
 - [[CNN_LSTM_Transformer|CNN-LSTM-Transformer]] - 1D-CNN + LSTM + Multi-Head Self-Attention Transformer for multi-step 24h/48h fast-charging load forecast.
@@ -146,6 +157,10 @@ Welcome to your LLM-driven Research Wiki for **Machine Learning & Deep Learning 
 ---
 
 ## 📁 Datasets & Testbeds (`wiki/datasets/`)
+- [[ST_EVCDP]]
+- [[NASA_Li_Ion_Battery_Dataset]]
+- [[Renewable_EV_Charging_Thermal_Dataset]] - Shenzhen urban charging dataset: 18,061 public piles across 247 traffic zones at 5-min intervals.
+- [[China_Multi_Prototype_EV_Dataset]] - 10 heterogeneous commercial, residential, highway, and public fleet EV charging stations across urban China.
 - [[Caltech_ACN|Caltech Adaptive Charging Network (ACN-Data)]] - Real-world workplace EV charging session data.
 - [[Boulder_Colorado|Boulder Colorado EV Dataset]] - City-owned public charging station dataset (20,562 transactions).
 - [[Pecan_Street|Pecan Street Dataport]] - Residential EV charging profiles and smart meter data.
@@ -161,6 +176,10 @@ Welcome to your LLM-driven Research Wiki for **Machine Learning & Deep Learning 
 ---
 
 ## 📁 Datasets & Testbeds (`wiki/datasets/`)
+- [[ST_EVCDP]]
+- [[NASA_Li_Ion_Battery_Dataset]]
+- [[Renewable_EV_Charging_Thermal_Dataset]] - Shenzhen urban charging dataset: 18,061 public piles across 247 traffic zones at 5-min intervals.
+- [[China_Multi_Prototype_EV_Dataset]] - 10 heterogeneous commercial, residential, highway, and public fleet EV charging stations across urban China.
 - [[Caltech_ACN|Caltech Adaptive Charging Network (ACN-Data)]] - Real-world workplace EV charging session data.
 - [[Boulder_Colorado|Boulder Colorado EV Dataset]] - City-owned public charging station dataset (20,562 transactions).
 - [[Pecan_Street|Pecan Street Dataport]] - Residential EV charging profiles and smart meter data (1-min resolution).

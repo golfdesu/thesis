@@ -48,3 +48,6 @@ The **Palo Alto EV Dataset** is a widely used benchmark dataset provided by the 
 - `[[2026_DualDirection_Transformer_EV_Charging]]` - Zhang et al. (2026): USDT probabilistic dual-direction transformer on ~5 months / 3114 hourly points (PALO).
 - `[[2026_ML_Comparison_EV_Charging_Forecasting]]` - Kyriakopoulos & Theodoridis (2026): Palo Alto one of four cities (47 stations, 259,415 sessions, Jul 2011–Dec 2020); Transformer best at region/city short- and mid-term (city MAE 12.84→12.77), XGBoost best at station level.
 - `[[2026_INLA_Spatio_Temporal_EV_Demand]]` - Bouaachra et al. (2026): names Palo Alto a **stale legacy benchmark** (2020-era) that fails to reflect the scale and behavioral diversity of modern charging networks; proposes [[ChargePlace_Scotland]] (Oct 2022–Apr 2025) as the modern open replacement.
+
+## Literature Usage
+- [[2025_MSSTGAN_City_EV_Load]] — Multi-Scale Spatial-Temporal Graph Attention Network for Charging Station Load Prediction

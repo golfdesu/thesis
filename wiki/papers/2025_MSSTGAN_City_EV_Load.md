@@ -110,6 +110,12 @@ Variants: **MSSTGAN-NM** (single-scale), **MSSTGAN-NT** (no TA), **MSSTGAN-NP** 
 - Daily aggregation discards intra-day load shape; transferability to other spatio-temporal domains (renewables, urban traffic) left untested.
 - Thesis gap: multi-scale pyramid attention is a candidate module for handling sparse station networks; deterministic point forecasts only (no uncertainty quantification).
 
+## 🔍 Full-Text Evidence & Reproducibility
+- **Dataset coverage:** The paper evaluates four real-world station networks: Palo Alto (47 sites, 2011–2013), Boulder (27 sites, January 2018–November 2021), Dundee (33 sites, 2017–2018), and Perth (21 sites, January 2016–December 2019) (Sec. V-A, pp. 7–8).
+- **Forecast tasks:** Task 7–1 uses seven historical days to predict one future day; task 30–7 uses thirty historical days to predict seven future days. Charging-event energy is aggregated to daily station demand, which is the forecasting target (Algorithm 1 and Sec. V).
+- **Robustness:** The experiments include Gaussian noise, missing data, and outlier perturbations. The paper reports that MSSTGAN retains low errors and is the best overall model across the four datasets, but exact table cells in Tables 2–3 are image-rendered and therefore marked not extractable.
+- **Repository evidence:** The data-availability section names the Deep Spatio-Temporal Forecasting repository and provides Palo Alto/Boulder paths; the note records the repository URL without assuming additional undocumented files.
+
 ## 📚 BibTeX & Citation Reference
 ```bibtex
 @article{tian2025msstgan,

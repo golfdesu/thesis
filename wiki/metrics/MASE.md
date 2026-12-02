@@ -24,3 +24,4 @@ Used in benchmark studies (N-BEATS lineage, TimesNet) for scale-comparable compa
 - [[2025_Sundial_Highly_Capable_Time_Series_Foundation_Models]]
 - [[2025_Chronos_2_Univariate_to_Universal]] — **MASE** point metric on GIFT-Eval W 83.8 S 30.2 and Chronos Bench II W 81.5 S 26.5 for Chronos-2 (Tables 4b/5b); fev-bench MASE gains in Appendix Fig.9-11.
 - [[2026_Moirai_2_When_Less_Is_More]] — GIFT-Eval normalized MASE/CRPS (geometric mean / seasonal naive, 97 tasks); WQL via 9 quantiles (0.1-0.9). Small: MASE 0.728 / CRPS 0.516 (Table 1); ranks 5th/6th among 37 FMs (Fig. 2); base/large underperform small on same corpus.
+- [[2026_FlowState_Sampling_Rate_Equivariant_Forecasting]] — FlowState: Sampling-Rate-Equivariant Time-Series Forecasting

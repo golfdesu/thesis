@@ -40,7 +40,7 @@ tags: [feature, behavioral, session, arrival, departure]
 
 - 2020 — [[2020_Ensemble_EV_Load]] : Transaction start time used as session-level feature for Boulder ensemble forecasting.
 - 2026 — [[2026_Lyapunov_EV_Scheduling]] : Parking time and required charging energy define delay-tolerant scheduling slack (Shanghai arrival data).
-- 2025 — [[2026_Hybrid_XGBoost_BiLSTM_EV_Load]] : Arrival/departure timestamps + charging duration log among top engineered features for stacking ensemble.
+- 2025 — [[2025_Mansour_Hybrid_XGBoost_BiLSTM_EV_Load]] : Arrival/departure timestamps + charging duration log among top engineered features for stacking ensemble.
 - 2025 — [[2025_Stochastic_MPC_Microgrid_EV]] : Stochastic EV arrival/departure times sampled (Latin Hypercube) for scenario-based MPC microgrid dispatch.
 - 2026 — [[2026_PC_M3_Mamba_EV_Clusters]] : Per-EV arrival/departure times + SOC define flexibility clusters in PC-M3 fleet model.
 

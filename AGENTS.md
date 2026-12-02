@@ -4,20 +4,41 @@
 
 ---
 
+## 4-Pillar Research Ecosystem & Companion Workspaces
+
+This Obsidian Thesis Vault (`C:\Users\chaya\Documents\Obsidian\Thesis`) serves as **Pillar 1** of a tightly coupled **4-Pillar Scientific Ecosystem**:
+
+| Pillar | Role & Repository | Canonical Path | Key Contents |
+|---|---|---|---|
+| **Pillar 1 (Here)** | Obsidian Thesis Vault | `C:\Users\chaya\Documents\Obsidian\Thesis` | 122 ingested papers (`wiki/papers/`), `paper_digest.md`, `research_gaps.md` (559 gaps), `thesis_references.bib`, `wiki/*` |
+| **Pillar 2** | Hyperparameter Optimization (`golfdesu/HPO`) | `C:\Users\chaya\Documents\Program\Practice\hyperparameter_tuning` | 32 Optuna TPE HPO scripts (`00_hpo_*.py`–`31_hpo_*.py`), parsimony selection, `configs/selected_production_params.json` |
+| **Pillar 3** | Multi-Seed Benchmark Suite (`golfdesu/my-model`) | `C:\Users\chaya\Documents\Program\Practice\model` | 32 production models (`00_*.py`–`31_*.py`), 10-seed evaluation (`SEEDS = [42, 123, 456, 789, 1024, 2024, 2025, 2026, 3407, 9999]`), `outputs/<dataset>/<model_name>/`, `outputs/benchmark_summary.csv`, `docs/benchmark_summary.md` & `.tex`, `plots/`, `ablation_summary.md`, `00_tfm_custom_pytorch*.json`, `tools/aggregate_benchmark.py` |
+| **Pillar 4** | Publication Visualization Engine | `C:\Users\chaya\Documents\Program\Practice\bencmark` | 4K publication figures (`generate_figures.py`, `figures.ipynb`) |
+
+- **Companion Workspaces**:
+  - **MLE Foundations Reference**: `C:\Users\chaya\Documents\Obsidian\Study_Plan\00_MLE_Foundations_Reference.md`
+  - **Progress Presentation**: `C:\Users\chaya\Documents\Progress`
+
+> **Cross-Workspace Source-of-Truth Rule**: Experimental code, raw 10-seed results (`outputs/`, `*_results.json`), aggregated benchmark tables (`docs/benchmark_summary.md` / `.tex`), ablation results (`ablation_summary.md`), and publication plots live canonically in `C:\Users\chaya\Documents\Program\Practice\model`. Literature notes, research gaps, and BibTeX citations live canonically in `C:\Users\chaya\Documents\Obsidian\Thesis`. Always consult `Practice\model` directly for live benchmark numbers — never invent or rely on stale copied summaries when verified outputs exist there.
+
+---
+
 ## Agent Skills Architecture (`.agents/skills/`)
 
 **Source of truth**: `.agents/skills/` — the canonical skill runbooks. `.claude/skills` is a **Junction** (`New-Item -ItemType Junction`) pointing to `.agents/skills` so both Claude Code (`.claude/`) and Antigravity (`.agents/`) discover the same files. Never edit skills via `.claude/skills` directly — edit under `.agents/skills/`.
 
 | Skill Name | Location | Description & Primary Use Case |
 |---|---|---|
-| `ingest-paper` | `.agents/skills/ingest-paper/SKILL.md` | Master end-to-end workflow: PDF text extraction, paper note, knowledge-graph propagation. |
-| `extract-datasets` | `.agents/skills/extract-datasets/SKILL.md` | Aggressive hunting protocol for buried URLs, GitHub repos, and DOIs inside PDFs. |
+| `arxiv-scout` | `.agents/skills/arxiv-scout/SKILL.md` | Pre-screening and automated arXiv retrieval with 3-place duplicate checks. |
+| `ingest-paper` | `.agents/skills/ingest-paper/SKILL.md` | Master end-to-end workflow: PDF text extraction, deep dataset/URL hunting, paper note, graph propagation. |
 | `thesis-query` | `.agents/skills/thesis-query/SKILL.md` | Synthesizing answers using `paper_digest.md` with strict Wikilink formatting. |
-| `refresh-synthesis` | `.agents/skills/refresh-synthesis/SKILL.md` | Runs `gen_paper_digest.py` / `scan_datasets.py` and refreshes gap/progress docs. |
-| `manuscript-writer` | `.agents/skills/manuscript-writer/SKILL.md` | Drafting Q1 manuscripts & thesis chapters (1-5) from 118 papers and 32-model benchmark. |
-| `socratic-defense` | `.agents/skills/socratic-defense/SKILL.md` | Adversarial Reviewer #2 and thesis defense committee examination simulator. |
 | `literature-matrix` | `.agents/skills/literature-matrix/SKILL.md` | Building multi-dimensional comparison tables and taxonomy matrices across papers. |
-| `vault-doctor` | `.agents/skills/vault-doctor/SKILL.md` | Automated health check, broken-link repair, catalog parity, and YAML validation. |
+| `refresh-synthesis` | `.agents/skills/refresh-synthesis/SKILL.md` | Runs `gen_paper_digest.py` / `scan_datasets.py` and refreshes gap/progress docs. |
+| `benchmark-analyzer` | `.agents/skills/benchmark-analyzer/SKILL.md` | Statistical significance (Diebold-Mariano/Wilcoxon) and IEEE LaTeX tables for 32 models. |
+| `manuscript-writer` | `.agents/skills/manuscript-writer/SKILL.md` | Drafting Q1 manuscripts & thesis chapters (1-5) from 118 papers and 32-model benchmark. |
+| `latex-porter` | `.agents/skills/latex-porter/SKILL.md` | Markdown-to-LaTeX converter with wikilink-to-BibTeX mapping and Overleaf prep. |
+| `socratic-defense` | `.agents/skills/socratic-defense/SKILL.md` | Oral defense examination simulator & written point-by-point journal rebuttal generator. |
+| `vault-doctor` | `.agents/skills/vault-doctor/SKILL.md` | Automated health check, broken-link repair, catalog parity, YAML validation, and deep BibTeX audit. |
 
 ---
 

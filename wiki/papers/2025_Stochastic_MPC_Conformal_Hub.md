@@ -52,7 +52,7 @@ $$\widehat{\mathrm{PI}}_{\alpha}(x) \;=\; \hat{F}^{\,\phi}(x) \,\pm\, \mathrm{qu
 - **Independence assumption between variables** when building the scenario tree (Pev × Ppv × pel cross-correlations ignored); equal scenario probabilities ρs = 1/Ns rather than learned.
 - Point estimates already yield acceptable control performance → value of probabilistic forecasts must be argued via downstream control benefit (marginal here).
 
-## 📚 BibTeX
+## 📚 BibTeX & Citation Reference
 ```bibtex
 @inproceedings{2025_FernandezZapico_Stochastic_MPC_Conformal_Hub,
   title     = {Stochastic Model Predictive Control of Charging Energy Hubs with Conformal Prediction},

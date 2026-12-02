@@ -73,3 +73,7 @@ $$\text{SOC}_{t+1} = \text{SOC}_t + \frac{\int I \, dt}{C}$$
 - [[Arrival_Departure_Time]]
 - [[Electricity_Tariff]]
 - [[EVSFD]]
+
+## Literature Usage
+- [[2026_Yadav_Thermal_Aware_Fast_EV_Charging_CNN_BiLSTM]]: Fast-charged from 20% to 85% SoC within 15 minutes under CBA predictive control compared to 80% under conventional ASMC.
+- [[2026_Pan_Multi_Timescale_EV_Charging_Load_FCW_NB]] — Real-time OBD-II CAN bus SOC tracking with charging threshold <= 0.30 and target 0.95.

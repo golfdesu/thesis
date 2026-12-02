@@ -39,7 +39,7 @@ $R^2 = 1$ is a perfect forecast; $R^2 = 0$ matches the mean baseline; negative v
 | 2024 — [[2024_EV_Load_Forecasting_DAM]] | R² among benchmark metrics for day-ahead market EV load forecasting. |
 | 2025 — [[2025_REST_Network_Port_EV]] | RESTNet outperformed SVR/RF/CNN/VGGNet/DeepSigRNet on R² plus MAPE/RMSE. |
 | 2025 — [[2025_Vertical_Federated_EGAT_LSTM]] | VFL EGAT-LSTM evaluation on IEEE-33/69 test systems includes R². |
-| 2025 — [[2026_Hybrid_XGBoost_BiLSTM_EV_Load]] | Hybrid 3 test R² 0.6395 vs BiLSTM 0.5950; walk-forward mean R² 0.6289; Transformer negative (R² −0.007). |
+| 2025 — [[2025_Mansour_Hybrid_XGBoost_BiLSTM_EV_Load]] | Hybrid 3 test R² 0.6395 vs BiLSTM 0.5950; walk-forward mean R² 0.6289; Transformer negative (R² −0.007). |
 | 2025 — [[2025_BWO_ICEEMDAN_iTransformer]] | BWO-tuned pipeline on Singapore Energy Market data reports R². |
 | 2025 — [[2025_Personalized_Federated_Learning]] | Personalized federated learning evaluated with R² on REFIT appliance-level data. |
 | 2026 — [[2026_CNN_LSTM_Attention_Fast_Charging]] | CNN-LSTM-Attention R² 0.89 at 1 h (+3.49% vs GRU); degrades to 0.66–0.70 at 24–48 h. |

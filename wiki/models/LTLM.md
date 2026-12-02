@@ -17,3 +17,6 @@ Within this knowledge base the model page collects its architectural family, typ
 ## Referenced in this knowledge base
 
 [[2025_LTLM_LSTM_EV_Load]], [[2025_LTLM_LSTM_EV_Load]]
+
+## Literature Usage
+- [[2025_LTLM_LSTM_EV_Load]] — Data-Driven Long-Term Learning Model for EV Charging Load Prediction

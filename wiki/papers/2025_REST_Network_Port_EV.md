@@ -90,7 +90,7 @@ tags: [paper, ev-load-forecasting, ml]
 ## 🔗 Key References & Citation Graph
 - [[2017_Attention_Is_All_You_Need]] — Transformer/self-attention backbone
 - [[2018_Empirical_TCN_Sequence_Modeling]] — convolutional sequence-modeling context
-- Related vault papers: [[2026_CNN_LSTM_Attention_Fast_Charging]], [[2024_Attention_Spatiotemporal_MultiGraph_EV_Load]], [[2026_Hybrid_XGBoost_BiLSTM_EV_Load]], [[2020_Ensemble_EV_Load]], [[2023_NHiTS_Neural_Hierarchical_Interpolation]]
+- Related vault papers: [[2026_CNN_LSTM_Attention_Fast_Charging]], [[2024_Attention_Spatiotemporal_MultiGraph_EV_Load]], [[2025_Mansour_Hybrid_XGBoost_BiLSTM_EV_Load]], [[2020_Ensemble_EV_Load]], [[2023_NHiTS_Neural_Hierarchical_Interpolation]]
 
 ## Extracted Reference Dump
 Full extracted bibliography for this paper: [[2025_REST_Network_Port_EV_refs]]

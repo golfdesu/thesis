@@ -79,3 +79,7 @@ A public EV charging session dataset from **City of Boulder, Colorado** open dat
 - [[ElaadNL]]
 - [[Historical_Load]]
 - [[Arrival_Departure_Time]]
+
+## Literature Usage
+- [[2025_MSSTGAN_City_EV_Load]] — Multi-Scale Spatial-Temporal Graph Attention Network for Charging Station Load Prediction
+- [[2025_CAT_Former_Short_Term_EV]] — Short term demand forecasting of electric vehicle charging stations using context aware temporal transformer model

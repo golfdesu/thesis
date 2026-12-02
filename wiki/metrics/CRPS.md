@@ -63,3 +63,5 @@ Lower is better; a perfect deterministic forecast gives CRPS = 0. For quantile-b
 - [[2025_Sundial_Highly_Capable_Time_Series_Foundation_Models]]
 - [[2026_Moirai_2_When_Less_Is_More]] — GIFT-Eval normalized MASE/CRPS (geometric mean / seasonal naive, 97 tasks); WQL via 9 quantiles (0.1-0.9). Small: MASE 0.728 / CRPS 0.516 (Table 1); ranks 5th/6th among 37 FMs (Fig. 2); base/large underperform small on same corpus.
 - [[2024_Unified_Training_Universal_Time_Series_Transformers]] — Evaluated zero-shot out-of-distribution across 6 datasets (Electricity, Solar, Walmart, Weather, Istanbul Traffic, Turkey Power) and 9 Monash benchmarks using continuous/discrete quantile approximations.
+- [[2026_FlowState_Sampling_Rate_Equivariant_Forecasting]] — FlowState: Sampling-Rate-Equivariant Time-Series Forecasting
+- [[2025_QR_LSTM_Attention_EV_Load]] — Probabilistic Forecast of EV Charging Demand using Quantile Regression and LSTM with Attention Mechanism

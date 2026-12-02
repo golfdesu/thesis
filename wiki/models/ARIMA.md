@@ -16,3 +16,7 @@ Traditional baseline for load forecasting; reviewed in [[2001_Neural_Networks_ST
 
 ## Key References
 - [[2001_Neural_Networks_STLF_Review]]
+
+
+## Literature Usage
+- [[2026_STAR_Spatio_Temporal_Agentic_Reasoning_EV]] — Evaluated as statistical baseline on ST-EVCDP (15-min RMSE 0.0457, 60-min RMSE 0.0906).

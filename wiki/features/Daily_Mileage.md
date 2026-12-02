@@ -17,3 +17,4 @@ As an input feature it appears in the feature lists of forecasting papers collec
 ## Referenced in this knowledge base
 
 [[2014_Scalable_Stochastic_EV_Demand]]
+- [[2026_Pan_Multi_Timescale_EV_Charging_Load_FCW_NB]] — Travel chain cumulative driving mileage coupled with road-grade energy consumption.

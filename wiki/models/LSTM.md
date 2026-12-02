@@ -20,6 +20,8 @@ LSTM is a specialized Recurrent Neural Network (RNN) architecture capable of lea
 - **Weaknesses**: Cannot capture spatial relationships between multiple stations directly; computationally heavier than tree models.
 
 ## Literature Usage
+- [[2026_STAR_Spatio_Temporal_Agentic_Reasoning_EV]] — Evaluated as standard deep recurrent baseline on ST-EVCDP (15-min RMSE 0.0353, 60-min RMSE 0.0891).
+- [[2026_Li_Behavior_Guided_Online_Probabilistic_EV_Load]] — Used as primary temporal dynamics encoder and evaluated as online baseline (1-h MSE 0.674, Pinball 0.164, PICP 0.751).
 - [[2025_TiRex_Zero_Shot_Forecasting_In_Context_Learning]] — Evaluated as baseline comparison in zero-shot time series benchmark (GiftEval-ZS and Chronos-ZS), where TiRex (35M) outperforms baseline models across short and long horizons.
 - [[1997_Long_Short_Term_Memory]] — Original LSTM paper: constant error carousels overcome vanishing gradients, bridging time lags of 1000+ steps where BPTT/RTRL fail entirely.
 - [[2018_Empirical_TCN_Sequence_Modeling]] — Empirical evaluation finding generic TCNs beat canonical LSTM across sequence benchmarks (Seq. MNIST 99.0 vs 87.2 accuracy; Copy Memory loss 3.5e-5 vs 0.0204).
@@ -68,3 +70,9 @@ LSTM is a specialized Recurrent Neural Network (RNN) architecture capable of lea
 - 2026 — [[2026_ML_Comparison_EV_Charging_Forecasting]] — GRU/LSTM consistently beat Transformers at mid-term (2–8 h) and long-term (1–5 d) horizons across Palo Alto/Boulder/Dundee/Perth (in some mid-term city cases >50% MAE reduction vs ARIMA); Perth LSTM best at every short-term level (station MAE 0.43–0.46).
 - 2024 — [[2024_Forwardformer_Day_Ahead_Load]] — Attention-augmented LSTMa baseline beats Informer/LogTrans in most day-ahead cases but needs tens of times longer computation; on high-frequency AEL New York data LSTM-family degrades sharply while Forwardformer stays stable.
 - 2026 — [[2026_SSM_Transformer_LSTM_Grid_Benchmark]] — Worst across all 30 grid×horizon evaluations in the modern controlled US benchmark (avg 6.83% MAPE / 9.13 MSE%, 0/30 wins; smallest weather gain −0.36 pp) — recurrence trails SSMs/Transformers under identical protocols and matched capacity (~2.6M params).
+- [[2026_Yadav_Thermal_Aware_Fast_EV_Charging_CNN_BiLSTM]]: Forms the temporal recurrent gating engine within the CNN-BiLSTM feedforward predictor for battery SoC and thermal rise trajectory.
+- [[2019_ApplSci_EV_Load_Forecasting]] — Short-Term Load Forecasting for Electric Vehicle Charging Stations Based on Deep Learning Approaches
+- [[2025_LTLM_LSTM_EV_Load]] — Data-Driven Long-Term Learning Model for EV Charging Load Prediction
+- [[2025_MSSTGAN_City_EV_Load]] — Multi-Scale Spatial-Temporal Graph Attention Network for Charging Station Load Prediction
+- [[2025_QR_LSTM_Attention_EV_Load]] — Probabilistic Forecast of EV Charging Demand using Quantile Regression and LSTM with Attention Mechanism
+- [[2025_CAT_Former_Short_Term_EV]] — Short term demand forecasting of electric vehicle charging stations using context aware temporal transformer model

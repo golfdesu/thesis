@@ -32,7 +32,7 @@ XGBoost is an optimized gradient boosting decision tree framework. It builds an 
 - 2024 — [[2024_MQ_TCN_Transfer_Learning_EV]] : XGBoost quantile baseline maxes at 80.21% PICP on target domains vs MQ-TCN's transfer-learned 96.88% (NREL, 2 weeks of data).
 - 2024 — [[2024_Divide_Conquer_Transformer_EV]] : XGBoost F1@.5 = 83.43% for 1–10 min-ahead EV charging-event detection vs DCT-EV 87.35% and Random Forest 22.14%.
 - 2025 — [[2025_Transformer_BiLSTM_Price_Forecasting]] : XGBoost NYISO day-ahead MAE $3.1634/RMSE $7.7484 — beaten by Transformer-BiLSTM at $2.7818/$6.4937 (−12.0% MAE).
-- 2025 — [[2026_Hybrid_XGBoost_BiLSTM_EV_Load]] : standalone XGBoost test MAE 2.6697 kWh (R² 0.6463), most stable model in walk-forward CV (0.1080); core member of the winning boosting ensemble (MAE 2.6432).
+- 2025 — [[2025_Mansour_Hybrid_XGBoost_BiLSTM_EV_Load]] : standalone XGBoost test MAE 2.6697 kWh (R² 0.6463), most stable model in walk-forward CV (0.1080); core member of the winning boosting ensemble (MAE 2.6432).
 - 2026 — [[2026_Decomposition_Stacked_Meta_Learning_EV_Load]] : STL decomposition + stacked meta-learning outperforms the gradient-boosting family — ACN MAE 0.614/MAPE 12.71%, trained in 0.108 s.
 - 2026 — [[2026_TFT_Conformal_Environmental_EV_Load]] : XGBoost badly behind TFT on Palo Alto daily-scale load (RMSE 2.748 vs 0.71; weather-integrated normalized MSE 0.02484 vs 0.001764).
 - 2026 — [[2026_Similar_Day_Selection_EV_Load]] : XGBoost as leakage-free surrogate mapping context/weather day-pair similarity to pattern-match labels (AUC >0.93), beating KNN and LightGBM matchers.

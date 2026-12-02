@@ -33,3 +33,6 @@ Lower is better. The range-normalization makes it sensitive to outliers in $y_{\
 - [[RMSE]]
 - [[MAPE]]
 - [[MAE]]
+
+## Literature Usage
+- [[2019_ApplSci_EV_Load_Forecasting]] — Short-Term Load Forecasting for Electric Vehicle Charging Stations Based on Deep Learning Approaches

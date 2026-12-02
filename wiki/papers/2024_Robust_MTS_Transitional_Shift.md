@@ -154,4 +154,4 @@ Hyperparameter sensitivity: moderate α optimal (<0.6 fluctuates wildly); propag
 - iTransformer [50] (ICLR 2024), Crossformer [49] (ICLR 2023), PatchTST [14] (ICLR 2023), Autoformer [13] (NeurIPS 2021), FEDformer [15] (ICML 2022), DLinear [44] (AAAI 2023), WaveForM [19] (AAAI 2023) — general forecasting baselines.
 - Graph WaveNet [16]/MTGNN [18] (Wu et al.) — source of mix-hop propagation idea simplified into multi-hop propagation.
 - Fourier feature literature [54] Tancik et al. (NeurIPS 2020), [55] Woo et al. (ICML 2023) — basis for the TFE design.
-- Related vault lines: [[2019_EV_Load_Forecasting]], [[2020_Ensemble_EV_Load]], [[2026_Hybrid_XGBoost_BiLSTM_EV_Load]] — application-domain counterparts whose EV load series exhibit exactly the kind of non-stationarity/transitional shift this method targets.
+- Related vault lines: [[2019_EV_Load_Forecasting]], [[2020_Ensemble_EV_Load]], [[2025_Mansour_Hybrid_XGBoost_BiLSTM_EV_Load]] — application-domain counterparts whose EV load series exhibit exactly the kind of non-stationarity/transitional shift this method targets.

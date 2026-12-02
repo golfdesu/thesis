@@ -17,3 +17,6 @@ The dataset entry records access conditions, temporal resolution, geographic cov
 ## Referenced in this knowledge base
 
 [[2025_QR_LSTM_Attention_EV_Load]], [[2025_QR_LSTM_Attention_EV_Load]]
+
+## Literature Usage
+- [[2025_QR_LSTM_Attention_EV_Load]] — Probabilistic Forecast of EV Charging Demand using Quantile Regression and LSTM with Attention Mechanism

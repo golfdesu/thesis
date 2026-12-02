@@ -1,7 +1,7 @@
 # 📝 Thesis Progress Summary: Model Benchmarks, Architectural Analysis & Research Gaps
 
 > **Topic:** Improving Baseline Time-Series Transformer for EV Charging Station Load Forecasting  
-> **Last Updated:** 2026-08-26 (corpus count refreshed against `wiki/papers/`: now **118 papers**)  
+> **Last Updated:** 2026-12-02 (corpus count refreshed against `wiki/papers/`: now **122 papers**)  
 > **Status:** Initial Benchmark Evaluation & Gap Analysis Complete; corpus refreshed
 
 ---
@@ -83,7 +83,7 @@ In the current project notebooks, all 5 models are standardized using an **Encod
 
 ## 3. 🔬 Key Research Gaps of Standard Transformers in Time-Series
 
-Based on literature review across all **118 EV load forecasting papers** now ingested in `wiki/papers/`, 6 primary research gaps have been identified in standard Transformer architectures:
+Based on literature review across all **122 EV load forecasting papers** now ingested in `wiki/papers/`, 6 primary research gaps have been identified in standard Transformer architectures:
 
 1. **Non-Stationarity & Distribution Shift:**
    - Standard Transformers assume stable temporal distributions. EV load profiles exhibit heavy non-stationarity due to weather, day-of-week, and seasonal shifts.
@@ -109,7 +109,7 @@ Based on literature review across all **118 EV load forecasting papers** now ing
    - *Gap P-4 (Multimodal Diffusion Latency):* Generative Diffusion (DiffPLF) models multimodality but is too slow for sub-second real-time control.
    - *Gap P-5 (Non-linear Hierarchical Reconciliation):* Quantiles are non-additive ($q_\alpha(A+B) \neq q_\alpha(A) + q_\alpha(B)$), breaking spatial grid reconciliation.
 
-### Corpus Coverage Update (refreshed 2026-08-26, 118 papers)
+### Corpus Coverage Update (refreshed 2026-12-02, 122 papers)
 
 The refreshed corpus ([[research_gaps]]) partially addresses several of the gaps above — none are fully closed:
 
@@ -138,14 +138,14 @@ To fulfill the thesis goal of **overhauling the baseline Transformer to outperfo
    - **Input Module:** Integrate **RevIN** (Reversible Instance Normalization) + **Pearson/GRN Feature Selection Gate**.
    - **Encoder Core:** Combine **Series Decomposition** (Trend + Seasonality) with **Multi-Scale Temporal Patching**.
    - **Output Module:** Implement an **Asymmetric Peak-Weighted Loss Function** to minimize Peak Zone WAPE below 20%.
-   - **Flagship novelty direction (re-verified 2026-08-26 against [[research_gaps]] Gaps 6, T-4, T-7 and P-1..P-5, all 118 papers):** a **Mamba backbone** ($O(N)$ selective SSM) + **cross-attention exogenous fusion** + **conformalized PICNN quantile head** — no paper in the 118-paper corpus combines these three components. Nearest neighbors (USDT, MoghadamDost TFT+CQR, MAML-Informer) each lack at least two of the three. Details in [[proposed_architectures]].
+   - **Flagship novelty direction (re-verified 2026-12-02 against [[research_gaps]] Gaps 6, T-4, T-7 and P-1..P-5, all 122 papers):** a **Mamba backbone** ($O(N)$ selective SSM) + **cross-attention exogenous fusion** + **conformalized PICNN quantile head** — no paper in the 122-paper corpus combines these three components. Nearest neighbors (USDT, MoghadamDost TFT+CQR, MAML-Informer) each lack at least two of the three. Details in [[proposed_architectures]].
 
 2. **Academic Verification:**
    - Evaluate the Enhanced Baseline against both the unified codebase benchmarks and official benchmark libraries (`NeuralForecast` / `PyTorch Forecasting`) for complete academic rigor.
 > **Last Updated:** 2026-08-23 (refreshed after ingestion of papers 81–103 plus gap-targeted Batch 4 web-discovery of papers 104–108; corpus now **108 papers**)  
 Based on literature review across all **103 EV load forecasting papers** now ingested in `wiki/papers/`, 6 primary research gaps have been identified in standard Transformer architectures:
 ### Corpus Coverage Update (2026-08-23 refresh, 103 papers)
-- **Gap 6 (computational limits):** The post-Transformer line is now ingested: Mamba-3 ([[2026_Mamba_3_Sequence_Modeling]]), HyKANet ([[2026_Mamba_KAN_HyKANet_EV]]), PC-M3 ([[2026_Chen_PC_M3_Mamba_EV_Clusters]]), plus foundational Mamba papers (TimeMachine [[2024_TimeMachine_Mamba_Long_Term_Forecasting]], Bi-Mamba+ [[2024_BiMamba_Bidirectional_Mamba_Forecasting]]) and the foundation-model benchmark ([[2025_Benchmark_Foundation_Models]]) / EV-STLLM ([[2025_EV_STLLM_Spatio_Temporal_LLM]]). No EV paper combines these backbones with probabilistic heads — see Gap T-7 in [[research_gaps]]. *Caveat updated below.*
+- **Gap 6 (computational limits):** The post-Transformer line is now ingested: Mamba-3 ([[2026_Mamba_3_Sequence_Modeling]]), HyKANet ([[2026_Mamba_KAN_HyKANet_EV]]), PC-M3 ([[2026_PC_M3_Mamba_EV_Clusters]]), plus foundational Mamba papers (TimeMachine [[2024_TimeMachine_Mamba_Long_Term_Forecasting]], Bi-Mamba+ [[2024_BiMamba_Bidirectional_Mamba_Forecasting]]) and the foundation-model benchmark ([[2025_Benchmark_Foundation_Models]]) / EV-STLLM ([[2025_EV_STLLM_Spatio_Temporal_LLM]]). No EV paper combines these backbones with probabilistic heads — see Gap T-7 in [[research_gaps]]. *Caveat updated below.*
    - **Flagship novelty direction (re-verified 2026-08-23 against [[research_gaps]] Gaps 6, T-4, T-7 and P-1..P-5, all 103 papers):** a **Mamba backbone** ($O(N)$ selective SSM) + **cross-attention exogenous fusion** + **conformalized PICNN quantile head** — no paper in the 103-paper corpus combines these three components. Nearest neighbors (USDT, MoghadamDost TFT+CQR, MAML-Informer) each lack at least two of the three. Details in [[proposed_architectures]].
 
 ---
@@ -167,6 +167,8 @@ The comprehensive 32-model 10-seed production benchmark on Caltech ACN load ($L=
 - **Canonical Models:** `05_tfm_afm` (Autoformer), `08_tfm_timesnet` (TimesNet), `26_nbeats` (N-BEATS).
 - **Finding:** Autoformer's Auto-Correlation (Wiener-Khinchin FFT) and N-BEATS Fourier basis assume periodic repetitive waveforms. EV charging sessions are stochastic pulses. Phase alignment smears sharp pulse peaks into fuzzy sinusoidal waves, triggering Gibbs phenomenon and yielding $>22\%$ negative predictions.
 
-### 4. Direct Support for Model 00 (Proposed Custom Transformer)
-- Model 00 combines **Full Cross-Variate Multi-Head Attention** with **Attention Orthogonal Regularization ($\lambda_{\text{ortho}}$)**.
-- It outperforms Vanilla Encoder (01: 5.6313 -> 00: 5.5811 kW), Vanilla Decoder (02: 5.5937 kW), and all mismatched baselines (PatchTST 5.7672, NLinear 6.2466, DLinear 6.9656, TiDE 6.9962, SARIMA 10.1119 kW) while maintaining low Peak MAE ($12.5785 \text{ kW}$) and zero horizon explosion.
+### 4. Direct Support for Model 00 v8 (Proposed Inverted Custom Transformer)
+- **Model 00 v8** (`v8_gated_residual_composite`, `456,080` params in `C:\Users\chaya\Documents\Program\Practice\model\00_tfm_custom_pytorch.py`) combines **Inverted Variate Tokenization**, **EEO Subspace Disentanglement**, **Dynamic Cosine-Annealed Orthogonal Regularization**, **Composite Balanced Forecast Loss (MSE + Smooth L1)**, and an **Adaptive Gated Residual Readout Head**.
+- Across the 32-model 10-seed benchmark, Model 00 achieves **Global Rank #1** (Average Rank = `2.25`):
+  - **Caltech (`acn_caltech_v3`, w/ Weather):** $\text{MAE} = 4.9421 \pm 0.1484$, $\text{RMSE} = 7.7435 \pm 0.3312$, $R^2 = 0.6865 \pm 0.0271$, $\text{WAPE} = 58.04\% \pm 1.74\%$ (**#1 / 32**).
+  - **JPL (`acn_jpl`, w/ Weather):** $\text{MAE} = 9.3439 \pm 0.1656$, $\text{RMSE} = 18.0089 \pm 0.2662$, $R^2 = 0.8300 \pm 0.0050$, $\text{WAPE} = 32.27\% \pm 0.57\%$ (**#1 / 32**, improved from v7 MAE `9.6589`).

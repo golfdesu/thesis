@@ -117,7 +117,7 @@ $$Attention(Q,K,V) = softmax\left(\frac{QK^T}{\sqrt{d_k}}\right)V$$
 - [[2023_DLinear_Are_Transformers_Effective_LTSF]] — era context for efficient TS forecasting baselines (FreTS/LightTS lineage)
 - [[2023_PatchTST_A_Time_Series_is_Worth_64_Words]] — patched-channel baseline (ref. [31])
 - [[2019_LogSparse_Enhancing_Locality_Transformer]] — long-sequence transformer family context (FEDformer ref. [26])
-- Related vault papers on hybrid/decomposition EV forecasting: [[2026_Hybrid_XGBoost_BiLSTM_EV_Load]], [[2023_VMD_Prophet_LSTM]], [[2026_Decomposition_Stacked_Meta_Learning_EV_Load]]
+- Related vault papers on hybrid/decomposition EV forecasting: [[2025_Mansour_Hybrid_XGBoost_BiLSTM_EV_Load]], [[2023_VMD_Prophet_LSTM]], [[2026_Decomposition_Stacked_Meta_Learning_EV_Load]]
 
 ## Extracted Reference Dump
 Full extracted bibliography for this paper: [[2025_BWO_ICEEMDAN_iTransformer_refs]]
