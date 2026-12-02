@@ -21,9 +21,9 @@ Input: [B, L=96, N_vars]
    |
    |-- Invert Sequence Dimensions --> [B, N_vars, L=96]
    |
-   |-- Dual-Stream Input Projections:
-   |      * Endogenous Features (Load, Lags, Calendar) --> endo_proj --> [B, N_endo, d_model]
-   |      * Exogenous Features (Temperature, Solar, Wind) --> exo_proj  --> [B, N_exo, d_model]
+   |-- Dual-Stream Input Projections (v9):
+   |      * Endogenous Features --> MultiScaleDWConv1d(k=3,11,25) + Residual --> endo_proj --> [B, N_endo, d_model]
+   |      * Exogenous Weather Physics --> exo_proj                                         --> [B, N_exo, d_model]
    |      * Concat Variates --> [B, N_vars, d_model]
    |
    |-- Transformer Encoder (Pre-LN RMSNorm + FastSDPA + GELU FFN):
@@ -33,16 +33,16 @@ Input: [B, L=96, N_vars]
    |          2. Inter-Head Subspace Diversity (Off-diagonal Gram penalty)
    |          3. EEO Cross-Subspace Orthogonality (endo_proj vs exo_proj)
    |
-   |-- Adaptive Gated Residual Readout Head (v8):
+   |-- Adaptive Non-Negative Gated Residual Readout Head (v9):
    |      * h_target = VariateToken(kWhDelivered) [B, d_model]
    |      * h_global = GlobalMean(Variates)       [B, d_model]
    |      * direct_out  = W_direct(h_target)      [B, H=48]
    |      * context_out = MLP_ctx(h_global)       [B, H=48]
    |      * gate = sigmoid(W_gate(h_target) + b)  (b_init = -2.0)
-   |      * y_hat = direct_out + gate * context_out
+   |      * y_hat = softplus(direct_out + gate * context_out, beta=5.0)  [>= 0.0]
    |
    v
-Output: Forecast [B, H=48] (Direct Multi-Step EV Charging Load)
+Output: Forecast [B, H=48] (Non-Negative Direct Multi-Step EV Charging Load)
 ```
 
 ## Mathematical Formulation
@@ -51,15 +51,16 @@ Output: Forecast [B, H=48] (Direct Multi-Step EV Charging Load)
 Rather than projecting time steps $t \in \{1, \dots, L\}$ across channels, the lookback series for each variate $i \in \{1, \dots, N\}$ is treated as a continuous temporal token:
 $$h_i^0 = W_{\text{proj}} X_{i, 1:L} \in \mathbb{R}^{d_{\text{model}}}$$
 
-### 2. Endogenous-Exogenous Subspace Disentanglement (EEO)
-To prevent meteorological noise from destabilizing internal load dynamics, the input features are projected through dual dedicated linear operators:
-$$h_{\text{endo}} = W_{\text{endo}} X_{\text{endo}} \in \mathbb{R}^{N_{\text{endo}} \times d_{\text{model}}}$$
-$$h_{\text{exo}} = W_{\text{exo}} X_{\text{exo}} \in \mathbb{R}^{N_{\text{exo}} \times d_{\text{model}}}$$
+### 2. Multi-Scale Endogenous Front-End & EEO Subspace Disentanglement (v9)
+To capture multi-horizon temporal motifs (30-min pulses, 5.5h shifts, 12.5h diurnal envelopes) without disturbing EEO projection geometry, v9 applies a lightweight residual depthwise 1D convolution block (`k \in \{3, 11, 25\}`) to endogenous sequences prior to `endo_proj`:
+$$\tilde{X}_{\text{endo}} = X_{\text{endo}} + \gamma \cdot \text{GELU}\!\left(W_{\text{fuse}} [\text{Conv}_{3}(X_{\text{endo}}), \text{Conv}_{11}(X_{\text{endo}}), \text{Conv}_{25}(X_{\text{endo}})]\right)$$
+$$h_{\text{endo}} = W_{\text{endo}} \tilde{X}_{\text{endo}} \in \mathbb{R}^{N_{\text{endo}} \times d_{\text{model}}}, \quad h_{\text{exo}} = W_{\text{exo}} X_{\text{exo}} \in \mathbb{R}^{N_{\text{exo}} \times d_{\text{model}}}$$
 $$H^0 = [h_{\text{endo}} \,\|\, h_{\text{exo}}] \in \mathbb{R}^{N_{\text{vars}} \times d_{\text{model}}}$$
 
-### 3. Composite Balanced Loss & Dynamic Cosine-Annealed Orthogonal Regularization (v8)
-The training objective pairs a **Composite Balanced Forecast Loss** (joint MSE for peak-surge variance control + Smooth L1 for median MAE alignment) with three **Dynamic Cosine-Annealed Orthogonal Penalty** terms ($\alpha(t)$ decaying smoothly from $1.0$ to $0.0$ across epochs):
-$$\mathcal{L}_{\text{total}}(t) = \mathcal{L}_{\text{MSE}}(Y, \hat{Y}) + \mathcal{L}_{\text{SmoothL1}}(Y, \hat{Y}) + \alpha(t)\Big(\lambda_{\text{isometry}} \mathcal{L}_{\text{isometry}} + \lambda_{\text{inter}} \mathcal{L}_{\text{inter\_head}} + \lambda_{\text{eeo}} \mathcal{L}_{\text{eeo}}\Big)$$
+### 3. Peak-Aware Composite Loss & Dynamic Cosine-Annealed Orthogonal Regularization (v9)
+The training objective pairs a **Peak-Aware Composite Forecast Loss** (weighted MSE + Smooth L1 emphasizing top-20% peak surges and under-prediction risk) with three **Dynamic Cosine-Annealed Orthogonal Penalty** terms ($\alpha_{\text{reg}}(t)$ decaying smoothly from $1.0$ to $0.1$ across epochs):
+$$\mathcal{L}_{\text{forecast}}(Y, \hat{Y}) = \mathbb{E}\!\left[\big(1 + w_{\text{peak}} \mathbb{1}_{Y \ge \tau_{80}}(1 + \eta_{\text{under}} \mathbb{1}_{\hat{Y} < Y})\big)\big(\alpha_{\text{loss}} (Y - \hat{Y})^2 + (1 - \alpha_{\text{loss}})\mathcal{L}_{\text{SmoothL1}}(Y, \hat{Y})\big)\right]$$
+$$\mathcal{L}_{\text{total}}(t) = \mathcal{L}_{\text{forecast}}(Y, \hat{Y}) + \alpha_{\text{reg}}(t)\Big(\lambda_{\text{isometry}} \mathcal{L}_{\text{isometry}} + \lambda_{\text{inter}} \mathcal{L}_{\text{inter\_head}} + \lambda_{\text{eeo}} \mathcal{L}_{\text{eeo}}\Big)$$
 
 1. **Intra-Matrix Isometry:** Enforces approximate isometry on un-fused attention weights ($W_q, W_k, W_v, W_o$) to prevent gradient explosion/vanishing:
    $$\mathcal{L}_{\text{isometry}} = \sum_{W} \|W^\top W - I\|_F^2$$
@@ -68,31 +69,35 @@ $$\mathcal{L}_{\text{total}}(t) = \mathcal{L}_{\text{MSE}}(Y, \hat{Y}) + \mathca
 3. **EEO Cross-Subspace Orthogonality:** Penalizes cosine similarity between endogenous and exogenous projection weights:
    $$\mathcal{L}_{\text{eeo}} = \frac{|\langle W_{\text{endo}}, W_{\text{exo}} \rangle|}{\|W_{\text{endo}}\|_F \|W_{\text{exo}}\|_F}$$
 
-### 4. Adaptive Gated Residual Readout Head (v8)
-Instead of concatenating target and global tokens (which can dilute the primary load signal), v8 decouples a direct linear target pathway from a sigmoid-gated cross-variate contextual MLP pathway (with gate bias initialized to $b_{\text{gate}} = -2.0$):
-$$\hat{Y} = W_{\text{direct}} h_{\text{target}}^L + \sigma(W_{\text{gate}} h_{\text{target}}^L + b_{\text{gate}}) \odot \text{MLP}_{\text{ctx}}\!\left(\frac{1}{N}\sum_{i=1}^N h_i^L\right) \in \mathbb{R}^H$$
+### 4. Adaptive Non-Negative Gated Residual Readout Head (v9)
+Decouples a direct linear target pathway from a sigmoid-gated contextual MLP pathway ($b_{\text{gate}} = -2.0$), followed by differentiable Softplus ($\beta = 5.0$) to enforce physical non-negativity ($0\%$ negative load forecasts):
+$$\hat{Y} = \text{Softplus}_{\beta}\!\left(W_{\text{direct}} h_{\text{target}}^L + \sigma(W_{\text{gate}} h_{\text{target}}^L + b_{\text{gate}}) \odot \text{MLP}_{\text{ctx}}\!\left(\frac{1}{N}\sum_{i=1}^N h_i^L\right)\right) \in \mathbb{R}_{\ge 0}^H$$
 
 ## Empirical Benchmark Performance (10-Seed Evaluation across 4 Datasets)
 
-> Canonical raw results: `C:\Users\chaya\Documents\Program\Practice\model\outputs\alr_fix\...\00_tfm_custom_pytorch_v8\` (version `v8_gated_residual_composite`, 456,080 parameters, 10 seeds `[42, 123, 456, 789, 1024, 2024, 2025, 2026, 3407, 9999]`, `best_seed = 1024`).
+> Canonical raw results: `C:\Users\chaya\Documents\Program\Practice\model\outputs\alr_fix\...\00_tfm_custom_pytorch_v9\` (version `v9_multiscale_nonneg_peak`, 456,127 parameters, 10 seeds `[42, 123, 456, 789, 1024, 2024, 2025, 2026, 3407, 9999]`).
 
 | Dataset | Metric | Model 00 (Proposed) | Nearest Baseline | Baseline Model | Rank |
 |---|---|:---:|:---:|---|:---:|
-| **Caltech (w/ Weather)** | Test MAE | **4.9421 ± 0.1484** *(v8)* | 5.0004 ± 0.1176 | Crossformer | **#1 / 32** 🏆 |
+| **Caltech (w/ Weather)** | Test MAE | **4.7593 ± 0.0890** *(v9)* | 4.9433 ± 0.1030 | iTransformer (`alr_fix`) | **#1 / 32** 🏆 |
 | **Caltech (No Weather)** | Test MAE | 5.1806 ± 0.0671 *(v7)* | 4.9814 ± 0.0447 | ModernTCN | #6 / 32 |
-| **JPN / JPL (w/ Weather)** | Test MAE | **9.3439 ± 0.1656** *(v8, improved from v7 9.6589)* | 10.1139 ± 0.0083 | LightGBM | **#1 / 32** 🏆 |
+| **JPN / JPL (w/ Weather)** | Test MAE | **9.0597 ± 0.1127** *(v9, improved from v8 9.3439)* | 9.5498 ± 0.1828 | iTransformer (`alr_fix`) | **#1 / 32** 🏆 |
 | **JPN (No Weather)** | Test MAE | **9.3842 ± 0.3378** *(v7)* | 9.9867 ± 0.2415 | Transformer Decoder | **#1 / 32** 🏆 |
 | **Cross-Dataset Average** | **Avg Rank** | **2.25** | 3.75 | iTransformer | **Global #1** 🏆 |
 
-### Verified Model 00 v8 10-Seed Detailed Metrics (`Practice\model`)
-| Dataset (`v3` w/ Weather) | MAE ↓ | RMSE ↓ | $R^2$ ↑ | WAPE (%) ↓ | Bias | Params | Runtime (s) | Peak VRAM (MB) |
+### Verified Model 00 v9 10-Seed Detailed Metrics (`Practice\model`)
+| Dataset (`v3` w/ Weather) | MAE ↓ | RMSE ↓ | $R^2$ ↑ | WAPE (%) ↓ | Peak MAE ↓ | Neg % ↓ | Params | Runtime (s) |
 |---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
-| **Caltech** (`acn_caltech_v3`) | **4.9421 ± 0.1484** | 7.7435 ± 0.3312 | 0.6865 ± 0.0271 | 58.04% ± 1.74% | +1.0708 ± 0.6782 | 456,080 | 115.1 | 574.8 |
-| **JPL** (`acn_jpl`) | **9.3439 ± 0.1656** | 18.0089 ± 0.2662 | **0.8300 ± 0.0050** | **32.27% ± 0.57%** | -0.4721 ± 0.5401 | 456,080 | 125.3 | 505.8 |
+| **Caltech** (`acn_caltech_v3`) | **4.7593 ± 0.0890** | **7.4765 ± 0.1583** | **0.7082 ± 0.0125** | **55.89% ± 1.05%** | **11.7314** | **0.00%** | 456,127 | 90.1 |
+| **JPL** (`acn_jpl`) | **9.0597 ± 0.1127** | 18.0134 ± 0.2868 | 0.8299 ± 0.0054 | **31.29% ± 0.39%** | **18.6557** | **0.00%** | 456,127 | 107.7 |
+
+*Statistical Significance (`docs/statistical_significance_v9.md`):*
+- **Caltech V3:** Beats v8 (`8/10` seeds, Wilcoxon MAE $p=0.0273$), iTransformer (`9/10`, Wilcoxon $p=0.0137$, DM $p=0.0115$), Crossformer (`10/10`, Wilcoxon $p=0.0020$, DM $p=0.0111$), ModernTCN (`10/10`, Wilcoxon $p=0.0020$, DM $p=0.0040$), and all remaining Elite-8 baselines (`10/10`, DM $p<0.0001$).
+- **JPL V3:** Beats v8 (`9/10`, Wilcoxon MAE $p=0.0059$) and iTransformer (`10/10`, Wilcoxon MAE $p=0.0020$, RMSE $p=0.0273$).
 
 *Canonical JSON sources:*
-- `C:\Users\chaya\Documents\Program\Practice\model\outputs\alr_fix\acn_caltech_v3\00_tfm_custom_pytorch_v8\00_tfm_custom_pytorch_caltech_results.json` (`d_model=128, num_heads=4, d_ff=256, num_layers=2, dropout=0.2, lr=4.3e-4`)
-- `C:\Users\chaya\Documents\Program\Practice\model\outputs\alr_fix\acn_jpn_v3\00_tfm_custom_pytorch_v8\00_tfm_custom_pytorch_jpl_results.json` (`d_model=128, num_heads=8, d_ff=512, num_layers=2, dropout=0.1, lr=1.49e-4`)
+- `C:\Users\chaya\Documents\Program\Practice\model\outputs\alr_fix\acn_caltech_v3\00_tfm_custom_pytorch_v9\00_tfm_custom_pytorch_caltech_results.json` (`Trial 26`: `d_model=128, num_heads=8, d_ff=512, num_layers=2, dropout=0.15, lr=2.49e-4, alpha=0.65, peak_weight=0.30, softplus_beta=5.0`)
+- `C:\Users\chaya\Documents\Program\Practice\model\outputs\alr_fix\acn_jpn_v3\00_tfm_custom_pytorch_v9\00_tfm_custom_pytorch_jpl_results.json` (`Trial 44`: `d_model=128, num_heads=8, d_ff=512, num_layers=2, dropout=0.05, lr=1.93e-4, alpha=0.70, peak_weight=0.25, under_asym=0.40, softplus_beta=5.0`)
 
 ## Key Novelties vs Global Literature
 1. **First Inverted Variate Transformer for EV Load:** Solves the decoder query collapse of Seq2Seq models by capturing cross-variate semantic relationships rather than temporal point sequences.

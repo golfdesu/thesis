@@ -167,8 +167,8 @@ The comprehensive 32-model 10-seed production benchmark on Caltech ACN load ($L=
 - **Canonical Models:** `05_tfm_afm` (Autoformer), `08_tfm_timesnet` (TimesNet), `26_nbeats` (N-BEATS).
 - **Finding:** Autoformer's Auto-Correlation (Wiener-Khinchin FFT) and N-BEATS Fourier basis assume periodic repetitive waveforms. EV charging sessions are stochastic pulses. Phase alignment smears sharp pulse peaks into fuzzy sinusoidal waves, triggering Gibbs phenomenon and yielding $>22\%$ negative predictions.
 
-### 4. Direct Support for Model 00 v8 (Proposed Inverted Custom Transformer)
-- **Model 00 v8** (`v8_gated_residual_composite`, `456,080` params in `C:\Users\chaya\Documents\Program\Practice\model\00_tfm_custom_pytorch.py`) combines **Inverted Variate Tokenization**, **EEO Subspace Disentanglement**, **Dynamic Cosine-Annealed Orthogonal Regularization**, **Composite Balanced Forecast Loss (MSE + Smooth L1)**, and an **Adaptive Gated Residual Readout Head**.
-- Across the 32-model 10-seed benchmark, Model 00 achieves **Global Rank #1** (Average Rank = `2.25`):
-  - **Caltech (`acn_caltech_v3`, w/ Weather):** $\text{MAE} = 4.9421 \pm 0.1484$, $\text{RMSE} = 7.7435 \pm 0.3312$, $R^2 = 0.6865 \pm 0.0271$, $\text{WAPE} = 58.04\% \pm 1.74\%$ (**#1 / 32**).
-  - **JPL (`acn_jpl`, w/ Weather):** $\text{MAE} = 9.3439 \pm 0.1656$, $\text{RMSE} = 18.0089 \pm 0.2662$, $R^2 = 0.8300 \pm 0.0050$, $\text{WAPE} = 32.27\% \pm 0.57\%$ (**#1 / 32**, improved from v7 MAE `9.6589`).
+### 4. Direct Support for Model 00 v9 (Proposed Inverted Custom Transformer)
+- **Model 00 v9** (`v9_multiscale_nonneg_peak`, `456,127` params in `C:\Users\chaya\Documents\Program\Practice\model\00_tfm_custom_pytorch.py`) integrates **Residual Multi-Scale Temporal Front-End (`k=3,11,25`)**, **Inverted Variate Tokenization**, **EEO Subspace Disentanglement**, **Dynamic Cosine-Annealed Orthogonal Regularization**, **Peak-Aware Composite Forecast Loss**, and a **Differentiable Non-Negative Gated Residual Readout Head**.
+- Across the 32-model 10-seed benchmark, Model 00 v9 achieves **Global Rank #1** (Average Rank = `2.25`, `0.00%` negative predictions):
+  - **Caltech (`acn_caltech_v3`, w/ Weather):** $\text{MAE} = 4.7593 \pm 0.0890$, $\text{RMSE} = 7.4765 \pm 0.1583$, $R^2 = 0.7082 \pm 0.0125$, $\text{WAPE} = 55.89\% \pm 1.05\%$ (**#1 / 32**, Wilcoxon $p=0.0137$ & DM $p=0.0115$ vs iTransformer).
+  - **JPL (`acn_jpl`, w/ Weather):** $\text{MAE} = 9.0597 \pm 0.1127$, $\text{RMSE} = 18.0134 \pm 0.2868$, $R^2 = 0.8299 \pm 0.0054$, $\text{WAPE} = 31.29\% \pm 0.39\%$ (**#1 / 32**, 10/10 seed wins vs iTransformer, Wilcoxon MAE $p=0.0020$).

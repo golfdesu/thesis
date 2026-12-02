@@ -11,9 +11,8 @@ This Obsidian Thesis Vault (`C:\Users\chaya\Documents\Obsidian\Thesis`) serves a
 | Pillar | Role & Repository | Canonical Path | Key Contents |
 |---|---|---|---|
 | **Pillar 1 (Here)** | Obsidian Thesis Vault | `C:\Users\chaya\Documents\Obsidian\Thesis` | 122 ingested papers (`wiki/papers/`), `paper_digest.md`, `research_gaps.md` (559 gaps), `thesis_references.bib`, `wiki/*` |
-| **Pillar 2** | Hyperparameter Optimization (`golfdesu/HPO`) | `C:\Users\chaya\Documents\Program\Practice\hyperparameter_tuning` | 32 Optuna TPE HPO scripts (`00_hpo_*.py`–`31_hpo_*.py`), parsimony selection, `configs/selected_production_params.json` |
-| **Pillar 3** | Multi-Seed Benchmark Suite (`golfdesu/my-model`) | `C:\Users\chaya\Documents\Program\Practice\model` | 32 production models (`00_*.py`–`31_*.py`), 10-seed evaluation (`SEEDS = [42, 123, 456, 789, 1024, 2024, 2025, 2026, 3407, 9999]`), `outputs/<dataset>/<model_name>/`, `outputs/benchmark_summary.csv`, `docs/benchmark_summary.md` & `.tex`, `plots/`, `ablation_summary.md`, `00_tfm_custom_pytorch*.json`, `tools/aggregate_benchmark.py` |
-| **Pillar 4** | Publication Visualization Engine | `C:\Users\chaya\Documents\Program\Practice\bencmark` | 4K publication figures (`generate_figures.py`, `figures.ipynb`) |
+| **Pillar 2 + 3 (Unified Monorepo)** | HPO + Multi-Seed Benchmark Suite (`golfdesu/my-model`) | `C:\Users\chaya\Documents\Program\Practice\model` | Shared `architectures/model00_v9.py`, `hpo/` (Optuna TPE scripts + `best_params/`), `pipeline/run_hpo_to_benchmark.py` (HPO -> parsimony -> 10-seed), `configs/selected_production_params*.json`, 32 production models (`00_*.py`–`31_*.py`), `slurm/` (`run_pipeline_*`, `slurm/hpo/`), `outputs/`, `docs/`, `plots/`, `tools/aggregate_benchmark.py`. Legacy `Practice\hyperparameter_tuning` (`golfdesu/HPO`) is retained read-only as archive. |
+| **Pillar 4** | Publication Visualization Engine | `C:\Users\chaya\Documents\Program\Practice\bencmark` | 4K publication figures (`generate_figures.py`, `figures.ipynb`) via NTFS junctions to `Practice\model` |
 
 - **Companion Workspaces**:
   - **MLE Foundations Reference**: `C:\Users\chaya\Documents\Obsidian\Study_Plan\00_MLE_Foundations_Reference.md`

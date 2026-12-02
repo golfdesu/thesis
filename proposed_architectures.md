@@ -228,38 +228,31 @@ The original Mamba, physics-informed learning, and dynamic spatial-attention pro
 
 ---
 
-## 🏆 Realized Production Architecture (Model 00 v8): Inverted Variate-Centric Custom Transformer
+## 🏆 Realized Production Architecture (Model 00 v9): Inverted Variate-Centric Custom Transformer
 
-**Status:** Official Canonical Model 00 (`v8_gated_residual_composite`, 456,080 params) in `C:\Users\chaya\Documents\Program\Practice\model\00_tfm_custom_pytorch.py`, evaluated across 10 deterministic seeds (`[42, 123, 456, 789, 1024, 2024, 2025, 2026, 3407, 9999]`, `best_seed = 1024`).  
-**Empirical Result:** Global Rank #1 out of 32 benchmark architectures (Average Rank = 2.25).
+**Status:** Official Canonical Model 00 (`v9_multiscale_nonneg_peak`, 456,127 params) in `C:\Users\chaya\Documents\Program\Practice\model\00_tfm_custom_pytorch.py`, evaluated across 10 deterministic seeds (`[42, 123, 456, 789, 1024, 2024, 2025, 2026, 3407, 9999]`).  
+**Empirical Result:** Global Rank #1 out of 32 benchmark architectures (Average Rank = 2.25; statistically significant over v8, iTransformer, Crossformer, ModernTCN, and all Elite-8 baselines).
 
-### 1. Key Novelty Mechanisms (v8)
-1. **Inverted Variate Tokenization for EV Load:**
-   - Inverts standard sequence modeling $[B, L, N] \to [B, N, L]$.
-   - Projects each variate's entire lookback window ($L=96$) to a token of dimension $d_{\text{model}}$.
-   - Completely eliminates the zero-placeholder decoder query failure mode observed in autoregressive Seq2Seq architectures.
-2. **Endogenous-Exogenous (EEO) Subspace Disentanglement:**
-   - Dual-stream input linear projections (`endo_proj` for internal load, lag, calendar features; `exo_proj` for external meteorological weather features).
-   - Enforces distinct inductive representations between historical demand momentum and weather physics.
+### 1. Key Novelty Mechanisms (v9)
+1. **Residual Multi-Scale Depthwise Temporal Front-End (v9 Upgrade):**
+   - Applies lightweight odd-kernel 1D convolutions ($k \in \{3, 11, 25\}$) with a learnable residual scale before `endo_proj`, adding only $+47$ parameters while preserving `endo_proj.weight` shape for exact EEO orthogonality.
+2. **Inverted Variate Tokenization & EEO Subspace Disentanglement:**
+   - Inverts $[B, L, N] \to [B, N, L]$ and separates internal load/calendar (`endo_proj`) from ambient weather (`exo_proj`), eliminating Seq2Seq zero-placeholder decoder collapse.
 3. **Tri-Objective Dynamic Cosine-Annealed Orthogonal Regularization:**
-   - **Intra-Matrix Isometry:** Gram matrix isometric penalty on un-fused attention projection weights:
-     $$\mathcal{L}_{\text{isometry}} = \sum_{W \in \{W_q, W_k, W_v, W_o\}} \|W^\top W - I\|_F^2$$
-   - **Inter-Head Diversity:** Off-diagonal penalty on the normalized Gram matrix across attention heads, penalizing subspace redundancy:
-     $$\mathcal{L}_{\text{inter\_head}} = \|\text{normalize}(W_{\text{heads}}) \text{normalize}(W_{\text{heads}})^\top - I\|_F^2$$
-   - **EEO Cross-Subspace Orthogonality:** Normalized cosine penalty between endogenous and exogenous projection weights:
-     $$\mathcal{L}_{\text{eeo}} = \frac{|\langle W_{\text{endo}}, W_{\text{exo}} \rangle|}{\|W_{\text{endo}}\|_F \|W_{\text{exo}}\|_F}$$
-   - **Cosine Annealing:** Applies full geometric regularization early in training and decays it via cosine schedule during late fine-tuning.
-4. **Adaptive Gated Residual Readout Head (v8 Upgrade):**
-   - Replaces plain concatenation (preventing target-signal dilution) with a direct target linear pathway plus a sigmoid-gated contextual MLP pathway ($b_{\text{gate}}$ initialized to $-2.0$):
-     $$\hat{Y} = W_{\text{direct}} h_{\text{target}} + \sigma(W_{\text{gate}} h_{\text{target}} + b_{\text{gate}}) \odot \text{MLP}_{\text{ctx}}(\bar{h}_{\text{global}}) \in \mathbb{R}^{48}$$
-5. **Composite Balanced Forecast Loss (v8 Upgrade):**
-   - Combines **MSE** (peak/surge variance control) with **Smooth L1 Loss** (median MAE alignment and outlier robustness).
+   - **Intra-Matrix Isometry** ($\sum_W \|W^\top W - I\|_F^2$), **Inter-Head Diversity** (off-diagonal normalized Gram penalty), and **EEO Cross-Subspace Orthogonality** ($\langle W_{\text{endo}}, W_{\text{exo}} \rangle$ penalty) scheduled via cosine decay.
+4. **Adaptive Non-Negative Gated Residual Readout Head (v8/v9):**
+   - Direct target linear pathway plus sigmoid-gated contextual MLP ($b_{\text{gate}}=-2.0$), passed through differentiable Softplus ($\beta=5.0$) to enforce physical non-negativity ($0\%$ negative EV load predictions):
+     $$\hat{Y} = \text{Softplus}_{\beta}\!\left(W_{\text{direct}} h_{\text{target}} + \sigma(W_{\text{gate}} h_{\text{target}} + b_{\text{gate}}) \odot \text{MLP}_{\text{ctx}}(\bar{h}_{\text{global}})\right) \in \mathbb{R}_{\ge 0}^{48}$$
+5. **Peak-Aware Composite Balanced Forecast Loss (v9 Upgrade):**
+   - Weighted MSE + Smooth L1 emphasizing top-20% peak events and under-prediction risk (threshold computed strictly from `y_train_scaled`).
 
-### 1b. Verified Model 00 v8 10-Seed Benchmark Results (`Practice\model`)
-| Dataset (`v3` w/ Weather) | MAE ↓ | RMSE ↓ | $R^2$ ↑ | WAPE (%) ↓ | Params | Peak VRAM (MB) |
-|---|:---:|:---:|:---:|:---:|:---:|:---:|
-| **Caltech** (`acn_caltech_v3`) | **4.9421 ± 0.1484** (#1/32) | 7.7435 ± 0.3312 | 0.6865 ± 0.0271 | 58.04% ± 1.74% | 456,080 | 574.8 |
-| **JPL** (`acn_jpl`) | **9.3439 ± 0.1656** (#1/32) | 18.0089 ± 0.2662 | **0.8300 ± 0.0050** | **32.27% ± 0.57%** | 456,080 | 505.8 |
+### 1b. Verified Model 00 v9 10-Seed Benchmark Results (`Practice\model`)
+| Dataset (`v3` w/ Weather) | MAE ↓ | RMSE ↓ | $R^2$ ↑ | WAPE (%) ↓ | Peak MAE ↓ | Neg % ↓ | Params | Runtime (s) |
+|---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
+| **Caltech** (`acn_caltech_v3`) | **4.7593 ± 0.0890** (#1/32) | **7.4765 ± 0.1583** | **0.7082 ± 0.0125** | **55.89% ± 1.05%** | **11.7314** | **0.00%** | 456,127 | 90.1 |
+| **JPL** (`acn_jpl`) | **9.0597 ± 0.1127** (#1/32) | 18.0134 ± 0.2868 | 0.8299 ± 0.0054 | **31.29% ± 0.39%** | **18.6557** | **0.00%** | 456,127 | 107.7 |
+
+> **Significance (`docs/statistical_significance_v9.md`):** On Caltech V3, v9 outperforms v8 ($p=0.0273$), iTransformer ($p=0.0137$, DM $p=0.0115$), Crossformer ($p=0.0020$, DM $p=0.0111$), ModernTCN ($p=0.0020$, DM $p=0.0040$), and all remaining Elite-8 baselines (DM $p<0.0001$). On JPL V3, v9 outperforms v8 ($p=0.0059$) and iTransformer (10/10 seeds, Wilcoxon MAE $p=0.0020$, RMSE $p=0.0273$).
 
 ### 2. Prior Art & Global Literature Positioning (Audit across 122 Papers)
 - **iTransformer (Liu et al., ICLR 2024):** Proved inverted tokenization for general LTSF benchmarks, but used vanilla point projection heads and zero subspace disentanglement.
